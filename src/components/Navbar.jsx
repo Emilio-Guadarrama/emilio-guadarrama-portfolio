@@ -163,12 +163,15 @@ function ProjectCard({ proj, onClick }) {
 }
 
 /* ── Portal mobile menu ────────────────────────────────────────────── */
-function MobileMenu({ open, children }) {
+function MobileMenu({ open, menuRef, label, children }) {
   if (typeof window === 'undefined') return null
   return createPortal(
     <AnimatePresence>
       {open && (
-        <motion.div
+        <motion.nav
+          ref={menuRef}
+          id="mobile-menu"
+          aria-label={label}
           initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}
@@ -185,7 +188,7 @@ function MobileMenu({ open, children }) {
           }}
         >
           {children}
-        </motion.div>
+        </motion.nav>
       )}
     </AnimatePresence>,
     document.body,
@@ -207,13 +210,37 @@ export default function Navbar() {
   const dropTimer    = useRef(null)
   const volDropTimer = useRef(null)
   const cvDropTimer  = useRef(null)
+  const menuRef      = useRef(null)
+  const toggleRef    = useRef(null)
 
   const isHome = location.pathname === '/'
 
-  // Lock body scroll when mobile menu open
+  // While the mobile menu is open: lock scrolling, make the page behind it
+  // inert (the header stays usable), start focus on the first item and close
+  // on Escape. On close, focus returns to the menu button.
   useEffect(() => {
-    document.body.style.overflow = menuOpen ? 'hidden' : ''
-    return () => { document.body.style.overflow = '' }
+    if (!menuOpen) return
+    const menu = menuRef.current
+    const toggle = toggleRef.current
+    const behind = document.querySelectorAll('#root main, #root footer')
+    const desktop = window.matchMedia('(min-width: 769px)')
+    const onKey = (e) => { if (e.key === 'Escape') setMenuOpen(false) }
+    const onResize = () => { if (desktop.matches) setMenuOpen(false) }
+
+    document.body.style.overflow = 'hidden'
+    behind.forEach((el) => { el.inert = true })
+    menu?.querySelector('button, a')?.focus()
+    window.addEventListener('keydown', onKey)
+    desktop.addEventListener('change', onResize)
+
+    return () => {
+      document.body.style.overflow = ''
+      behind.forEach((el) => { el.inert = false })
+      window.removeEventListener('keydown', onKey)
+      desktop.removeEventListener('change', onResize)
+      const active = document.activeElement
+      if (active === document.body || menu?.contains(active)) toggle?.focus({ preventScroll: true })
+    }
   }, [menuOpen])
 
   // Close everything on route change (reset during render, as React recommends
@@ -594,10 +621,13 @@ export default function Navbar() {
 
           {/* ── Mobile hamburger */}
           <button
+            ref={toggleRef}
+            type="button"
             className="navbar-mobile-btn"
             onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Toggle menu"
+            aria-label={t('nav.menu')}
             aria-expanded={menuOpen}
+            aria-controls={menuOpen ? 'mobile-menu' : undefined}
             style={{
               display: 'none',
               background: 'none',
@@ -620,7 +650,7 @@ export default function Navbar() {
       </header>
 
       {/* ── Portal mobile menu */}
-      <MobileMenu open={menuOpen}>
+      <MobileMenu open={menuOpen} menuRef={menuRef} label={t('nav.menu')}>
         <div style={{ padding: '16px 24px', flex: 1 }}>
 
           {/* Simple links */}
@@ -649,6 +679,7 @@ export default function Navbar() {
 
           {/* Projects accordion */}
           <MobileAccordion
+            id="mobile-projects"
             label={t('nav.projects')}
             open={mobileProjects}
             onToggle={() => setMobileProjects(!mobileProjects)}
@@ -660,6 +691,7 @@ export default function Navbar() {
 
           {/* Volunteering accordion */}
           <MobileAccordion
+            id="mobile-volunteering"
             label={t('nav.volunteering')}
             open={mobileVolunteering}
             onToggle={() => setMobileVolunteering(!mobileVolunteering)}
@@ -726,11 +758,14 @@ export default function Navbar() {
 }
 
 /* ── Mobile accordion section ─────────────────────────────────────── */
-function MobileAccordion({ label, open, onToggle, children }) {
+function MobileAccordion({ id, label, open, onToggle, children }) {
   return (
     <div>
       <button
+        type="button"
         onClick={onToggle}
+        aria-expanded={open}
+        aria-controls={id}
         style={{
           display: 'flex', width: '100%',
           alignItems: 'center', justifyContent: 'space-between',
@@ -753,21 +788,23 @@ function MobileAccordion({ label, open, onToggle, children }) {
           }}
         />
       </button>
-      <AnimatePresence initial={false}>
-        {open && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            style={{ overflow: 'hidden' }}
-          >
-            <div style={{ paddingTop: 4, paddingBottom: 4, borderBottom: '1px solid #1a1a1a' }}>
-              {children}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <div id={id}>
+        <AnimatePresence initial={false}>
+          {open && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              style={{ overflow: 'hidden' }}
+            >
+              <div style={{ paddingTop: 4, paddingBottom: 4, borderBottom: '1px solid #1a1a1a' }}>
+                {children}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
     </div>
   )
 }

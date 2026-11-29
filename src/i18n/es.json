@@ -5,7 +5,8 @@
     "volunteering": "Voluntariado",
     "experience": "Experiencia",
     "contact": "Contacto",
-    "downloadCV": "Descargar CV"
+    "downloadCV": "Descargar CV",
+    "menu": "Menú"
   },
   "hero": {
     "title": "Estudiante de Ingeniería en Electrónica y Semiconductores",
@@ -162,9 +163,20 @@
   "contact": {
     "title": "Contacto",
     "location": "Monterrey, Nuevo León, México",
-    "getInTouch": "Contáctame"
+    "getInTouch": "Contáctame",
+    "fields": {
+      "name": "Tu nombre",
+      "email": "Tu correo",
+      "message": "Tu mensaje"
+    },
+    "status": {
+      "sending": "Enviando mensaje…",
+      "sent": "Mensaje enviado.",
+      "error": "No se pudo enviar el mensaje. Inténtalo de nuevo."
+    }
   },
   "footer": {
+    "email": "Enviar correo a Emilio",
     "role": "Estudiante de Ingeniería en Electrónica y Semiconductores",
     "copyright": "© {{year}} Emilio Guadarrama. Todos los derechos reservados."
   },

@@ -23,19 +23,41 @@ import { thumb } from './thumb'
 export default function Gallery({ items, columns = 3, aspect = '4 / 3', variant = 'grid', stageAspect = '16 / 10', mobileAspect = '1 / 1' }) {
   const [open, setOpen] = useState(null)
   const triggers = useRef([])
+  const lastShown = useRef(null)
+  const opener = useRef(null)
   const { t } = useTranslation()
+  const isOpen = open !== null
 
-  const close = useCallback(() => {
-    setOpen((i) => {
-      if (i !== null) triggers.current[i]?.focus()
-      return null
-    })
-  }, [])
+  const openAt = (i) => {
+    opener.current = document.activeElement
+    setOpen(i)
+  }
+  const close = useCallback(() => setOpen(null), [])
+
+  useEffect(() => {
+    if (open !== null) lastShown.current = open
+  }, [open])
+
+  // The viewer is portalled outside #root, so making #root inert leaves it as
+  // the only thing that can be focused or clicked. On close, focus goes back
+  // to the thumbnail of the photo last shown (it must stop being inert first).
+  useEffect(() => {
+    if (!isOpen) return
+    const root = document.getElementById('root')
+    const thumbs = triggers.current
+    root.inert = true
+    return () => {
+      root.inert = false
+      const thumbEl = thumbs[lastShown.current]
+      const target = thumbEl?.isConnected ? thumbEl : opener.current
+      target?.focus()
+    }
+  }, [isOpen])
 
   return (
     <>
       {variant === 'carousel' ? (
-        <Carousel items={items} stageAspect={stageAspect} mobileAspect={mobileAspect} onOpen={setOpen} registerTrigger={(i, el) => { triggers.current[i] = el }} />
+        <Carousel items={items} stageAspect={stageAspect} mobileAspect={mobileAspect} onOpen={openAt} registerTrigger={(i, el) => { triggers.current[i] = el }} />
       ) : (
         <div className={`cgrid gallery gallery-cols-${columns}`}>
           {items.map((item, i) => (
@@ -44,7 +66,7 @@ export default function Gallery({ items, columns = 3, aspect = '4 / 3', variant 
                 ref={(el) => (triggers.current[i] = el)}
                 type="button"
                 className="gallery-thumb"
-                onClick={() => setOpen(i)}
+                onClick={() => openAt(i)}
                 aria-label={`${t('gallery.open')}: ${item.caption}`}
                 style={{ aspectRatio: aspect }}
               >
@@ -198,11 +220,21 @@ function Carousel({ items, stageAspect, mobileAspect, onOpen, registerTrigger })
 function Lightbox({ items, index, setIndex, onClose }) {
   const { t } = useTranslation()
   const closeBtn = useRef(null)
+  const dialog = useRef(null)
   const item = items[index]
   const many = items.length > 1
 
+  // Tab past either end of the viewer wraps to the other end. Focus guards
+  // (not a keydown handler) so the video's own controls stay reachable.
+  const wrapFocus = (toLast) => {
+    const els = [...dialog.current.querySelectorAll('button, video[controls]')]
+      .filter((el) => el.getClientRects().length)
+    els[toLast ? els.length - 1 : 0]?.focus()
+  }
+
   const go = useCallback(
-    (d) => setIndex((i) => (i + d + items.length) % items.length),
+    // null means already closed (arrow pressed during the fade-out)
+    (d) => setIndex((i) => (i === null ? null : (i + d + items.length) % items.length)),
     [items.length, setIndex],
   )
 
@@ -212,6 +244,7 @@ function Lightbox({ items, index, setIndex, onClose }) {
     document.body.style.overflow = 'hidden'
     const onKey = (e) => {
       if (e.key === 'Escape') onClose()
+      if (e.target.tagName === 'VIDEO') return // arrows seek the video
       if (e.key === 'ArrowRight' && many) go(1)
       if (e.key === 'ArrowLeft' && many) go(-1)
     }
@@ -224,6 +257,7 @@ function Lightbox({ items, index, setIndex, onClose }) {
 
   return (
     <motion.div
+      ref={dialog}
       className="lightbox"
       role="dialog"
       aria-modal="true"
@@ -234,6 +268,7 @@ function Lightbox({ items, index, setIndex, onClose }) {
       transition={{ duration: 0.15 }}
       onClick={(e) => { if (e.target === e.currentTarget) onClose() }}
     >
+      <span tabIndex={0} className="sr-only" onFocus={() => wrapFocus(true)} />
       <div className="lightbox-bar">
         <span className="lightbox-count">
           {String(index + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}
@@ -262,6 +297,7 @@ function Lightbox({ items, index, setIndex, onClose }) {
           </button>
         </>
       )}
+      <span tabIndex={0} className="sr-only" onFocus={() => wrapFocus(false)} />
     </motion.div>
   )
 }

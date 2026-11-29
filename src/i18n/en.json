@@ -5,7 +5,8 @@
     "volunteering": "Volunteering",
     "experience": "Experience",
     "contact": "Contact",
-    "downloadCV": "Download CV"
+    "downloadCV": "Download CV",
+    "menu": "Menu"
   },
   "hero": {
     "title": "Electronics and Semiconductor Engineering Student",
@@ -162,9 +163,20 @@
   "contact": {
     "title": "Contact",
     "location": "Monterrey, Nuevo León, Mexico",
-    "getInTouch": "Get in touch"
+    "getInTouch": "Get in touch",
+    "fields": {
+      "name": "Your name",
+      "email": "Your email",
+      "message": "Your message"
+    },
+    "status": {
+      "sending": "Sending message…",
+      "sent": "Message sent.",
+      "error": "The message could not be sent. Try again."
+    }
   },
   "footer": {
+    "email": "Email Emilio",
     "role": "Electronics and Semiconductor Engineering Student",
     "copyright": "© {{year}} Emilio Guadarrama. All rights reserved."
   },

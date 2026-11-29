@@ -113,6 +113,7 @@ export default function AwardsCarousel() {
   const xRef        = useRef(0)
   const halfWidth   = useRef(0)
   const isDragging  = useRef(false)
+  const keyboardFocus = useRef(false)
   const dragMoved   = useRef(false)
   const dragStartX  = useRef(0)
   const dragStartVal = useRef(0)
@@ -129,7 +130,7 @@ export default function AwardsCarousel() {
   // RAF auto-scroll
   useEffect(() => {
     const tick = (t) => {
-      if (!isDragging.current) {
+      if (!isDragging.current && !keyboardFocus.current) {
         if (lastTime.current !== null && halfWidth.current > 0) {
           const dt = t - lastTime.current
           xRef.current -= SPEED * dt / 1000
@@ -154,14 +155,18 @@ export default function AwardsCarousel() {
     dragMoved.current  = false
     dragStartX.current  = e.clientX
     dragStartVal.current = xRef.current
-    e.currentTarget.setPointerCapture(e.pointerId)
     if (containerRef.current) containerRef.current.style.cursor = 'grabbing'
   }
 
   const onPointerMove = (e) => {
     if (!isDragging.current) return
     const delta = e.clientX - dragStartX.current
-    if (Math.abs(delta) > 4) dragMoved.current = true
+    if (!dragMoved.current && Math.abs(delta) > 4) {
+      dragMoved.current = true
+      // Capture only once it is a real drag: capturing on pointer down would
+      // send the click to this container, so the cards would never open
+      e.currentTarget.setPointerCapture(e.pointerId)
+    }
     const next = normalizeX(dragStartVal.current + delta, halfWidth.current)
     xRef.current = next
     if (trackRef.current) {
@@ -174,6 +179,29 @@ export default function AwardsCarousel() {
     if (containerRef.current) containerRef.current.style.cursor = 'grab'
   }
 
+  // Before capture, a release outside the rail never reaches it, so leaving
+  // ends the press; otherwise the auto-scroll would stay paused
+  const onPointerLeave = () => {
+    if (isDragging.current && !dragMoved.current) onPointerUp()
+  }
+
+  // Keyboard focus pauses the rail and centres the focused card. Mouse and
+  // touch focus don't match :focus-visible, so the rail keeps moving for them
+  const onFocus = (e) => {
+    keyboardFocus.current = e.target.matches(':focus-visible')
+    if (!keyboardFocus.current) return
+    const rail = containerRef.current.getBoundingClientRect()
+    const card = e.target.closest('.award-card').getBoundingClientRect()
+    const shift = rail.left + rail.width / 2 - (card.left + card.width / 2)
+    // Never past the start: there is nothing to the left of the first card
+    xRef.current = Math.min(0, xRef.current + shift)
+    trackRef.current.style.transform = `translateX(${xRef.current}px)`
+  }
+
+  const onBlur = (e) => {
+    if (!e.currentTarget.contains(e.relatedTarget)) keyboardFocus.current = false
+  }
+
   const toggle = (key) => {
     if (dragMoved.current) return
     setActive(prev => prev === key ? null : key)
@@ -184,7 +212,8 @@ export default function AwardsCarousel() {
       style={{
         padding: '96px 0',
         borderBottom: '1px solid #1a1a1a',
-        overflow: 'hidden',
+        // clip, not hidden: focusing a card must not scroll the section sideways
+        overflow: 'clip',
       }}
     >
       {/* Header */}
@@ -205,6 +234,9 @@ export default function AwardsCarousel() {
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
+        onPointerLeave={onPointerLeave}
+        onFocus={onFocus}
+        onBlur={onBlur}
         // pan-y: horizontal swipes drive the carousel on touch screens, vertical ones still scroll the page
         style={{ position: 'relative', cursor: 'grab', userSelect: 'none', touchAction: 'pan-y' }}
       >
@@ -217,12 +249,14 @@ export default function AwardsCarousel() {
             willChange: 'transform',
           }}
         >
+          {/* Both copies of a card open together, so the loop restarts unnoticed */}
           {TRACK.map((item, i) => (
             <Card
               key={`${item.key}-${i}`}
               item={item}
-              isActive={active === `${item.key}-${i}`}
-              onToggle={() => toggle(`${item.key}-${i}`)}
+              isCopy={i >= ITEMS.length}
+              isActive={active === item.key}
+              onToggle={() => toggle(item.key)}
             />
           ))}
         </div>
@@ -232,7 +266,8 @@ export default function AwardsCarousel() {
 }
 
 /* ── Single card ───────────────────────────────────────────────────── */
-function Card({ item, isActive, onToggle }) {
+function Card({ item, isCopy, isActive, onToggle }) {
+  const detailId = isCopy ? undefined : `award-${item.key}`
   const accentColor  = item.amber ? '#b89060' : '#d8d8d8'
   const borderColor  = isActive
     ? (item.amber ? '#b89060' : '#2a2a2a')
@@ -242,9 +277,13 @@ function Card({ item, isActive, onToggle }) {
     : '#111111'
 
   return (
+    // The second copy only exists for the visual loop: hide it from screen
+    // readers and keep it out of the tab order
     <div
-      onClick={onToggle}
+      className="award-card"
+      aria-hidden={isCopy || undefined}
       style={{
+        position:     'relative',
         width:        210,
         flexShrink:   0,
         background:   bgColor,
@@ -319,10 +358,22 @@ function Card({ item, isActive, onToggle }) {
         color: '#c8c8c8', lineHeight: 1.45,
         flex: 1,
       }}>
-        {item.title}
+        {/* Stretched over the whole card in index.css */}
+        <button
+          type="button"
+          className="award-toggle"
+          aria-expanded={isActive}
+          aria-controls={detailId}
+          tabIndex={isCopy ? -1 : undefined}
+          onMouseDown={isCopy ? (e) => e.preventDefault() : undefined}
+          onClick={onToggle}
+        >
+          {item.title}
+        </button>
       </div>
 
       {/* Expanded detail — slides open */}
+      <div id={detailId}>
       <AnimatePresence initial={false}>
         {isActive && (
           <motion.div
@@ -347,6 +398,7 @@ function Card({ item, isActive, onToggle }) {
           </motion.div>
         )}
       </AnimatePresence>
+      </div>
     </div>
   )
 }

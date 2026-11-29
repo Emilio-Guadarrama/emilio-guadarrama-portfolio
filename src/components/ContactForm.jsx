@@ -8,7 +8,7 @@
  *   3. Replace FORMSPREE_ID below with your actual ID
  */
 
-import { useState } from 'react'
+import { useState, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Mail, MapPin } from 'lucide-react'
@@ -65,6 +65,7 @@ export default function ContactForm() {
   const [form,   setForm]   = useState({ name: '', email: '', message: '' })
   const [status, setStatus] = useState('idle') // idle | sending | sent | error
   const [focused, setFocused] = useState(null)
+  const refocusName = useRef(false) // set by "New message"
 
   const handleChange = (e) => {
     setForm(prev => ({ ...prev, [e.target.name]: e.target.value }))
@@ -72,6 +73,7 @@ export default function ContactForm() {
 
   const handleSubmit = async (e) => {
     e.preventDefault()
+    if (status === 'sending') return
     if (!form.name || !form.email || !form.message) return
     setStatus('sending')
     try {
@@ -166,6 +168,11 @@ export default function ContactForm() {
                 </span>
               </div>
 
+              {/* Announces progress; stays mounted so changes are read out */}
+              <div role="status" className="sr-only">
+                {status === 'idle' ? '' : t(`contact.status.${status}`)}
+              </div>
+
               {/* Form body */}
               <AnimatePresence mode="wait">
                 {status === 'sent' ? (
@@ -187,7 +194,10 @@ export default function ContactForm() {
                         Message delivered. <Cursor />
                       </div>
                       <button
-                        onClick={() => setStatus('idle')}
+                        // The submit button is gone, so give keyboard users a place to be
+                        autoFocus
+                        type="button"
+                        onClick={() => { refocusName.current = true; setStatus('idle') }}
                         style={{
                           marginTop: 24,
                           background: 'none', border: '1px solid #242424',
@@ -228,7 +238,7 @@ export default function ContactForm() {
                           }}
                         >
                           {/* Prompt label */}
-                          <div style={{
+                          <label htmlFor={`contact-${field.key}`} style={{
                             fontFamily: "'JetBrains Mono', monospace",
                             fontSize: 11,
                             color: isFocused || hasVal ? '#d8d8d8' : '#8a8a8a',
@@ -237,13 +247,16 @@ export default function ContactForm() {
                             display: 'flex', alignItems: 'center', gap: 6,
                             transition: 'color 0.15s ease',
                           }}>
-                            <span style={{ color: isFocused ? '#d8d8d8' : '#242424' }}>›</span>
+                            <span aria-hidden="true" style={{ color: isFocused ? '#d8d8d8' : '#242424' }}>›</span>
                             {field.varName}:
-                          </div>
+                            <span className="sr-only">{t(`contact.fields.${field.key}`)}</span>
+                          </label>
 
                           {/* Input */}
                           {field.type === 'textarea' ? (
                             <textarea
+                              id={`contact-${field.key}`}
+                              className="contact-input"
                               name={field.key}
                               value={form[field.key]}
                               onChange={handleChange}
@@ -254,7 +267,7 @@ export default function ContactForm() {
                               required
                               style={{
                                 width: '100%',
-                                background: 'none', border: 'none', outline: 'none',
+                                background: 'none', border: 'none',
                                 resize: 'none',
                                 fontFamily: "'JetBrains Mono', monospace",
                                 fontSize: 13, color: '#f0f0f0', lineHeight: 1.7,
@@ -263,6 +276,11 @@ export default function ContactForm() {
                             />
                           ) : (
                             <input
+                              id={`contact-${field.key}`}
+                              className="contact-input"
+                              ref={field.key === 'name' ? (el) => {
+                                if (el && refocusName.current) { refocusName.current = false; el.focus() }
+                              } : undefined}
                               name={field.key}
                               type={field.type}
                               value={form[field.key]}
@@ -273,7 +291,7 @@ export default function ContactForm() {
                               required
                               style={{
                                 width: '100%',
-                                background: 'none', border: 'none', outline: 'none',
+                                background: 'none', border: 'none',
                                 fontFamily: "'JetBrains Mono', monospace",
                                 fontSize: 13, color: '#f0f0f0',
                                 caretColor: '#d8d8d8',
@@ -378,7 +396,8 @@ function SubmitButton({ sending }) {
   return (
     <button
       type="submit"
-      disabled={sending}
+      // aria-disabled keeps keyboard focus on the button while sending
+      aria-disabled={sending}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       style={{

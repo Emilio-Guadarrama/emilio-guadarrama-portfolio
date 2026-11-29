@@ -91,6 +91,43 @@ textarea::placeholder {
   font-family: var(--font-mono);
 }
 
+.contact-input:focus-visible {
+  outline: 1px solid var(--accent-white);
+  outline-offset: 4px;
+}
+
+/* Read by screen readers, not shown on screen */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ── Award cards ───────────────────────────────────────────────────── */
+/* The title is the card's button; ::after stretches it over the card */
+.award-toggle {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+}
+.award-toggle::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.award-toggle:focus-visible { outline: none; }
+.award-toggle:focus-visible::after {
+  outline: 2px solid var(--accent-white);
+  outline-offset: -2px;
+}
+.award-card:active { border-color: var(--text-muted) !important; }
+
 /* ── Navbar ────────────────────────────────────────────────────────── */
 @media (max-width: 768px) {
   .navbar-desktop    { display: none !important; }

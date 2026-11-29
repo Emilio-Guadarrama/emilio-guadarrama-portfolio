@@ -51,6 +51,7 @@ export default function Footer() {
         <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
           <a
             href="mailto:emilio.guadarrama@outlook.com"
+            aria-label={t('footer.email')}
             style={{
               display: 'flex',
               alignItems: 'center',
@@ -64,7 +65,6 @@ export default function Footer() {
             onMouseLeave={(e) => (e.currentTarget.style.color = '#8a8a8a')}
           >
             <EmailIcon />
-            <span style={{ display: 'none' }}>Email</span>
           </a>
           <a
             href="https://github.com/Emilio-Guadarrama"
