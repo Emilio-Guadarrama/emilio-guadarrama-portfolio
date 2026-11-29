@@ -6,7 +6,19 @@
     "experience": "Experiencia",
     "contact": "Contacto",
     "downloadCV": "Descargar CV",
-    "menu": "Menú"
+    "menu": "Menú",
+    "home": "Emilio Guadarrama — Inicio",
+    "activeProjects": "// 5 proyectos activos",
+    "volunteerPrograms": "// 2 programas de voluntariado",
+    "desc": {
+      "ignis": "Aviónica de código abierto · voló en LASC 2026",
+      "satellite": "Líder de misión · 9.º de 50 equipos",
+      "ignitia": "Cohetería estudiantil · Tec de Monterrey",
+      "frc": "Ganador del Regional Hermosillo · Houston WC 2024",
+      "wgs": "Riego inteligente · Arduino · energía solar",
+      "techo": "Vivienda de emergencia · Monitor de Zona · Jalisco",
+      "fifa": "Voluntario de ceremonias · Guadalajara"
+    }
   },
   "hero": {
     "title": "Estudiante de Ingeniería en Electrónica y Semiconductores",
@@ -138,6 +150,7 @@
   "projects": {
     "title": "Proyectos",
     "featuredLabel": "Destacado",
+    "featuredImageAlt": "Tarjeta de la computadora de vuelo IGNIS v2",
     "viewProject": "Ver Proyecto →",
     "items": [
       { "key": "ignis", "name": "IGNIS Flight Computer", "tags": ["LASC 2026", "Volado"], "desc": "Computadora de vuelo de código abierto para cohetes, de v1 a v5. ESP32-S3, telemetría LoRa, GNSS, IMU, barómetro y dos canales pirotécnicos optoaislados. La v2.2 voló en LASC 2026 como computadora de vuelo principal.", "link": "/projects/ignis", "amber": true },
@@ -164,6 +177,27 @@
     "title": "Contacto",
     "location": "Monterrey, Nuevo León, México",
     "getInTouch": "Contáctame",
+    "terminal": {
+      "eyebrow": "// Canal abierto",
+      "title": "// TERMINAL DE MENSAJES — ABIERTA",
+      "vars": {
+        "name": "NOMBRE_REMITENTE",
+        "email": "CORREO_REMITENTE",
+        "message": "CUERPO_MENSAJE"
+      },
+      "placeholders": {
+        "name": "Tu nombre",
+        "email": "tu@correo.com",
+        "message": "Escribe tu mensaje…"
+      },
+      "received": "› Paquete recibido",
+      "routing": "› Enrutando a {{email}}",
+      "sent": "Mensaje enviado.",
+      "newMessage": "› Nuevo mensaje",
+      "failed": "› Falló la transmisión — inténtalo de nuevo",
+      "submit": "›_ TRANSMITIR MENSAJE →",
+      "sending": "TRANSMITIENDO…"
+    },
     "fields": {
       "name": "Tu nombre",
       "email": "Tu correo",
@@ -177,6 +211,8 @@
   },
   "footer": {
     "email": "Enviar correo a Emilio",
+    "github": "Perfil de GitHub",
+    "linkedin": "Perfil de LinkedIn",
     "role": "Estudiante de Ingeniería en Electrónica y Semiconductores",
     "copyright": "© {{year}} Emilio Guadarrama. Todos los derechos reservados."
   },
@@ -190,6 +226,7 @@
       "roleLabel": "Rol",
       "role": "Diseñador principal de hardware — arquitectura, esquemáticos, layout de PCB de 4 capas en Altium Designer, diseño de RF y potencia, abastecimiento, puesta en marcha y depuración en laboratorio.",
       "partnerLabel": "Circuito pirotécnico",
+      "tags": ["Aviónica","Código abierto"],
       "partner": "Javier Aristóteles Prieto Flores"
     },
     "revisions": {
@@ -220,7 +257,28 @@
       "changesNote": "Ninguno de estos cambios obligó a replantear la arquitectura. Son los detalles que solo aparecen cuando una PCB deja de ser un diseño en pantalla y se vuelve hardware en el banco de pruebas.",
       "buildTitle": "Ensamble y pruebas en banco",
       "buildLead": "La ensamblamos en casa con esténcil cortado con láser, horno de reflujo y retrabajo con aire caliente, y la probamos en banco antes de volar.",
-      "designTitle": "Visor de PCB"
+      "designTitle": "Visor de PCB",
+      "designLabels": {
+        "top3d": "3D · superior",
+        "side3d": "3D · en ángulo",
+        "bottom3d": "3D · inferior",
+        "layerTop": "Cobre superior",
+        "layerGnd": "Plano GND",
+        "layerPwr": "Plano PWR",
+        "layerBottom": "Cobre inferior",
+        "schematic": "Esquemático"
+      },
+      "hardwareRows": [
+        ["MCU","ESP32-S3-WROOM-1-N8R8"],
+        ["Telemetría RF","RFM95W · LoRa 915 MHz · antena SMA"],
+        ["Barómetro","BMP180"],
+        ["IMU","MPU-6050 · 6-DOF"],
+        ["GPS","Módulo Adafruit Ultimate GPS"],
+        ["Almacenamiento","MicroSD · SPI"],
+        ["Alimentación","Doble AMS1117 · VBAT → 5 V → 3.3 V"],
+        ["Pirotecnia","Despliegue por MOSFET de 2 canales"],
+        ["PCB","4 capas · Altium Designer · fabricada en JLCPCB"]
+      ]
     },
     "flight": {
       "title": "Vuelo en LASC 2026",
@@ -241,6 +299,18 @@
       ]
     },
     "v5": {
+      "hardwareRows": [
+        ["MCU","ESP32-S3-WROOM-1-N16R8 · flash de 16 MB / PSRAM de 8 MB"],
+        ["Telemetría RF","RFM95W · LoRa 915 MHz · puerto de antena SMA"],
+        ["GNSS","u-blox SAM-M10Q · antena de parche integrada"],
+        ["IMU","LSM6DSV32X · 6-DOF · ±32 g / ±4000 dps"],
+        ["Barómetro","Infineon DPS368 (reemplazo directo compatible con BMP280)"],
+        ["Almacenamiento","MicroSD · SPI · detección de tarjeta"],
+        ["Alimentación","Doble AMS1117 · VBAT → 5 V → 3.3 V · monitoreo de batería"],
+        ["USB","USB-C 2.0 · protección ESD · programación USB nativa"],
+        ["Pirotecnia","2 canales · MOSFET optoaislados · detección de continuidad"],
+        ["PCB","4 capas · Ø75 mm · fabricación y ensamble en JLCPCB"]
+      ],
       "title": "v5 — Diseñada para manufactura",
       "lead": "Después de que la disponibilidad de componentes detuvo la v4, rediseñé la v5 empezando por el abastecimiento: revisé existencias y ciclo de vida antes del layout y preparé la tarjeta para ensamble SMT llave en mano en JLCPCB, de modo que pueda producirse de nuevo sin depender de su diseñador original.",
       "hardware": "Hardware",
@@ -275,7 +345,12 @@
     },
     "decisions": {
       "title": "Decisiones clave de diseño",
-      "headers": ["Decisión", "Motivo"]
+      "headers": ["Decisión", "Motivo"],
+      "rows": [
+        {"decision":"ESP32-S3 como MCU","reason":"USB nativo (sin puente USB-UART), LX7 de doble núcleo a 240 MHz y PSRAM octal para el registro de vuelo"},
+        {"decision":"Doble AMS1117 en lugar del buck XL4005","reason":"El XL4005 no está disponible en México; análisis térmico: 0.95 W en la etapa de 5 V y 0.68 W en la de 3.3 V, aceptable para un vuelo corto"},
+        {"decision":"LoRa 915 MHz","reason":"Largo alcance, bajo consumo y banda libre de licencia en Latinoamérica"}
+      ]
     },
     "docs": {
       "title": "Herramientas",
@@ -572,6 +647,7 @@
     "overview": "Descripción del Proyecto",
     "role": "Código Arduino, sistema electrónico de control e interfaz web para monitoreo y automatización en tiempo real.",
     "tech": "Tecnologías",
+    "techs": ["Arduino","Sensores","Bluetooth / Wi-Fi","Interfaz web","Energía solar"],
     "whatLabel": "Qué es",
     "what": "Sistema de riego vertical automatizado con Arduino, sensores, bombas y energía solar, alineado con seis Objetivos de Desarrollo Sostenible de la ONU.",
     "roleLabel": "Rol de Emilio"
@@ -649,6 +725,92 @@
       }
     ]
   },
+  "awards": {
+    "title": "// Certificaciones y premios",
+    "items": {
+      "lasc26-rocket": {
+        "source": "LASC 2026",
+        "category": "Competencia",
+        "highlight": "9.º",
+        "highlightLabel": "de 25 equipos",
+        "title": "Rocket Challenge — categoría 1 km",
+        "detail": "9.º de 25 en la categoría de 1 km del Latin American Space Challenge 2026 en Brasil, volando con IGNIS v2.2."
+      },
+      "lasc26-cansat": {
+        "source": "LASC 2026",
+        "category": "Competencia",
+        "highlight": "9.º",
+        "highlightLabel": "de 50 equipos",
+        "title": "Satellite Challenge — Líder de misión CanSat",
+        "detail": "9.º de 50 en la categoría CanSat del Latin American Space Challenge 2026 en Brasil, con un CanSat derivado de IGNIS."
+      },
+      "frc24": {
+        "source": "FIRST Robotics",
+        "category": "Competencia",
+        "highlight": "WC",
+        "highlightLabel": "Clasificado",
+        "title": "World Championship Houston 2024",
+        "detail": "Clasificación al FIRST World Championship en Houston, TX, al ganar el Regional Hermosillo — Team Daedalus."
+      },
+      "enmice25-2nd": {
+        "source": "ENMICE 2025",
+        "category": "Competencia",
+        "highlight": "2.º",
+        "highlightLabel": "Lugar",
+        "title": "Presentación de proyecto — WIRIKUTA 1.1",
+        "detail": "Banco de pruebas para cohetería experimental. 2.º lugar en presentación de proyecto en ENMICE 2025."
+      },
+      "enmice25-conduct": {
+        "source": "ENMICE 2025",
+        "category": "Premio",
+        "highlight": "★",
+        "highlightLabel": "Honorífico",
+        "title": "Reconocimiento Honorífico por Conducta del Equipo",
+        "detail": "Reconocimiento al comportamiento y la deportividad del equipo en ENMICE 2025."
+      },
+      "expo25": {
+        "source": "Tec de Monterrey",
+        "category": "Competencia",
+        "highlight": "1.er",
+        "highlightLabel": "Lugar",
+        "title": "Engineering Expo — Prototipo Físico",
+        "detail": "1.er lugar en la categoría Prototipo Físico de la Engineering Expo 2025 — Ignitia Rocket Lab."
+      },
+      "toefl": {
+        "source": "ETS",
+        "category": "Certificación",
+        "highlight": "99",
+        "highlightLabel": "TOEFL iBT",
+        "title": "C1 CEFR — Inglés académico",
+        "detail": "Puntaje de 99 sobre 120. Nivel C1 CEFR. Presentado en abril de 2025."
+      },
+      "robotics-course": {
+        "source": "Afiliado a la UNAM",
+        "category": "Certificación",
+        "highlight": "10",
+        "highlightLabel": "Calificación final",
+        "title": "Curso Avanzado de Robótica",
+        "detail": "Asociación de Robótica Aplicada y Ciencias de la Tecnología · 45 horas · julio de 2024."
+      },
+      "bicultural": {
+        "source": "Tec de Monterrey",
+        "category": "Académico",
+        "highlight": "96",
+        "highlightLabel": "Promedio / 100",
+        "title": "Mención Honorífica — Prepa Bicultural",
+        "detail": "Promedio 96/100. Mención honorífica otorgada al graduarse de la Prepa Bicultural — mayo de 2025."
+      }
+    }
+  },
+  "boot": {
+    "skip": "CLIC PARA OMITIR"
+  },
+  "tags": {
+    "rocketry": "Cohetería",
+    "robotics": "Robótica",
+    "volunteering": "Voluntariado",
+    "sustainability": "Sostenibilidad"
+  },
   "titles": {
     "home": "Emilio Guadarrama — Ingeniería en Electrónica y Semiconductores",
     "ignis": "IGNIS Flight Computer — Emilio Guadarrama",

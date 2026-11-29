@@ -70,7 +70,7 @@ export default function Footer() {
             href="https://github.com/Emilio-Guadarrama"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="GitHub profile"
+            aria-label={t('footer.github')}
             style={{
               display: 'flex',
               alignItems: 'center',
@@ -89,7 +89,7 @@ export default function Footer() {
             href="https://www.linkedin.com/in/emilioguadarrama/"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="LinkedIn profile"
+            aria-label={t('footer.linkedin')}
             style={{
               display: 'flex',
               alignItems: 'center',

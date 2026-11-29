@@ -37,7 +37,7 @@ const contactInfo = [
   },
   {
     Icon: MapPin,
-    label: 'Monterrey, Nuevo León, México',
+    labelKey: 'contact.location',
     href: null,
   },
 ]
@@ -100,9 +100,9 @@ export default function ContactForm() {
   }
 
   const fields = [
-    { key: 'name',    varName: 'SENDER_NAME',  placeholder: 'Your name',          type: 'text'  },
-    { key: 'email',   varName: 'SENDER_EMAIL', placeholder: 'your@email.com',     type: 'email' },
-    { key: 'message', varName: 'MESSAGE_BODY', placeholder: 'Enter your message…', type: 'textarea' },
+    { key: 'name',    type: 'text'     },
+    { key: 'email',   type: 'email'    },
+    { key: 'message', type: 'textarea' },
   ]
 
   return (
@@ -116,7 +116,7 @@ export default function ContactForm() {
             fontSize: 11, letterSpacing: '0.12em',
             textTransform: 'uppercase', color: '#8a8a8a', marginBottom: 12,
           }}>
-            // Open Channel
+            {t('contact.terminal.eyebrow')}
           </div>
           <h2 style={{
             fontSize: 'clamp(32px, 4vw, 48px)', fontWeight: 700,
@@ -164,7 +164,7 @@ export default function ContactForm() {
                   fontSize: 10, color: '#8a8a8a',
                   letterSpacing: '0.1em', marginLeft: 8,
                 }}>
-                  // MESSAGE TERMINAL — OPEN
+                  {t('contact.terminal.title')}
                 </span>
               </div>
 
@@ -188,10 +188,10 @@ export default function ContactForm() {
                       fontSize: 12, color: '#d8d8d8', lineHeight: 2,
                     }}>
                       <div style={{ color: '#8a8a8a' }}>$ transmit --status</div>
-                      <div>› Packet received</div>
-                      <div>› Routing to emilio.guadarrama@outlook.com</div>
+                      <div>{t('contact.terminal.received')}</div>
+                      <div>{t('contact.terminal.routing', { email: 'emilio.guadarrama@outlook.com' })}</div>
                       <div style={{ marginTop: 16, color: '#d8d8d8' }}>
-                        Message delivered. <Cursor />
+                        {t('contact.terminal.sent')} <Cursor />
                       </div>
                       <button
                         // The submit button is gone, so give keyboard users a place to be
@@ -211,7 +211,7 @@ export default function ContactForm() {
                         onMouseEnter={(e) => { e.currentTarget.style.color = '#d8d8d8'; e.currentTarget.style.borderColor = '#3a3a3a' }}
                         onMouseLeave={(e) => { e.currentTarget.style.color = '#8a8a8a'; e.currentTarget.style.borderColor = '#242424' }}
                       >
-                        › New message
+                        {t('contact.terminal.newMessage')}
                       </button>
                     </div>
                   </motion.div>
@@ -248,7 +248,7 @@ export default function ContactForm() {
                             transition: 'color 0.15s ease',
                           }}>
                             <span aria-hidden="true" style={{ color: isFocused ? '#d8d8d8' : '#242424' }}>›</span>
-                            {field.varName}:
+                            {t(`contact.terminal.vars.${field.key}`)}:
                             <span className="sr-only">{t(`contact.fields.${field.key}`)}</span>
                           </label>
 
@@ -262,7 +262,7 @@ export default function ContactForm() {
                               onChange={handleChange}
                               onFocus={() => setFocused(field.key)}
                               onBlur={() => setFocused(null)}
-                              placeholder={field.placeholder}
+                              placeholder={t(`contact.terminal.placeholders.${field.key}`)}
                               rows={5}
                               required
                               style={{
@@ -287,7 +287,7 @@ export default function ContactForm() {
                               onChange={handleChange}
                               onFocus={() => setFocused(field.key)}
                               onBlur={() => setFocused(null)}
-                              placeholder={field.placeholder}
+                              placeholder={t(`contact.terminal.placeholders.${field.key}`)}
                               required
                               style={{
                                 width: '100%',
@@ -310,7 +310,7 @@ export default function ContactForm() {
                           fontSize: 11, color: '#c8c8c8', marginBottom: 12,
                           letterSpacing: '0.04em',
                         }}>
-                          › Transmission failed — try again
+                          {t('contact.terminal.failed')}
                         </div>
                       )}
                       <SubmitButton sending={status === 'sending'} />
@@ -324,11 +324,11 @@ export default function ContactForm() {
           {/* ── Right: Contact info */}
           <Reveal delay={0.12}>
             <div style={{ display: 'flex', flexDirection: 'column', paddingTop: 8 }}>
-              {contactInfo.map(({ Icon, label, href }, i) => (
+              {contactInfo.map(({ Icon, label, labelKey, href }, i) => (
                 <ContactInfoRow
                   key={i}
                   Icon={Icon}
-                  label={label}
+                  label={labelKey ? t(labelKey) : label}
                   href={href}
                   isLast={i === contactInfo.length - 1}
                 />
@@ -392,6 +392,7 @@ function ContactInfoRow({ Icon, label, href, isLast }) {
 
 /* ── Submit button ─────────────────────────────────────────────────── */
 function SubmitButton({ sending }) {
+  const { t } = useTranslation()
   const [hovered, setHovered] = useState(false)
   return (
     <button
@@ -423,10 +424,10 @@ function SubmitButton({ sending }) {
           >
             ›_
           </motion.span>
-          TRANSMITTING…
+          {t('contact.terminal.sending')}
         </>
       ) : (
-        <>›_ TRANSMIT MESSAGE →</>
+        t('contact.terminal.submit')
       )}
     </button>
   )

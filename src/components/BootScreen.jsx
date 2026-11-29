@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { useTranslation } from 'react-i18next'
 
 /* ── Boot sequence lines ──────────────────────────────────────────────
    Each entry: { text, suffix, color, sufColor, delay (ms) }
@@ -30,6 +31,8 @@ const TOTAL_MS    = Math.round(2340 * SPEED)  // last line delay
 const AUTO_EXIT   = TOTAL_MS + 250            // dismiss this many ms after mount
 
 export default function BootScreen({ onDone }) {
+  // The boot log is the flight computer's own output and stays in English
+  const { t } = useTranslation()
   const [visible, setVisible]       = useState([])   // indices of rendered lines
   const [exiting, setExiting]       = useState(false)
   const [progress, setProgress]     = useState(0)    // 0-100
@@ -165,7 +168,7 @@ export default function BootScreen({ onDone }) {
                   fontSize: 10, color: '#8a8a8a', letterSpacing: '0.08em',
                 }}
               >
-                CLICK TO SKIP
+                {t('boot.skip')}
               </motion.span>
             </div>
           </div>

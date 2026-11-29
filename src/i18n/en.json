@@ -6,7 +6,19 @@
     "experience": "Experience",
     "contact": "Contact",
     "downloadCV": "Download CV",
-    "menu": "Menu"
+    "menu": "Menu",
+    "home": "Emilio Guadarrama — Home",
+    "activeProjects": "// 5 active projects",
+    "volunteerPrograms": "// 2 volunteering programs",
+    "desc": {
+      "ignis": "Open-source avionics · flown at LASC 2026",
+      "satellite": "Mission Leader · 9th of 50 teams",
+      "ignitia": "Student rocketry · Tec de Monterrey",
+      "frc": "Won Regional Hermosillo · Houston WC 2024",
+      "wgs": "Smart irrigation · Arduino · solar power",
+      "techo": "Emergency housing · Area Monitor · Jalisco",
+      "fifa": "Ceremonies volunteer · Guadalajara"
+    }
   },
   "hero": {
     "title": "Electronics and Semiconductor Engineering Student",
@@ -138,6 +150,7 @@
   "projects": {
     "title": "Projects",
     "featuredLabel": "Featured",
+    "featuredImageAlt": "IGNIS v2 flight computer board",
     "viewProject": "View Project →",
     "items": [
       { "key": "ignis", "name": "IGNIS Flight Computer", "tags": ["LASC 2026", "Flown"], "desc": "Open-source rocket flight computer, v1 to v5. ESP32-S3, LoRa telemetry, GNSS, IMU, barometer and two opto-isolated pyro channels. v2.2 flew at LASC 2026 as the primary flight computer.", "link": "/projects/ignis", "amber": true },
@@ -164,6 +177,27 @@
     "title": "Contact",
     "location": "Monterrey, Nuevo León, Mexico",
     "getInTouch": "Get in touch",
+    "terminal": {
+      "eyebrow": "// Open Channel",
+      "title": "// MESSAGE TERMINAL — OPEN",
+      "vars": {
+        "name": "SENDER_NAME",
+        "email": "SENDER_EMAIL",
+        "message": "MESSAGE_BODY"
+      },
+      "placeholders": {
+        "name": "Your name",
+        "email": "your@email.com",
+        "message": "Enter your message…"
+      },
+      "received": "› Packet received",
+      "routing": "› Routing to {{email}}",
+      "sent": "Message sent.",
+      "newMessage": "› New message",
+      "failed": "› Transmission failed — try again",
+      "submit": "›_ TRANSMIT MESSAGE →",
+      "sending": "TRANSMITTING…"
+    },
     "fields": {
       "name": "Your name",
       "email": "Your email",
@@ -177,6 +211,8 @@
   },
   "footer": {
     "email": "Email Emilio",
+    "github": "GitHub profile",
+    "linkedin": "LinkedIn profile",
     "role": "Electronics and Semiconductor Engineering Student",
     "copyright": "© {{year}} Emilio Guadarrama. All rights reserved."
   },
@@ -190,6 +226,7 @@
       "roleLabel": "Role",
       "role": "Lead hardware designer — architecture, schematics, 4-layer PCB layout in Altium Designer, RF and power design, sourcing, bring-up and lab debugging.",
       "partnerLabel": "Pyro circuit",
+      "tags": ["Avionics","Open source"],
       "partner": "Javier Aristóteles Prieto Flores"
     },
     "revisions": {
@@ -220,7 +257,28 @@
       "changesNote": "None of these changes required rethinking the architecture. They are the details that only show up once a PCB stops being a design on a screen and becomes hardware on the bench.",
       "buildTitle": "Build and bench testing",
       "buildLead": "We assembled it in-house with a laser-cut stencil, reflow oven and hot-air rework, then bench-tested it before flight.",
-      "designTitle": "PCB viewer"
+      "designTitle": "PCB viewer",
+      "designLabels": {
+        "top3d": "3D · top",
+        "side3d": "3D · angled",
+        "bottom3d": "3D · bottom",
+        "layerTop": "Top copper",
+        "layerGnd": "GND plane",
+        "layerPwr": "PWR plane",
+        "layerBottom": "Bottom copper",
+        "schematic": "Schematic"
+      },
+      "hardwareRows": [
+        ["MCU","ESP32-S3-WROOM-1-N8R8"],
+        ["RF telemetry","RFM95W · 915 MHz LoRa · SMA antenna"],
+        ["Barometer","BMP180"],
+        ["IMU","MPU-6050 · 6-DOF"],
+        ["GPS","Adafruit Ultimate GPS breakout"],
+        ["Storage","MicroSD · SPI"],
+        ["Power","Dual AMS1117 · VBAT → 5 V → 3.3 V"],
+        ["Pyro","2-channel MOSFET deployment"],
+        ["PCB","4-layer · Altium Designer · JLCPCB fab"]
+      ]
     },
     "flight": {
       "title": "Flight at LASC 2026",
@@ -241,6 +299,18 @@
       ]
     },
     "v5": {
+      "hardwareRows": [
+        ["MCU","ESP32-S3-WROOM-1-N16R8 · 16 MB flash / 8 MB PSRAM"],
+        ["RF telemetry","RFM95W · 915 MHz LoRa · SMA antenna port"],
+        ["GNSS","u-blox SAM-M10Q · integrated patch antenna"],
+        ["IMU","LSM6DSV32X · 6-DOF · ±32 g / ±4000 dps"],
+        ["Barometer","Infineon DPS368 (BMP280 drop-in compatible)"],
+        ["Storage","MicroSD · SPI · card detect"],
+        ["Power","Dual AMS1117 · VBAT → 5 V → 3.3 V · battery monitoring"],
+        ["USB","USB-C 2.0 · ESD protected · native USB programming"],
+        ["Pyro","2 channels · optically isolated MOSFET · continuity sensing"],
+        ["PCB","4-layer · Ø75 mm · JLCPCB fabrication and assembly"]
+      ],
       "title": "v5 — Designed for manufacturing",
       "lead": "After component-availability problems stopped v4, I redesigned v5 around sourcing first: stock and lifecycle were checked before layout, and the board was prepared for turnkey SMT assembly at JLCPCB so it can be produced again without depending on its original designer.",
       "hardware": "Hardware",
@@ -275,7 +345,12 @@
     },
     "decisions": {
       "title": "Key design decisions",
-      "headers": ["Decision", "Reason"]
+      "headers": ["Decision", "Reason"],
+      "rows": [
+        {"decision":"ESP32-S3 as MCU","reason":"Native USB (no USB-UART bridge), dual-core LX7 at 240 MHz, octal PSRAM for flight logging"},
+        {"decision":"Dual AMS1117 instead of XL4005 buck","reason":"XL4005 not available in Mexico; thermal analysis: 0.95 W on the 5 V stage, 0.68 W on 3.3 V — acceptable for a short flight"},
+        {"decision":"LoRa 915 MHz","reason":"Long range, low power, license-free band in Latin America"}
+      ]
     },
     "docs": {
       "title": "Tools",
@@ -572,6 +647,7 @@
     "overview": "Project Overview",
     "role": "Arduino code, electronic control system and web interface for real-time monitoring and automation.",
     "tech": "Technologies",
+    "techs": ["Arduino","Sensors","Bluetooth / Wi-Fi","Web interface","Solar power"],
     "whatLabel": "What",
     "what": "Automated vertical irrigation system with Arduino, sensors, pumps and solar power, aligned with six UN Sustainable Development Goals.",
     "roleLabel": "Emilio's role"
@@ -649,6 +725,92 @@
       }
     ]
   },
+  "awards": {
+    "title": "// Certifications & Awards",
+    "items": {
+      "lasc26-rocket": {
+        "source": "LASC 2026",
+        "category": "Competition",
+        "highlight": "9th",
+        "highlightLabel": "of 25 teams",
+        "title": "Rocket Challenge — 1 km category",
+        "detail": "Placed 9th of 25 in the 1 km category at the Latin American Space Challenge 2026 in Brazil, flying IGNIS v2.2."
+      },
+      "lasc26-cansat": {
+        "source": "LASC 2026",
+        "category": "Competition",
+        "highlight": "9th",
+        "highlightLabel": "of 50 teams",
+        "title": "Satellite Challenge — CanSat Mission Leader",
+        "detail": "Placed 9th of 50 in the CanSat category at the Latin American Space Challenge 2026 in Brazil with an IGNIS-derived CanSat."
+      },
+      "frc24": {
+        "source": "FIRST Robotics",
+        "category": "Competition",
+        "highlight": "WC",
+        "highlightLabel": "Qualifier",
+        "title": "World Championship Houston 2024",
+        "detail": "Qualified for FIRST World Championship in Houston, TX by winning the Hermosillo Regional — Team Daedalus."
+      },
+      "enmice25-2nd": {
+        "source": "ENMICE 2025",
+        "category": "Competition",
+        "highlight": "2nd",
+        "highlightLabel": "Place",
+        "title": "Project Presentation — WIRIKUTA 1.1",
+        "detail": "Test bench for experimental rocketry. Awarded 2nd place in project presentation at ENMICE 2025."
+      },
+      "enmice25-conduct": {
+        "source": "ENMICE 2025",
+        "category": "Award",
+        "highlight": "★",
+        "highlightLabel": "Honorary",
+        "title": "Honorary Recognition for Team Conduct",
+        "detail": "Recognition for team behavior and sportsmanship at ENMICE 2025."
+      },
+      "expo25": {
+        "source": "Tec de Monterrey",
+        "category": "Competition",
+        "highlight": "1st",
+        "highlightLabel": "Place",
+        "title": "Engineering Expo — Physical Prototype",
+        "detail": "1st place in the Physical Prototype category at the Engineering Expo 2025 — Ignitia Rocket Lab."
+      },
+      "toefl": {
+        "source": "ETS",
+        "category": "Certification",
+        "highlight": "99",
+        "highlightLabel": "TOEFL iBT",
+        "title": "C1 CEFR — Academic English",
+        "detail": "Score 99 out of 120. C1 CEFR level. Tested April 2025."
+      },
+      "robotics-course": {
+        "source": "UNAM-affiliated",
+        "category": "Certification",
+        "highlight": "10",
+        "highlightLabel": "Final grade",
+        "title": "Advanced Robotics Course",
+        "detail": "Asociación de Robótica Aplicada y Ciencias de la Tecnología · 45 hours · July 2024."
+      },
+      "bicultural": {
+        "source": "Tec de Monterrey",
+        "category": "Academic",
+        "highlight": "96",
+        "highlightLabel": "GPA / 100",
+        "title": "Honorable Mention — Bicultural HS",
+        "detail": "GPA 96/100. Honorable mention awarded at graduation from Bicultural High School — May 2025."
+      }
+    }
+  },
+  "boot": {
+    "skip": "CLICK TO SKIP"
+  },
+  "tags": {
+    "rocketry": "Rocketry",
+    "robotics": "Robotics",
+    "volunteering": "Volunteering",
+    "sustainability": "Sustainability"
+  },
   "titles": {
     "home": "Emilio Guadarrama — Electronics and Semiconductor Engineering",
     "ignis": "IGNIS Flight Computer — Emilio Guadarrama",

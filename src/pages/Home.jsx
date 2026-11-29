@@ -302,7 +302,7 @@ export default function Home() {
                       <p style={{ fontSize: 14, color: '#c8c8c8', lineHeight: 1.7, maxWidth: 560 }}>{projects[0].desc}</p>
                     </div>
                     <div style={{ border: '1px solid #242424', overflow: 'hidden', flexShrink: 0, borderRadius: 'var(--radius-sm)' }} className="featured-pcb">
-                      <img src="/photos/ignis/v2-board.jpg" alt="IGNIS v2 flight computer board"
+                      <img src="/photos/ignis/v2-board.jpg" alt={t('projects.featuredImageAlt')}
                         style={{ width: 200, height: 140, objectFit: 'cover', display: 'block' }} />
                     </div>
                   </div>
@@ -480,7 +480,7 @@ function CVDropdown({ label }) {
                   fontFamily: "'JetBrains Mono', monospace",
                   fontSize: 9, color: '#8a8a8a', letterSpacing: '0.06em',
                 }}>
-                  PDF ↓
+                  PDF ↗
                 </span>
               </a>
             ))}

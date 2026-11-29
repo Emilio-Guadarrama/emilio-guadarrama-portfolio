@@ -79,7 +79,7 @@ export default function Ignitia() {
           <div>
           <div style={{ display: 'flex', gap: 8, marginBottom: 20, flexWrap: 'wrap' }}>
             <Tag amber>LASC 2026</Tag>
-            <Tag>Rocketry</Tag>
+            <Tag>{t('tags.rocketry')}</Tag>
             <Tag>Tec de Monterrey</Tag>
           </div>
           <h1 style={{ fontSize: 'clamp(36px, 6vw, 60px)', fontWeight: 700, color: 'var(--text-primary)', letterSpacing: '-0.035em', lineHeight: 1.02, marginBottom: 12 }}>

@@ -1,97 +1,18 @@
 import { useState, useRef, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { useTranslation } from 'react-i18next'
 
+// Card text lives in awards.items.<key> in the translation files
 const ITEMS = [
-  {
-    key: 'lasc26-rocket',
-    source: 'LASC 2026',
-    category: 'Competition',
-    highlight: '9th',
-    highlightLabel: 'of 25 teams',
-    title: 'Rocket Challenge — 1 km category',
-    detail: 'Placed 9th of 25 in the 1 km category at the Latin American Space Challenge 2026 in Brazil, flying IGNIS v2.2.',
-    amber: true,
-  },
-  {
-    key: 'lasc26-cansat',
-    source: 'LASC 2026',
-    category: 'Competition',
-    highlight: '9th',
-    highlightLabel: 'of 50 teams',
-    title: 'Satellite Challenge — CanSat Mission Leader',
-    detail: 'Placed 9th of 50 in the CanSat category at the Latin American Space Challenge 2026 in Brazil with an IGNIS-derived CanSat.',
-    amber: true,
-  },
-  {
-    key: 'frc24',
-    source: 'FIRST Robotics',
-    category: 'Competition',
-    highlight: 'WC',
-    highlightLabel: 'Qualifier',
-    title: 'World Championship Houston 2024',
-    detail: 'Qualified for FIRST World Championship in Houston, TX by winning the Hermosillo Regional — Team Daedalus.',
-    amber: false,
-  },
-  {
-    key: 'enmice25-2nd',
-    source: 'ENMICE 2025',
-    category: 'Competition',
-    highlight: '2nd',
-    highlightLabel: 'Place',
-    title: 'Project Presentation — WIRIKUTA 1.1',
-    detail: 'Test bench for experimental rocketry. Awarded 2nd place in project presentation at ENMICE 2025.',
-    amber: true,
-  },
-  {
-    key: 'enmice25-conduct',
-    source: 'ENMICE 2025',
-    category: 'Award',
-    highlight: '★',
-    highlightLabel: 'Honorary',
-    title: 'Honorary Recognition for Team Conduct',
-    detail: 'Recognition for team behavior and sportsmanship at ENMICE 2025.',
-    amber: true,
-  },
-  {
-    key: 'expo25',
-    source: 'Tec de Monterrey',
-    category: 'Competition',
-    highlight: '1st',
-    highlightLabel: 'Place',
-    title: 'Engineering Expo — Physical Prototype',
-    detail: '1st place in the Physical Prototype category at the Engineering Expo 2025 — Ignitia Rocket Lab.',
-    amber: true,
-  },
-  {
-    key: 'toefl',
-    source: 'ETS',
-    category: 'Certification',
-    highlight: '99',
-    highlightLabel: 'TOEFL iBT',
-    title: 'C1 CEFR — Academic English',
-    detail: 'Score 99 out of 120. C1 CEFR level. Tested April 2025.',
-    amber: false,
-  },
-  {
-    key: 'robotics-course',
-    source: 'UNAM-affiliated',
-    category: 'Certification',
-    highlight: '10',
-    highlightLabel: 'Final grade',
-    title: 'Advanced Robotics Course',
-    detail: 'Asociación de Robótica Aplicada y Ciencias de la Tecnología · 45 hours · July 2024.',
-    amber: false,
-  },
-  {
-    key: 'bicultural',
-    source: 'Tec de Monterrey',
-    category: 'Academic',
-    highlight: '96',
-    highlightLabel: 'GPA / 100',
-    title: 'Honorable Mention — Bicultural HS',
-    detail: 'GPA 96/100. Honorable mention awarded at graduation from Bicultural High School — May 2025.',
-    amber: false,
-  },
+  { key: 'lasc26-rocket',    amber: true  },
+  { key: 'lasc26-cansat',    amber: true  },
+  { key: 'frc24',            amber: false },
+  { key: 'enmice25-2nd',     amber: true  },
+  { key: 'enmice25-conduct', amber: true  },
+  { key: 'expo25',           amber: true  },
+  { key: 'toefl',            amber: false },
+  { key: 'robotics-course',  amber: false },
+  { key: 'bicultural',       amber: false },
 ]
 
 // Duplicate for seamless infinite loop
@@ -107,6 +28,7 @@ function normalizeX(val, halfWidth) {
 }
 
 export default function AwardsCarousel() {
+  const { t } = useTranslation()
   const [active,    setActive]    = useState(null)
   const trackRef    = useRef(null)
   const containerRef = useRef(null)
@@ -223,7 +145,7 @@ export default function AwardsCarousel() {
           fontSize: 11, letterSpacing: '0.12em',
           textTransform: 'uppercase', color: '#8a8a8a',
         }}>
-          // Certifications &amp; Awards
+          {t('awards.title')}
         </div>
       </Reveal>
 
@@ -267,6 +189,8 @@ export default function AwardsCarousel() {
 
 /* ── Single card ───────────────────────────────────────────────────── */
 function Card({ item, isCopy, isActive, onToggle }) {
+  const { t } = useTranslation()
+  const text = t(`awards.items.${item.key}`, { returnObjects: true })
   const detailId = isCopy ? undefined : `award-${item.key}`
   const accentColor  = item.amber ? '#b89060' : '#d8d8d8'
   const borderColor  = isActive
@@ -317,7 +241,7 @@ function Card({ item, isCopy, isActive, onToggle }) {
           color: '#8a8a8a', lineHeight: 1.4,
           maxWidth: 120,
         }}>
-          {item.source}
+          {text.source}
         </span>
         <span style={{
           fontFamily: "'JetBrains Mono', monospace",
@@ -329,7 +253,7 @@ function Card({ item, isCopy, isActive, onToggle }) {
           flexShrink: 0,
           borderRadius: 2,
         }}>
-          {item.category}
+          {text.category}
         </span>
       </div>
 
@@ -341,14 +265,14 @@ function Card({ item, isCopy, isActive, onToggle }) {
           letterSpacing: '-0.02em',
           color: accentColor,
         }}>
-          {item.highlight}
+          {text.highlight}
         </div>
         <div style={{
           fontFamily: "'JetBrains Mono', monospace",
           fontSize: 10, color: '#8a8a8a',
           marginTop: 4, letterSpacing: '0.04em',
         }}>
-          {item.highlightLabel}
+          {text.highlightLabel}
         </div>
       </div>
 
@@ -368,7 +292,7 @@ function Card({ item, isCopy, isActive, onToggle }) {
           onMouseDown={isCopy ? (e) => e.preventDefault() : undefined}
           onClick={onToggle}
         >
-          {item.title}
+          {text.title}
         </button>
       </div>
 
@@ -393,7 +317,7 @@ function Card({ item, isCopy, isActive, onToggle }) {
               lineHeight: 1.6,
               fontFamily: "'JetBrains Mono', monospace",
             }}>
-              {item.detail}
+              {text.detail}
             </div>
           </motion.div>
         )}

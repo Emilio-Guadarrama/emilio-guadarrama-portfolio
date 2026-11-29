@@ -12,35 +12,35 @@ import {
 const projectLinks = [
   {
     name: 'IGNIS Flight Computer',
-    desc: 'Open-source avionics · flown at LASC 2026',
+    descKey: 'nav.desc.ignis',
     link: '/projects/ignis',
     amber: true,
     Icon: Cpu,
   },
   {
     name: 'LASC 2026 CanSat',
-    desc: 'Mission Leader · 9th of 50 teams',
+    descKey: 'nav.desc.satellite',
     link: '/projects/satellite',
     amber: true,
     Icon: Radio,
   },
   {
     name: 'Ignitia Rocket Lab',
-    desc: 'Student rocketry · Tec de Monterrey',
+    descKey: 'nav.desc.ignitia',
     link: '/projects/ignitia',
     amber: true,
     Icon: Flame,
   },
   {
     name: 'FIRST Robotics — Team Daedalus',
-    desc: 'Won Regional Hermosillo · Houston WC 2024',
+    descKey: 'nav.desc.frc',
     link: '/projects/frc',
     amber: false,
     Icon: Bot,
   },
   {
     name: 'Water Growth Solutions',
-    desc: 'Smart irrigation · Arduino · solar power',
+    descKey: 'nav.desc.wgs',
     link: '/projects/wgs',
     amber: false,
     Icon: Droplets,
@@ -51,14 +51,14 @@ const projectLinks = [
 const volunteeringLinks = [
   {
     name: 'TECHO México',
-    desc: 'Emergency housing · Area Monitor · Jalisco',
+    descKey: 'nav.desc.techo',
     link: '/volunteering/techo',
     amber: false,
     Icon: Home,
   },
   {
-    name: 'FIFA World Cup 2026™',
-    desc: 'Ceremonies volunteer · Guadalajara',
+    nameKey: 'fifawc.hero.title',
+    descKey: 'nav.desc.fifa',
     link: '/volunteering/fifa-wc',
     amber: false,
     Icon: Trophy,
@@ -109,6 +109,7 @@ function MenuToggleIcon({ open, duration = 300 }) {
 
 /* ── Project card (dropdown & mobile) ─────────────────────────────── */
 function ProjectCard({ proj, onClick }) {
+  const { t } = useTranslation()
   const [hovered, setHovered] = useState(false)
   const accent = proj.amber ? '#b89060' : '#d8d8d8'
   const iconBg  = proj.amber ? '#120e06' : '#111111'
@@ -149,13 +150,13 @@ function ProjectCard({ proj, onClick }) {
           color: proj.amber ? '#b89060' : '#d8d8d8',
           marginBottom: 3,
         }}>
-          {proj.name}
+          {proj.nameKey ? t(proj.nameKey) : proj.name}
         </div>
         <div style={{
           fontFamily: "'JetBrains Mono', monospace",
           fontSize: 10, color: '#8a8a8a', lineHeight: 1.5,
         }}>
-          {proj.desc}
+          {t(proj.descKey)}
         </div>
       </div>
     </Link>
@@ -321,7 +322,7 @@ export default function Navbar() {
           <Link
             to="/"
             className="nav-logo"
-            aria-label="Emilio Guadarrama — Home"
+            aria-label={t('nav.home')}
             onClick={(e) => {
               if (isHome) {
                 e.preventDefault()
@@ -418,7 +419,7 @@ export default function Navbar() {
                       letterSpacing: '0.08em',
                       paddingLeft: 12,
                     }}>
-                      // 5 active projects
+                      {t('nav.activeProjects')}
                     </div>
                   </motion.div>
                 )}
@@ -495,7 +496,7 @@ export default function Navbar() {
                       letterSpacing: '0.08em',
                       paddingLeft: 12,
                     }}>
-                      // 2 volunteering programs
+                      {t('nav.volunteerPrograms')}
                     </div>
                   </motion.div>
                 )}
@@ -609,7 +610,7 @@ export default function Navbar() {
                           fontFamily: "'JetBrains Mono', monospace",
                           fontSize: 9, color: '#8a8a8a', letterSpacing: '0.06em',
                         }}>
-                          PDF ↓
+                          PDF ↗
                         </span>
                       </a>
                     ))}
@@ -735,7 +736,7 @@ export default function Navbar() {
               borderRadius: 'var(--radius-sm)',
             }}
           >
-            CV EN <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 9, color: '#8a8a8a' }}>PDF ↓</span>
+            CV EN <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 9, color: '#8a8a8a' }}>PDF ↗</span>
           </a>
           <a
             href="/brand_assets/Resume_Spanish.pdf"
@@ -749,7 +750,7 @@ export default function Navbar() {
               borderRadius: 'var(--radius-sm)',
             }}
           >
-            CV ES <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 9, color: '#8a8a8a' }}>PDF ↓</span>
+            CV ES <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 9, color: '#8a8a8a' }}>PDF ↗</span>
           </a>
         </div>
       </MobileMenu>

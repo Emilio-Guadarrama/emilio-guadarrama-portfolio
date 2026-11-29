@@ -6,7 +6,7 @@ export default function WGS() {
   const { t } = useTranslation()
   usePageTitle(t('titles.wgs'))
 
-  const techs = ['Arduino', 'Sensors', 'Bluetooth / Wi-Fi', 'Web interface', 'Solar power']
+  const techs = t('wgs.techs', { returnObjects: true })
 
   return (
     <div style={{ paddingTop: 60 }}>
@@ -18,7 +18,7 @@ export default function WGS() {
           </Link>
 
           <div style={{ display: 'flex', gap: 8, marginBottom: 20, flexWrap: 'wrap' }}>
-            {['IoT', 'Sustainability', 'Arduino'].map((tag) => (
+            {['IoT', t('tags.sustainability'), 'Arduino'].map((tag) => (
               <span
                 key={tag}
                 style={{

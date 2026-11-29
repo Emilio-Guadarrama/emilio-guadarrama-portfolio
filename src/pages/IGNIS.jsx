@@ -8,38 +8,6 @@ import { usePageTitle } from '../hooks/usePageTitle'
 
 const P = '/photos'
 
-// Hardware tables come from the IGNIS v2 and v5 repository READMEs
-const v2Hardware = [
-  ['MCU', 'ESP32-S3-WROOM-1-N8R8'],
-  ['RF telemetry', 'RFM95W · 915 MHz LoRa · SMA antenna'],
-  ['Barometer', 'BMP180'],
-  ['IMU', 'MPU-6050 · 6-DOF'],
-  ['GPS', 'Adafruit Ultimate GPS breakout'],
-  ['Storage', 'MicroSD · SPI'],
-  ['Power', 'Dual AMS1117 · VBAT → 5 V → 3.3 V'],
-  ['Pyro', '2-channel MOSFET deployment'],
-  ['PCB', '4-layer · Altium Designer · JLCPCB fab'],
-]
-
-const v5Hardware = [
-  ['MCU', 'ESP32-S3-WROOM-1-N16R8 · 16 MB flash / 8 MB PSRAM'],
-  ['RF telemetry', 'RFM95W · 915 MHz LoRa · SMA antenna port'],
-  ['GNSS', 'u-blox SAM-M10Q · integrated patch antenna'],
-  ['IMU', 'LSM6DSV32X · 6-DOF · ±32 g / ±4000 dps'],
-  ['Barometer', 'Infineon DPS368 (BMP280 drop-in compatible)'],
-  ['Storage', 'MicroSD · SPI · card detect'],
-  ['Power', 'Dual AMS1117 · VBAT → 5 V → 3.3 V · battery monitoring'],
-  ['USB', 'USB-C 2.0 · ESD protected · native USB programming'],
-  ['Pyro', '2 channels · optically isolated MOSFET · continuity sensing'],
-  ['PCB', '4-layer · Ø75 mm · JLCPCB fabrication and assembly'],
-]
-
-const designDecisions = [
-  { decision: 'ESP32-S3 as MCU', reason: 'Native USB (no USB-UART bridge), dual-core LX7 at 240 MHz, octal PSRAM for flight logging' },
-  { decision: 'Dual AMS1117 instead of XL4005 buck', reason: 'XL4005 not available in Mexico; thermal analysis: 0.95 W on the 5 V stage, 0.68 W on 3.3 V — acceptable for a short flight' },
-  { decision: 'LoRa 915 MHz', reason: 'Long range, low power, license-free band in Latin America' },
-]
-
 // Revisions that get their own section on this page
 const revAnchor = { 'v2': 'v2', 'v2.2': 'flight', 'v5': 'v5' }
 
@@ -90,6 +58,12 @@ export default function IGNIS() {
   const platformHw = list('ignis.platform.hardware')
   const firmware = list('ignis.platform.firmware')
   const decisionHeaders = list('ignis.decisions.headers')
+  const designDecisions = list('ignis.decisions.rows')
+  // Hardware tables come from the IGNIS v2 and v5 repository READMEs
+  const v2Hardware = list('ignis.v2.hardwareRows')
+  const v5Hardware = list('ignis.v5.hardwareRows')
+  const heroTags = list('ignis.hero.tags')
+  const viewLabel = (k) => t(`ignis.v2.designLabels.${k}`)
 
   const boardPhotos = [
     { src: `${P}/ignis/v2-board.jpg`, caption: c('ignis.board') },
@@ -109,14 +83,14 @@ export default function IGNIS() {
   ]
   // PCB viewer: one view at a time, chosen from the labelled thumbnails
   const designFiles = [
-    { src: `${P}/ignis/v2-3d-top.jpg`, caption: c('ignis.top3d'), label: '3D · top' },
-    { src: `${P}/ignis/v2-3d-side.jpg`, caption: c('ignis.side3d'), label: '3D · angled' },
-    { src: `${P}/ignis/v2-3d-bottom.jpg`, caption: c('ignis.bottom3d'), label: '3D · bottom' },
-    { src: `${P}/ignis/v2-layer-top.jpg`, caption: c('ignis.layerTop'), label: 'Top copper' },
-    { src: `${P}/ignis/v2-layer-gnd.jpg`, caption: c('ignis.layerGnd'), label: 'GND plane' },
-    { src: `${P}/ignis/v2-layer-pwr.jpg`, caption: c('ignis.layerPwr'), label: 'PWR plane' },
-    { src: `${P}/ignis/v2-layer-bottom.jpg`, caption: c('ignis.layerBottom'), label: 'Bottom copper' },
-    { src: `${P}/ignis/v2-schematic.jpg`, caption: c('ignis.schematic'), label: 'Schematic' },
+    { src: `${P}/ignis/v2-3d-top.jpg`, caption: c('ignis.top3d'), label: viewLabel('top3d') },
+    { src: `${P}/ignis/v2-3d-side.jpg`, caption: c('ignis.side3d'), label: viewLabel('side3d') },
+    { src: `${P}/ignis/v2-3d-bottom.jpg`, caption: c('ignis.bottom3d'), label: viewLabel('bottom3d') },
+    { src: `${P}/ignis/v2-layer-top.jpg`, caption: c('ignis.layerTop'), label: viewLabel('layerTop') },
+    { src: `${P}/ignis/v2-layer-gnd.jpg`, caption: c('ignis.layerGnd'), label: viewLabel('layerGnd') },
+    { src: `${P}/ignis/v2-layer-pwr.jpg`, caption: c('ignis.layerPwr'), label: viewLabel('layerPwr') },
+    { src: `${P}/ignis/v2-layer-bottom.jpg`, caption: c('ignis.layerBottom'), label: viewLabel('layerBottom') },
+    { src: `${P}/ignis/v2-schematic.jpg`, caption: c('ignis.schematic'), label: viewLabel('schematic') },
   ]
   const flightPhotos = [
     { video: `${P}/lasc/ignition-launch.mp4`, poster: `${P}/lasc/ignition-launch-poster.jpg`, caption: c('lasc.ignition') },
@@ -140,8 +114,7 @@ export default function IGNIS() {
               <div style={{ display: 'flex', gap: 8, marginBottom: 20, flexWrap: 'wrap' }}>
                 <Tag amber>IGNIS</Tag>
                 <Tag amber>LASC 2026</Tag>
-                <Tag>Avionics</Tag>
-                <Tag>Open source</Tag>
+                {heroTags.map((tag) => <Tag key={tag}>{tag}</Tag>)}
               </div>
               <h1 style={{ fontSize: 'clamp(36px, 6vw, 64px)', fontWeight: 700, color: 'var(--text-primary)', letterSpacing: '-0.035em', lineHeight: 1.02, marginBottom: 12 }}>
                 {t('ignis.hero.title')}

@@ -40,7 +40,7 @@ export default function FRC() {
         <div style={wrap}>
           <Link to="/" className="back-link">{t('frc.hero.back')}</Link>
           <div style={{ display: 'flex', gap: 8, marginBottom: 20, flexWrap: 'wrap' }}>
-            {['Robotics', 'FIRST', 'Team Daedalus 7102'].map((tag) => <Tag key={tag}>{tag}</Tag>)}
+            {[t('tags.robotics'), 'FIRST', 'Team Daedalus 7102'].map((tag) => <Tag key={tag}>{tag}</Tag>)}
           </div>
           <h1 style={{ fontSize: 'clamp(32px, 5vw, 52px)', fontWeight: 700, color: 'var(--text-primary)', letterSpacing: '-0.03em', lineHeight: 1.05, marginBottom: 24 }}>
             {t('frc.hero.title')}
