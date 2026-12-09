@@ -1,5 +1,5 @@
 /**
- * Terminal-style contact form.
+ * Contact section: email first (send or copy), then a plain message form.
  *
  * Email delivery via Formspree (free tier — 50 submissions/month).
  * Setup:
@@ -8,64 +8,23 @@
  *   3. Replace FORMSPREE_ID below with your actual ID
  */
 
-import { useState, useRef } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Mail, MapPin } from 'lucide-react'
+import { Mail, MapPin, Copy, Check, FileText } from 'lucide-react'
 import { GitHubIcon, LinkedInIcon } from './icons'
 import { Reveal } from './Reveal'
 
 const FORMSPREE_ID = 'xpqoveeo' // ← replace with your Formspree form ID
 const ENDPOINT     = `https://formspree.io/f/${FORMSPREE_ID}`
-
-/* ── Contact info rows ─────────────────────────────────────────────── */
-const contactInfo = [
-  {
-    Icon: Mail,
-    label: 'emilio.guadarrama@outlook.com',
-    href: 'mailto:emilio.guadarrama@outlook.com',
-  },
-  {
-    Icon: LinkedInIcon,
-    label: 'linkedin.com/in/emilioguadarrama',
-    href: 'https://www.linkedin.com/in/emilioguadarrama/',
-  },
-  {
-    Icon: GitHubIcon,
-    label: 'github.com/Emilio-Guadarrama',
-    href: 'https://github.com/Emilio-Guadarrama',
-  },
-  {
-    Icon: MapPin,
-    labelKey: 'contact.location',
-    href: null,
-  },
-]
-
-/* ── Blinking cursor ───────────────────────────────────────────────── */
-function Cursor() {
-  return (
-    <motion.span
-      animate={{ opacity: [1, 0, 1] }}
-      transition={{ duration: 1, repeat: Infinity, ease: 'steps(1)' }}
-      style={{
-        display: 'inline-block',
-        width: 7, height: 13,
-        background: '#d8d8d8',
-        verticalAlign: 'middle',
-        marginLeft: 2,
-      }}
-    />
-  )
-}
+const EMAIL        = 'emilio.guadarrama@outlook.com'
 
 /* ── Main component ────────────────────────────────────────────────── */
 export default function ContactForm() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const [form,   setForm]   = useState({ name: '', email: '', message: '' })
   const [status, setStatus] = useState('idle') // idle | sending | sent | error
-  const [focused, setFocused] = useState(null)
-  const refocusName = useRef(false) // set by "New message"
+  const refocusName = useRef(false) // set by "Write another message"
 
   const handleChange = (e) => {
     setForm(prev => ({ ...prev, [e.target.name]: e.target.value }))
@@ -100,335 +59,178 @@ export default function ContactForm() {
   }
 
   const fields = [
-    { key: 'name',    type: 'text'     },
-    { key: 'email',   type: 'email'    },
+    { key: 'name',    type: 'text',     autoComplete: 'name'  },
+    { key: 'email',   type: 'email',    autoComplete: 'email' },
     { key: 'message', type: 'textarea' },
   ]
+
+  const cvHref = i18n.language === 'es' ? '/brand_assets/Resume_Spanish.pdf' : '/brand_assets/Resume_English.pdf'
 
   return (
     <section id="contact" style={{ padding: '96px 0', borderTop: '1px solid #1a1a1a' }}>
       <div style={{ maxWidth: 1100, margin: '0 auto', padding: '0 24px' }}>
 
-        {/* Header */}
         <Reveal y={10}>
-          <div style={{
-            fontFamily: "'JetBrains Mono', monospace",
-            fontSize: 11, letterSpacing: '0.12em',
-            textTransform: 'uppercase', color: '#8a8a8a', marginBottom: 12,
-          }}>
-            {t('contact.terminal.eyebrow')}
-          </div>
-          <h2 style={{
-            fontSize: 'clamp(32px, 4vw, 48px)', fontWeight: 700,
-            color: '#f0f0f0', letterSpacing: '-0.03em', lineHeight: 1.1,
-            marginBottom: 48,
-          }}>
+          <h2 className="section-heading" style={{ marginBottom: 12 }}>
             {t('contact.getInTouch')}
           </h2>
+          <p style={{ fontSize: 16, color: '#c8c8c8', lineHeight: 1.6, marginBottom: 40, maxWidth: '60ch' }}>
+            {t('contact.intro')}
+          </p>
         </Reveal>
 
-        {/* Two-column layout */}
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: '1fr 1fr',
-            gap: 48,
-            alignItems: 'start',
-          }}
-          className="contact-form-grid"
-        >
+        <div className="contact-grid">
 
-          {/* ── Left: Terminal form panel */}
+          {/* ── Left: email first, then the other ways to reach me */}
           <Reveal>
-            <div style={{
-              border: '1px solid #242424',
-              background: '#0a0a0a',
-              overflow: 'hidden',
-              borderRadius: 'var(--radius-md)',
-            }}>
-              {/* Terminal chrome */}
-              <div style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: 6,
-                padding: '10px 14px',
-                borderBottom: '1px solid #1a1a1a',
-                background: '#0d0d0d',
-              }}>
-                {/* Traffic-light dots */}
-                {['#ff5f57', '#febc2e', '#28c840'].map((c, i) => (
-                  <div key={i} style={{ width: 10, height: 10, borderRadius: '50%', background: c, opacity: 0.85 }} />
-                ))}
-                <span style={{
-                  fontFamily: "'JetBrains Mono', monospace",
-                  fontSize: 10, color: '#8a8a8a',
-                  letterSpacing: '0.1em', marginLeft: 8,
-                }}>
-                  {t('contact.terminal.title')}
-                </span>
+            <div>
+              <a href={`mailto:${EMAIL}`} className="contact-email">{EMAIL}</a>
+              <div className="contact-email-actions">
+                <a href={`mailto:${EMAIL}`} className="hero-btn hero-btn-primary">
+                  <Mail size={16} aria-hidden="true" /> {t('contact.emailMe')}
+                </a>
+                <CopyEmailButton label={t('contact.copyEmail')} doneLabel={t('contact.copied')} />
               </div>
+
+              <ul className="contact-list">
+                <li>
+                  <a href="https://www.linkedin.com/in/emilioguadarrama/" target="_blank" rel="noopener noreferrer" className="contact-row">
+                    <span className="contact-icon"><LinkedInIcon size={15} /></span>
+                    linkedin.com/in/emilioguadarrama
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/Emilio-Guadarrama" target="_blank" rel="noopener noreferrer" className="contact-row">
+                    <span className="contact-icon"><GitHubIcon size={15} /></span>
+                    github.com/Emilio-Guadarrama
+                  </a>
+                </li>
+                <li>
+                  <a href={cvHref} target="_blank" rel="noopener noreferrer" className="contact-row">
+                    <span className="contact-icon"><FileText size={15} strokeWidth={1.75} aria-hidden="true" /></span>
+                    {t('contact.cv')}
+                  </a>
+                </li>
+                <li>
+                  <div className="contact-row is-static">
+                    <span className="contact-icon"><MapPin size={15} strokeWidth={1.75} aria-hidden="true" /></span>
+                    {t('contact.location')}
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </Reveal>
+
+          {/* ── Right: message form */}
+          <Reveal delay={0.12}>
+            <div className="contact-card">
+              <h3 className="subheading" style={{ marginBottom: 20 }}>{t('contact.form.title')}</h3>
 
               {/* Announces progress; stays mounted so changes are read out */}
               <div role="status" className="sr-only">
                 {status === 'idle' ? '' : t(`contact.status.${status}`)}
               </div>
 
-              {/* Form body */}
               <AnimatePresence mode="wait">
                 {status === 'sent' ? (
-                  /* ── Success state */
-                  <motion.div
-                    key="success"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    style={{ padding: '32px 20px', minHeight: 320 }}
-                  >
-                    <div style={{
-                      fontFamily: "'JetBrains Mono', monospace",
-                      fontSize: 12, color: '#d8d8d8', lineHeight: 2,
-                    }}>
-                      <div style={{ color: '#8a8a8a' }}>$ transmit --status</div>
-                      <div>{t('contact.terminal.received')}</div>
-                      <div>{t('contact.terminal.routing', { email: 'emilio.guadarrama@outlook.com' })}</div>
-                      <div style={{ marginTop: 16, color: '#d8d8d8' }}>
-                        {t('contact.terminal.sent')} <Cursor />
-                      </div>
-                      <button
-                        // The submit button is gone, so give keyboard users a place to be
-                        autoFocus
-                        type="button"
-                        onClick={() => { refocusName.current = true; setStatus('idle') }}
-                        style={{
-                          marginTop: 24,
-                          background: 'none', border: '1px solid #242424',
-                          padding: '6px 14px',
-                          fontFamily: "'JetBrains Mono', monospace",
-                          fontSize: 11, color: '#8a8a8a', cursor: 'pointer',
-                          letterSpacing: '0.08em',
-                          transition: 'color 0.15s ease, border-color 0.15s ease',
-                          borderRadius: 'var(--radius-sm)',
-                        }}
-                        onMouseEnter={(e) => { e.currentTarget.style.color = '#d8d8d8'; e.currentTarget.style.borderColor = '#3a3a3a' }}
-                        onMouseLeave={(e) => { e.currentTarget.style.color = '#8a8a8a'; e.currentTarget.style.borderColor = '#242424' }}
-                      >
-                        {t('contact.terminal.newMessage')}
-                      </button>
-                    </div>
+                  <motion.div key="sent" initial={{ opacity: 0 }} animate={{ opacity: 1 }} style={{ minHeight: 280 }}>
+                    <p style={{ fontSize: 18, fontWeight: 600, color: '#f0f0f0', marginBottom: 24 }}>{t('contact.form.sent')}</p>
+                    <button
+                      // The submit button is gone, so give keyboard users a place to be
+                      autoFocus
+                      type="button"
+                      className="hero-btn hero-btn-secondary"
+                      onClick={() => { refocusName.current = true; setStatus('idle') }}
+                    >
+                      {t('contact.form.newMessage')}
+                    </button>
                   </motion.div>
                 ) : (
-                  /* ── Form */
-                  <motion.form
-                    key="form"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    onSubmit={handleSubmit}
-                    style={{ padding: '4px 0 0' }}
-                  >
-                    {fields.map((field, i) => {
-                      const isFocused = focused === field.key
-                      const hasVal    = form[field.key].length > 0
-                      return (
-                        <div
-                          key={field.key}
-                          style={{
-                            borderBottom: i < fields.length - 1 ? '1px solid #1a1a1a' : 'none',
-                            padding: '14px 20px',
-                            background: isFocused ? '#0f0f0f' : 'transparent',
-                            transition: 'background 0.12s ease',
-                          }}
-                        >
-                          {/* Prompt label */}
-                          <label htmlFor={`contact-${field.key}`} style={{
-                            fontFamily: "'JetBrains Mono', monospace",
-                            fontSize: 11,
-                            color: isFocused || hasVal ? '#d8d8d8' : '#8a8a8a',
-                            letterSpacing: '0.06em',
-                            marginBottom: 6,
-                            display: 'flex', alignItems: 'center', gap: 6,
-                            transition: 'color 0.15s ease',
-                          }}>
-                            <span aria-hidden="true" style={{ color: isFocused ? '#d8d8d8' : '#242424' }}>›</span>
-                            {t(`contact.terminal.vars.${field.key}`)}:
-                            <span className="sr-only">{t(`contact.fields.${field.key}`)}</span>
-                          </label>
+                  <motion.form key="form" initial={{ opacity: 0 }} animate={{ opacity: 1 }} onSubmit={handleSubmit}>
+                    {fields.map((field) => (
+                      <div key={field.key} className="contact-field">
+                        <label htmlFor={`contact-${field.key}`} className="contact-label">
+                          {t(`contact.form.labels.${field.key}`)}
+                        </label>
+                        {field.type === 'textarea' ? (
+                          <textarea
+                            id={`contact-${field.key}`}
+                            className="contact-input"
+                            name={field.key}
+                            value={form[field.key]}
+                            onChange={handleChange}
+                            rows={5}
+                            required
+                          />
+                        ) : (
+                          <input
+                            id={`contact-${field.key}`}
+                            className="contact-input"
+                            ref={field.key === 'name' ? (el) => {
+                              if (el && refocusName.current) { refocusName.current = false; el.focus() }
+                            } : undefined}
+                            name={field.key}
+                            type={field.type}
+                            autoComplete={field.autoComplete}
+                            value={form[field.key]}
+                            onChange={handleChange}
+                            required
+                          />
+                        )}
+                      </div>
+                    ))}
 
-                          {/* Input */}
-                          {field.type === 'textarea' ? (
-                            <textarea
-                              id={`contact-${field.key}`}
-                              className="contact-input"
-                              name={field.key}
-                              value={form[field.key]}
-                              onChange={handleChange}
-                              onFocus={() => setFocused(field.key)}
-                              onBlur={() => setFocused(null)}
-                              placeholder={t(`contact.terminal.placeholders.${field.key}`)}
-                              rows={5}
-                              required
-                              style={{
-                                width: '100%',
-                                background: 'none', border: 'none',
-                                resize: 'none',
-                                fontFamily: "'JetBrains Mono', monospace",
-                                fontSize: 13, color: '#f0f0f0', lineHeight: 1.7,
-                                caretColor: '#d8d8d8',
-                              }}
-                            />
-                          ) : (
-                            <input
-                              id={`contact-${field.key}`}
-                              className="contact-input"
-                              ref={field.key === 'name' ? (el) => {
-                                if (el && refocusName.current) { refocusName.current = false; el.focus() }
-                              } : undefined}
-                              name={field.key}
-                              type={field.type}
-                              value={form[field.key]}
-                              onChange={handleChange}
-                              onFocus={() => setFocused(field.key)}
-                              onBlur={() => setFocused(null)}
-                              placeholder={t(`contact.terminal.placeholders.${field.key}`)}
-                              required
-                              style={{
-                                width: '100%',
-                                background: 'none', border: 'none',
-                                fontFamily: "'JetBrains Mono', monospace",
-                                fontSize: 13, color: '#f0f0f0',
-                                caretColor: '#d8d8d8',
-                              }}
-                            />
-                          )}
-                        </div>
-                      )
-                    })}
-
-                    {/* Submit */}
-                    <div style={{ padding: '16px 20px', borderTop: '1px solid #1a1a1a' }}>
-                      {status === 'error' && (
-                        <div style={{
-                          fontFamily: "'JetBrains Mono', monospace",
-                          fontSize: 11, color: '#c8c8c8', marginBottom: 12,
-                          letterSpacing: '0.04em',
-                        }}>
-                          {t('contact.terminal.failed')}
-                        </div>
-                      )}
-                      <SubmitButton sending={status === 'sending'} />
-                    </div>
+                    {status === 'error' && (
+                      <p role="alert" style={{ fontSize: 14, color: '#f0f0f0', marginBottom: 12 }}>
+                        {t('contact.form.failed')}
+                      </p>
+                    )}
+                    <button
+                      type="submit"
+                      // aria-disabled keeps keyboard focus on the button while sending
+                      aria-disabled={status === 'sending'}
+                      className="hero-btn hero-btn-secondary contact-submit"
+                    >
+                      {status === 'sending' ? t('contact.form.sending') : t('contact.form.submit')}
+                    </button>
                   </motion.form>
                 )}
               </AnimatePresence>
             </div>
           </Reveal>
-
-          {/* ── Right: Contact info */}
-          <Reveal delay={0.12}>
-            <div style={{ display: 'flex', flexDirection: 'column', paddingTop: 8 }}>
-              {contactInfo.map(({ Icon, label, labelKey, href }, i) => (
-                <ContactInfoRow
-                  key={i}
-                  Icon={Icon}
-                  label={labelKey ? t(labelKey) : label}
-                  href={href}
-                  isLast={i === contactInfo.length - 1}
-                />
-              ))}
-            </div>
-          </Reveal>
         </div>
       </div>
-
     </section>
   )
 }
 
-/* ── Contact info row ──────────────────────────────────────────────── */
-function ContactInfoRow({ Icon, label, href, isLast }) {
-  const [hovered, setHovered] = useState(false)
+/* ── Copy-email button: copies the address, confirms for 2 s ──────── */
+function CopyEmailButton({ label, doneLabel }) {
+  const [copied, setCopied] = useState(false)
+  const timer = useRef(null)
+  useEffect(() => () => clearTimeout(timer.current), [])
 
-  const inner = (
-    <div style={{
-      display: 'flex', alignItems: 'center', gap: 16,
-      padding: '20px 0',
-      borderBottom: isLast ? 'none' : '1px solid #1a1a1a',
-    }}>
-      <div style={{
-        width: 36, height: 36, flexShrink: 0,
-        display: 'flex', alignItems: 'center', justifyContent: 'center',
-        border: `1px solid ${hovered ? '#2a2a2a' : '#242424'}`,
-        background: '#111111',
-        transition: 'border-color 0.15s ease',
-        borderRadius: 'var(--radius-sm)',
-      }}>
-        <Icon size={15} color={hovered ? '#c8c8c8' : '#8a8a8a'} strokeWidth={1.75} />
-      </div>
-      <span style={{
-        fontFamily: "'JetBrains Mono', monospace",
-        fontSize: 13,
-        color: hovered ? '#f0f0f0' : '#c8c8c8',
-        letterSpacing: '0.01em', lineHeight: 1.4,
-        transition: 'color 0.15s ease',
-      }}>
-        {label}
-      </span>
-    </div>
-  )
-
-  if (!href) return inner
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL)
+    } catch {
+      // Older browsers: fall back to a hidden textarea
+      const ta = document.createElement('textarea')
+      ta.value = EMAIL
+      ta.setAttribute('readonly', '')
+      ta.style.position = 'absolute'; ta.style.left = '-9999px'
+      document.body.appendChild(ta); ta.select()
+      try { document.execCommand('copy') } finally { ta.remove() }
+    }
+    setCopied(true)
+    clearTimeout(timer.current)
+    timer.current = setTimeout(() => setCopied(false), 2000)
+  }
 
   return (
-    <a
-      href={href}
-      target={href.startsWith('http') ? '_blank' : undefined}
-      rel="noopener noreferrer"
-      style={{ textDecoration: 'none', display: 'block' }}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-    >
-      {inner}
-    </a>
-  )
-}
-
-/* ── Submit button ─────────────────────────────────────────────────── */
-function SubmitButton({ sending }) {
-  const { t } = useTranslation()
-  const [hovered, setHovered] = useState(false)
-  return (
-    <button
-      type="submit"
-      // aria-disabled keeps keyboard focus on the button while sending
-      aria-disabled={sending}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      style={{
-        width: '100%',
-        display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
-        background: hovered && !sending ? '#141414' : 'transparent',
-        border: `1px solid ${hovered && !sending ? '#3a3a3a' : '#242424'}`,
-        padding: '12px 20px',
-        fontFamily: "'JetBrains Mono', monospace",
-        fontSize: 12, fontWeight: 500,
-        color: sending ? '#8a8a8a' : hovered ? '#f0f0f0' : '#d8d8d8',
-        letterSpacing: '0.1em',
-        cursor: sending ? 'not-allowed' : 'pointer',
-        transition: 'background 0.12s ease, border-color 0.12s ease, color 0.12s ease',
-        borderRadius: 'var(--radius-sm)',
-      }}
-    >
-      {sending ? (
-        <>
-          <motion.span
-            animate={{ opacity: [1, 0.3, 1] }}
-            transition={{ duration: 1, repeat: Infinity }}
-          >
-            ›_
-          </motion.span>
-          {t('contact.terminal.sending')}
-        </>
-      ) : (
-        t('contact.terminal.submit')
-      )}
+    <button type="button" onClick={copy} className="hero-btn hero-btn-secondary" aria-live="polite">
+      {copied ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
+      {copied ? doneLabel : label}
     </button>
   )
 }

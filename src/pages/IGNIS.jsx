@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Tag, SectionLabel } from '../components/ui'
+import { Tag } from '../components/ui'
 import Gallery from '../components/Gallery'
 import MobileCollapse from '../components/MobileCollapse'
 import { GitHubIcon } from '../components/icons'
@@ -139,13 +139,22 @@ export default function IGNIS() {
 
             <Gallery items={boardPhotos} columns={1} aspect="16 / 10" />
           </div>
+
+          <nav className="page-toc" aria-labelledby="ignis-toc-title">
+            <h2 id="ignis-toc-title" className="page-toc-title">{t('ignis.toc.title')}</h2>
+            <ul>
+              {['revisions', 'v2', 'flight', 'failures', 'v5', 'platform'].map((id) => (
+                <li key={id}><a href={`#${id}`} className="text-link">{t(`ignis.toc.${id}`)}</a></li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </section>
 
       {/* ── REVISIONS ── */}
-      <section style={section}>
+      <section id="revisions" style={section}>
         <div style={wrap}>
-          <SectionLabel>{t('ignis.revisions.title')}</SectionLabel>
+          <h2 style={{ ...h2, marginBottom: 24 }}>{t('ignis.revisions.title')}</h2>
           <ol className="rev-track" style={{ listStyle: 'none' }}>
             {revisions.map((r) => {
               const anchor = revAnchor[r.rev]
@@ -232,7 +241,7 @@ export default function IGNIS() {
       </section>
 
       {/* ── FAILURE ANALYSIS ── */}
-      <section style={section}>
+      <section id="failures" style={section}>
         <div style={wrap}>
           <h2 style={h2}>{t('ignis.failures.title')}</h2>
           <p style={lead}>{t('ignis.failures.lead')}</p>
@@ -298,7 +307,7 @@ export default function IGNIS() {
       </section>
 
       {/* ── PLATFORM + FIRMWARE ── */}
-      <section style={section}>
+      <section id="platform" style={section}>
         <div style={wrap}>
           <h2 style={{ ...h2, marginBottom: 40 }}>{t('ignis.platform.title')}</h2>
           <div className="split-2" style={{ marginBottom: 64 }}>
@@ -348,7 +357,7 @@ export default function IGNIS() {
       {/* ── TOOLS ── */}
       <section style={{ padding: '64px 0' }}>
         <div style={wrap}>
-          <SectionLabel>{t('ignis.docs.title')}</SectionLabel>
+          <h2 style={{ ...h2, marginBottom: 20 }}>{t('ignis.docs.title')}</h2>
           <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
             {['Altium Designer', 'ESP32-S3', 'RFM95W LoRa', 'u-blox GNSS', 'C/C++', 'Python', 'JLCPCB / LCSC'].map((tool) => (
               <Tag key={tool}>{tool}</Tag>

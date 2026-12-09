@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { usePageTitle } from '../hooks/usePageTitle'
+import { Tag, SectionHeading } from '../components/ui'
 
 export default function WGS() {
   const { t } = useTranslation()
@@ -18,21 +19,7 @@ export default function WGS() {
           </Link>
 
           <div style={{ display: 'flex', gap: 8, marginBottom: 20, flexWrap: 'wrap' }}>
-            {['IoT', t('tags.sustainability'), 'Arduino'].map((tag) => (
-              <span
-                key={tag}
-                style={{
-                  display: 'inline-flex',
-                  fontFamily: "'JetBrains Mono', monospace",
-                  fontSize: 11,
-                  padding: '3px 8px',
-                  border: '1px solid #242424',
-                  color: '#8a8a8a',
-                }}
-              >
-                {tag}
-              </span>
-            ))}
+            {['IoT', t('tags.sustainability'), 'Arduino'].map((tag) => <Tag key={tag}>{tag}</Tag>)}
           </div>
 
           <h1
@@ -49,13 +36,7 @@ export default function WGS() {
           <div style={{ fontSize: 20, color: '#8a8a8a', marginBottom: 8, fontWeight: 400 }}>
             {t('wgs.hero.subtitle')}
           </div>
-          <div
-            style={{
-              fontFamily: "'JetBrains Mono', monospace",
-              fontSize: 12,
-              color: '#8a8a8a',
-            }}
-          >
+          <div style={{ fontSize: 14, color: '#8a8a8a' }}>
             {t('wgs.hero.context')}
           </div>
         </div>
@@ -64,18 +45,7 @@ export default function WGS() {
       {/* Overview */}
       <section style={{ padding: '64px 0' }}>
         <div style={{ maxWidth: 1100, margin: '0 auto', padding: '0 24px' }}>
-          <div
-            style={{
-              fontFamily: "'JetBrains Mono', monospace",
-              fontSize: 11,
-              letterSpacing: '0.12em',
-              textTransform: 'uppercase',
-              color: '#8a8a8a',
-              marginBottom: 24,
-            }}
-          >
-            {t('wgs.overview')}
-          </div>
+          <SectionHeading>{t('wgs.overview')}</SectionHeading>
 
           <div
             style={{ display: 'grid', gridTemplateColumns: '1fr 280px', gap: 48, alignItems: 'start' }}
@@ -97,52 +67,17 @@ export default function WGS() {
                     borderBottom: i === 2 ? '1px solid #1a1a1a' : 'none',
                   }}
                 >
-                  <div
-                    style={{
-                      fontFamily: "'JetBrains Mono', monospace",
-                      fontSize: 10,
-                      letterSpacing: '0.1em',
-                      textTransform: 'uppercase',
-                      color: '#8a8a8a',
-                      paddingTop: 2,
-                    }}
-                  >
-                    {row.k}
-                  </div>
-                  <div style={{ fontSize: 14, color: '#c8c8c8', lineHeight: 1.6 }}>{row.v}</div>
+                  <div style={{ fontSize: 13, fontWeight: 600, color: '#8a8a8a', paddingTop: 2 }}>{row.k}</div>
+                  <div style={{ fontSize: 15, color: '#c8c8c8', lineHeight: 1.6 }}>{row.v}</div>
                 </div>
               ))}
             </div>
 
             {/* Technologies */}
             <div>
-              <div
-                style={{
-                  fontFamily: "'JetBrains Mono', monospace",
-                  fontSize: 10,
-                  letterSpacing: '0.12em',
-                  textTransform: 'uppercase',
-                  color: '#8a8a8a',
-                  marginBottom: 16,
-                }}
-              >
-                {t('wgs.tech')}
-              </div>
+              <h3 className="subheading" style={{ marginBottom: 16 }}>{t('wgs.tech')}</h3>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-                {techs.map((tech) => (
-                  <span
-                    key={tech}
-                    style={{
-                      fontFamily: "'JetBrains Mono', monospace",
-                      fontSize: 11,
-                      padding: '4px 10px',
-                      border: '1px solid #242424',
-                      color: '#c8c8c8',
-                    }}
-                  >
-                    {tech}
-                  </span>
-                ))}
+                {techs.map((tech) => <Tag key={tech}>{tech}</Tag>)}
               </div>
             </div>
           </div>

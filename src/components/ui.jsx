@@ -15,9 +15,9 @@ export function Tag({ children, amber }) {
         display: 'inline-flex',
         alignItems: 'center',
         fontFamily: 'var(--font-mono)',
-        fontSize: 11,
+        fontSize: 12,
         fontWeight: 500,
-        letterSpacing: '0.06em',
+        letterSpacing: '0.02em',
         padding: '3px 8px',
         border: `1px solid ${amber ? 'var(--amber-border)' : 'var(--border)'}`,
         color: amber ? 'var(--amber)' : 'var(--text-muted)',
@@ -28,6 +28,17 @@ export function Tag({ children, amber }) {
       {children}
     </span>
   )
+}
+
+/* SectionHeading: the real <h2> for a section (Inter, large). Use it
+ * instead of SectionLabel wherever the label is the section's title. */
+export function SectionHeading({ children, id, animate = false, mb }) {
+  const inner = (
+    <h2 id={id} className="section-heading" style={mb != null ? { marginBottom: mb } : undefined}>
+      {children}
+    </h2>
+  )
+  return animate ? <Reveal y={10}>{inner}</Reveal> : inner
 }
 
 export function SectionLabel({ children, animate = false, mb = 24 }) {

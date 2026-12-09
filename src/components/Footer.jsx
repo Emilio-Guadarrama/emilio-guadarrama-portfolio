@@ -40,7 +40,6 @@ export default function Footer() {
             style={{
               fontSize: 13,
               color: '#8a8a8a',
-              fontFamily: "'JetBrains Mono', monospace",
             }}
           >
             {t('footer.role')}
@@ -48,14 +47,16 @@ export default function Footer() {
         </div>
 
         {/* Center: social links */}
-        <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
+        <div className="footer-icons" style={{ display: 'flex', gap: 4, alignItems: 'center', margin: '0 -12px' }}>
           <a
             href="mailto:emilio.guadarrama@outlook.com"
             aria-label={t('footer.email')}
             style={{
               display: 'flex',
               alignItems: 'center',
-              gap: 6,
+              justifyContent: 'center',
+              width: 44,
+              height: 44,
               color: '#8a8a8a',
               fontSize: 13,
               transition: 'color 0.15s ease',
@@ -74,7 +75,9 @@ export default function Footer() {
             style={{
               display: 'flex',
               alignItems: 'center',
-              gap: 6,
+              justifyContent: 'center',
+              width: 44,
+              height: 44,
               color: '#8a8a8a',
               fontSize: 13,
               transition: 'color 0.15s ease',
@@ -93,7 +96,9 @@ export default function Footer() {
             style={{
               display: 'flex',
               alignItems: 'center',
-              gap: 6,
+              justifyContent: 'center',
+              width: 44,
+              height: 44,
               color: '#8a8a8a',
               fontSize: 13,
               transition: 'color 0.15s ease',
@@ -109,9 +114,8 @@ export default function Footer() {
         {/* Right: copyright */}
         <div
           style={{
-            fontSize: 12,
+            fontSize: 13,
             color: '#8a8a8a',
-            fontFamily: "'JetBrains Mono', monospace",
           }}
         >
           {t('footer.copyright', { year: new Date().getFullYear() })}

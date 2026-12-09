@@ -21,19 +21,19 @@
     }
   },
   "hero": {
-    "title": "Electronics and Semiconductor Engineering Student",
-    "subtitle": "Embedded Hardware & PCB Design",
-    "role": "Vice President & Electronics & Avionics Lead at Ignitia Rocket Lab · Tec de Monterrey",
+    "headline": "I design, build and fly rocket flight computers.",
+    "who": "Electronics and Semiconductor Engineering student at Tec de Monterrey. Vice President and Electronics & Avionics Lead at Ignitia Rocket Lab.",
     "description": "Lead designer of IGNIS, an open-source rocket flight computer flown at LASC 2026, with hands-on work in schematic capture, multilayer layout, bring-up, flight-data analysis and design for manufacturing.",
-    "viewProjects": "View Projects",
-    "ignis": "See IGNIS",
-    "downloadCV": "Download CV"
+    "openTo": "Open to embedded hardware and PCB design internships",
+    "ignis": "See the IGNIS case study",
+    "downloadCV": "Download CV",
+    "email": "Email"
   },
   "stats": [
-    { "value": "IGNIS",      "label": "Flight computer flown at LASC 2026", "amber": true },
-    { "value": "9th / 45",   "label": "LASC 2026 Rocket Challenge · 1 km",  "amber": false },
-    { "value": "9th / 50",   "label": "LASC 2026 Satellite Challenge",      "amber": false },
-    { "value": "v1 → v5",    "label": "IGNIS hardware revisions",           "amber": false }
+    {"value": "Flown", "label": "IGNIS v2.2 was the primary flight computer at LASC 2026, Brazil"},
+    {"value": "9th of 45", "label": "teams in the LASC 2026 Rocket Challenge, 1 km category"},
+    {"value": "v1 to v5", "label": "IGNIS hardware revisions, each driven by bench and flight findings"},
+    {"value": "Vice President", "label": "of a 30-member team; I lead its 9-person avionics area"}
   ],
   "about": {
     "title": "About",
@@ -43,14 +43,15 @@
     "institution": "Tecnológico de Monterrey, Campus Guadalajara",
     "period": "Aug 2025 – Jun 2029 (expected)",
     "languagesLabel": "Languages",
+    "eduLangTitle": "Education and languages",
     "languages": [
-      { "code": "ES", "name": "ESPAÑOL", "level": "Native",             "percent": 100 },
-      { "code": "EN", "name": "ENGLISH", "level": "C1 CEFR · TOEFL 99", "percent": 88 },
-      { "code": "DE", "name": "DEUTSCH", "level": "Elementary",         "percent": 18  }
+      { "code": "ES", "name": "Español", "level": "Native",             "percent": 100 },
+      { "code": "EN", "name": "English", "level": "C1 CEFR · TOEFL 99", "percent": 88 },
+      { "code": "DE", "name": "Deutsch", "level": "Elementary",         "percent": 18  }
     ]
   },
   "skills": {
-    "title": "Technical Skills",
+    "title": "Technical skills",
     "groups": [
       { "name": "Hardware & PCB", "items": ["Altium Designer", "Schematic capture", "4-layer PCB layout", "RF layout", "Power distribution", "BOM management"] },
       { "name": "Embedded", "items": ["ESP32-S3", "C / C++ · Arduino", "SPI · I2C · UART · USB", "LoRa (RFM95W / SX1276)", "GNSS", "Sensor integration"] },
@@ -61,6 +62,7 @@
   },
   "experience": {
     "title": "Experience",
+    "cvLink": "Read the full CV (PDF)",
     "items": [
       {
         "org": "Ignitia Rocket Lab",
@@ -73,14 +75,10 @@
             "title": "Vice President & Electronics & Avionics Lead",
             "period": "Jan 2026 – Feb 2027",
             "bullets": [
-              "**Lead hardware designer** of IGNIS, an **open-source rocket flight computer** (ESP32-S3, LoRa telemetry, GNSS, IMU, barometer, two opto-isolated pyro channels). Responsible for architecture, schematics, 4-layer PCB layout, RF and power design, sourcing, bring-up and lab debugging.",
-              "Developed **successive IGNIS revisions (v1 to v5)** based on issues found during bring-up, bench and flight testing, including floating sensor pins, shared-SPI initialization, USB-C net errors, pyro-channel wiring and watchdog resets.",
-              "Flew IGNIS v2.2 as the primary flight computer at **LASC 2026 (Brazil)**, placing 9th of 45 in the Rocket Challenge 1 km category. Analyzed test and competition **flight logs in Python**; measured 188 ms barometric apogee-detection latency.",
-              "Mission Leader of the team's CanSat: 9th of 50 in the Satellite Challenge.",
-              "Redesigned v5 for **turnkey SMT assembly** at JLCPCB (109 placements, 40 BOM lines) after component availability problems on v4. Checked stock and lifecycle before layout and prepared a manufacturing package for **repeatable production** independent of the original designer.",
-              "Defined **firmware requirements** and validated successive flight-software changes through bench and flight testing: 8-state flight state machine, barometric apogee detection, safety interlocks, LoRa telemetry and SD logging.",
-              "**Vice President** of a 30-member team; lead the 9-member avionics & electronics area.",
-              "**Trained the new generation:** taught Altium Designer through a series of challenges until the new electronics members designed VEGA v1.3, a simplified flight computer, on their own. Presented the team's electronics and avionics at FIL Guadalajara 2026."
+              "Lead hardware designer of IGNIS from v1 to v5; each revision fixed problems found in bring-up, bench and flight testing, such as floating sensor pins and watchdog resets.",
+              "Analyzed test and competition flight logs in Python; measured 188 ms barometric apogee-detection latency.",
+              "Defined firmware requirements and validated them on the bench and in flight: 8-state flight state machine, safety interlocks, LoRa telemetry and SD logging.",
+              "Vice President of a 30-member team; lead the 9-person avionics area and trained new members in Altium Designer until they designed VEGA v1.3 on their own."
             ],
             "image": "/photos/lasc/avionics-bay.jpg",
             "imageAlt": "Final integration of the avionics bay at LASC 2026",
@@ -103,8 +101,7 @@
             "title": "Electronics & Avionics Division Member",
             "period": "Aug 2025 – Dec 2025",
             "bullets": [
-              "Contributed to the electronics and avionics division of the team.",
-              "Competed at **ENMICE 2025**: 2nd place project presentation and Honorary Recognition for Team Conduct."
+              "Competed at ENMICE 2025: 2nd place in project presentation and Honorary Recognition for Team Conduct."
             ],
             "image": "/photos/ignitia/enmice-booth.jpg",
             "imageAlt": "Our booth at ENMICE 2025",
@@ -152,52 +149,101 @@
     "title": "Projects",
     "featuredLabel": "Featured",
     "featuredImageAlt": "IGNIS v2 flight computer board",
-    "viewProject": "View Project →",
+    "viewProject": "View project",
+    "moreTitle": "More projects",
     "items": [
       { "key": "ignis", "name": "IGNIS Flight Computer", "tags": ["LASC 2026", "Flown"], "desc": "Open-source rocket flight computer, v1 to v5. ESP32-S3, LoRa telemetry, GNSS, IMU, barometer and two opto-isolated pyro channels. v2.2 flew at LASC 2026 as the primary flight computer.", "link": "/projects/ignis", "amber": true },
       { "key": "satellite", "image": "/photos/lasc/patch-cansat.png", "imageFit": "contain", "name": "LASC 2026 CanSat", "tags": ["LASC 2026", "9th of 50"], "desc": "Mission Leader. IGNIS-derived CanSat with vibration sensing, LoRa telemetry and independent parachute recovery.", "link": "/projects/satellite", "amber": true },
       { "key": "ignitia", "image": "/photos/ignis/v2-silkscreen.jpg", "name": "Ignitia Rocket Lab", "tags": ["Rocketry"], "desc": "Tec de Monterrey student rocketry team. Vice President and lead of the 9-member electronics area.", "link": "/projects/ignitia", "amber": false },
       { "key": "frc", "image": "/photos/frc/2024-robot.jpg", "name": "FIRST Robotics — Team Daedalus", "tags": ["Robotics"], "desc": "3-year journey from technician to Mechanical Lead. Won Regional Hermosillo 2024, qualified World Championship.", "link": "/projects/frc", "amber": false },
-      { "key": "wgs", "name": "Water Growth Solutions", "tags": ["IoT", "Sustainability"], "desc": "Automated vertical irrigation with Arduino, sensors, pumps and solar power. Electronics, firmware and web interface.", "link": "/projects/wgs", "amber": false },
-      { "key": "techo", "image": "/photos/techo/2026-handover.jpg", "name": "TECHO México", "tags": ["Volunteering"], "desc": "Emergency housing builds in Jalisco. Volunteer → Crew Co-Leader → Crew Leader → Area Monitor.", "link": "/volunteering/techo", "amber": false }
+      { "key": "wgs", "name": "Water Growth Solutions", "tags": ["IoT", "Sustainability"], "desc": "Automated vertical irrigation with Arduino, sensors, pumps and solar power. Electronics, firmware and web interface.", "link": "/projects/wgs", "amber": false }
+    ]
+  },
+  "featured": {
+    "title": "IGNIS flight computer",
+    "openSource": "Open source",
+    "lead": "An open-source rocket flight computer I designed from scratch: ESP32-S3, LoRa telemetry, GNSS, IMU, barometer and two opto-isolated pyro channels.",
+    "facts": [
+      {
+        "k": "My role",
+        "v": "Lead hardware designer: architecture, schematics, 4-layer PCB layout, RF and power design, sourcing, bring-up and lab debugging."
+      },
+      {
+        "k": "Result",
+        "v": "v2.2 flew as the primary flight computer at LASC 2026 in Brazil, where the team placed 9th of 45 in the 1 km Rocket Challenge."
+      },
+      {
+        "k": "Built for production",
+        "v": "v5 was redesigned for turnkey SMT assembly at JLCPCB: 109 placements and 40 BOM lines, so it can be built without its original designer."
+      }
+    ],
+    "failureLabel": "From the failure analysis",
+    "benchAlt": "IGNIS v2 during bring-up on the bench",
+    "railAlt": "Emilio beside the IGNIS 1 rocket on the launch rail at LASC 2026, Brazil"
+  },
+  "volunteering": {
+    "title": "Volunteering",
+    "cta": "View details",
+    "items": [
+      {
+        "key": "techo",
+        "image": "/photos/techo/2026-handover.jpg",
+        "name": "TECHO México",
+        "desc": "Emergency housing builds in Jalisco. Volunteer → Crew Co-Leader → Crew Leader → Area Monitor.",
+        "link": "/volunteering/techo",
+        "amber": false
+      },
+      {
+        "key": "fifa",
+        "image": "/photos/fifa/pre-match-ceremony.jpg",
+        "name": "FIFA World Cup 2026™",
+        "desc": "Pre-match ceremony cast volunteer at Guadalajara Stadium.",
+        "link": "/volunteering/fifa-wc",
+        "amber": false
+      }
     ]
   },
   "achievements": {
-    "title": "Achievements",
+    "title": "Awards and certifications",
+    "groups": {"competition": "Competitions", "academic": "Certifications and academics"},
     "items": [
-      { "title": "LASC 2026", "desc": "9th of 45 · Rocket Challenge, 1 km category · 9th of 50 · Satellite Challenge (CanSat Mission Leader)", "logo": "lasc", "org": "LASC" },
-      { "title": "FIRST World Championship 2024", "desc": "Qualified as Hermosillo Regional winner · Team Daedalus", "logo": "first", "org": "FIRST" },
-      { "title": "ENMICE 2025", "desc": "2nd place project presentation (WIRIKUTA 1.1 test bench) + Honorary Recognition for Team Conduct", "logo": "enmice", "org": "ENMICE" },
-      { "title": "Engineering Expo TEC 2025", "desc": "1st place Physical Prototype · Ignitia Rocket Lab", "logo": "tec", "org": "Tecnológico de Monterrey" },
-      { "title": "TOEFL iBT", "desc": "Score 99 · C1 CEFR · ETS · April 2025", "logo": "ets", "org": "ETS" },
-      { "title": "Advanced Robotics Course", "desc": "Asociación de Robótica Aplicada y Ciencias de la Tecnología (UNAM) · July 2024 · 45 h · Final grade 10/10", "logo": "unam", "org": "UNAM" },
-      { "title": "Honorable Mention", "desc": "Bicultural High School · GPA 96/100 · Tec de Monterrey · May 2025", "logo": "tec", "org": "Tecnológico de Monterrey" }
+      { "title": "LASC 2026", "desc": "9th of 45 · Rocket Challenge, 1 km category · 9th of 50 · Satellite Challenge (CanSat Mission Leader)", "logo": "lasc", "org": "LASC",
+ "group": "competition" },
+      { "title": "FIRST World Championship 2024", "desc": "Qualified as Hermosillo Regional winner · Team Daedalus", "logo": "first", "org": "FIRST",
+ "group": "competition" },
+      { "title": "ENMICE 2025", "desc": "2nd place project presentation (WIRIKUTA 1.1 test bench) + Honorary Recognition for Team Conduct", "logo": "enmice", "org": "ENMICE",
+ "group": "competition" },
+      { "title": "Engineering Expo TEC 2025", "desc": "1st place Physical Prototype · Ignitia Rocket Lab", "logo": "tec", "org": "Tecnológico de Monterrey",
+ "group": "competition" },
+      { "title": "TOEFL iBT", "desc": "Score 99/120 · C1 CEFR · ETS · April 2025", "logo": "ets", "org": "ETS",
+ "group": "academic" },
+      { "title": "Advanced Robotics Course", "desc": "Asociación de Robótica Aplicada y Ciencias de la Tecnología (UNAM) · July 2024 · 45 h · Final grade 10/10", "logo": "unam", "org": "UNAM",
+ "group": "academic" },
+      { "title": "Honorable Mention", "desc": "Bicultural High School · GPA 96/100 · Tec de Monterrey · May 2025", "logo": "tec", "org": "Tecnológico de Monterrey",
+ "group": "academic" }
     ]
   },
   "contact": {
     "title": "Contact",
     "location": "Monterrey, Nuevo León, Mexico",
     "getInTouch": "Get in touch",
-    "terminal": {
-      "eyebrow": "// Open Channel",
-      "title": "// MESSAGE TERMINAL — OPEN",
-      "vars": {
-        "name": "SENDER_NAME",
-        "email": "SENDER_EMAIL",
-        "message": "MESSAGE_BODY"
+    "intro": "Email me directly, or send a message with the form.",
+    "emailMe": "Email me",
+    "copyEmail": "Copy email",
+    "copied": "Email copied",
+    "cv": "Download my CV (PDF)",
+    "form": {
+      "title": "Send a message",
+      "labels": {
+        "name": "Name",
+        "email": "Email",
+        "message": "Message"
       },
-      "placeholders": {
-        "name": "Your name",
-        "email": "your@email.com",
-        "message": "Enter your message…"
-      },
-      "received": "› Packet received",
-      "routing": "› Routing to {{email}}",
+      "submit": "Send message",
+      "sending": "Sending…",
       "sent": "Message sent.",
-      "newMessage": "› New message",
-      "failed": "› Transmission failed — try again",
-      "submit": "›_ TRANSMIT MESSAGE →",
-      "sending": "TRANSMITTING…"
+      "newMessage": "Write another message",
+      "failed": "The message could not be sent. Try again, or email me directly."
     },
     "fields": {
       "name": "Your name",
@@ -218,6 +264,15 @@
     "copyright": "© {{year}} Emilio Guadarrama. All rights reserved."
   },
   "ignis": {
+    "toc": {
+      "title": "On this page",
+      "revisions": "Revisions",
+      "v2": "Flight hardware",
+      "flight": "LASC flight",
+      "failures": "Failure analysis",
+      "v5": "v5 redesign",
+      "platform": "Across revisions"
+    },
     "hero": {
       "title": "IGNIS Flight Computer",
       "subtitle": "Open-source rocket flight computer · Ignitia Rocket Lab · 2025 – Present",
@@ -752,7 +807,8 @@
         "v": "June 11 – July 19, 2026 · Canada, Mexico and the United States"
       }
     ]
-  },
+  }
+,
   "awards": {
     "title": "// Certifications & Awards",
     "items": {

@@ -14,8 +14,6 @@ import { Stagger } from './Reveal'
 import { staggerItem } from './variants'
 import { thumb } from './thumb'
 
-const mono = { fontFamily: 'var(--font-mono)' }
-
 // "**Lead hardware designer** of IGNIS" → bold keyword spans
 function Rich({ text }) {
   return text.split(/(\*\*[^*]+\*\*)/).map((part, i) =>
@@ -29,7 +27,7 @@ function ProjectLinks({ links }) {
   if (!links?.length) return null
   return (
     <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', marginTop: 14 }}>
-      {links.map((l) => <Link key={l.to} to={l.to} className="text-link">{l.label} →</Link>)}
+      {links.map((l) => <Link key={l.to} to={l.to} className="text-link">{l.label}</Link>)}
     </div>
   )
 }
@@ -49,7 +47,7 @@ export default function Experience({ items }) {
             <div style={{ minWidth: 0 }}>
               <h3 style={{ fontSize: 18, fontWeight: 600, color: 'var(--text-primary)', letterSpacing: '-0.01em', lineHeight: 1.3 }}>{org.org}</h3>
               {org.sub && <div style={{ fontSize: 14, color: 'var(--text-secondary)', marginTop: 2 }}>{org.sub}</div>}
-              <div style={{ ...mono, fontSize: 11, color: 'var(--text-secondary)', marginTop: 6 }}>
+              <div style={{ fontSize: 13, color: 'var(--text-muted)', marginTop: 4 }}>
                 {org.period} · {org.location}
               </div>
             </div>
@@ -61,7 +59,7 @@ export default function Experience({ items }) {
               <ul style={{ listStyle: 'none', display: 'flex', flexWrap: 'wrap', gap: '6px 24px' }}>
                 {org.roles.map((r) => (
                   <li key={r.title} style={{ fontSize: 14, color: 'var(--text-primary)' }}>
-                    <span style={{ ...mono, fontSize: 11, color: 'var(--text-secondary)', marginRight: 8 }}>{r.period}</span>
+                    <span style={{ fontSize: 13, color: 'var(--text-muted)', marginRight: 8 }}>{r.period}</span>
                     {r.title}
                   </li>
                 ))}
@@ -75,7 +73,7 @@ export default function Experience({ items }) {
                 <span className="exp-dot" aria-hidden="true" />
                 <div style={{ minWidth: 0 }}>
                   <h4 style={{ fontSize: 16, fontWeight: 600, color: 'var(--text-primary)', lineHeight: 1.35 }}>{r.title}</h4>
-                  <div style={{ ...mono, fontSize: 11, color: 'var(--text-secondary)', margin: '6px 0 12px' }}>{r.period}</div>
+                  <div style={{ fontSize: 13, color: 'var(--text-muted)', margin: '4px 0 12px' }}>{r.period}</div>
                   <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 8 }}>
                     {r.bullets.map((b, i) => (
                       <li key={i} style={{ display: 'grid', gridTemplateColumns: '16px 1fr', fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.65, maxWidth: '68ch' }}>

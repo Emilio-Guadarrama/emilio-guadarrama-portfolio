@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Tag, SectionLabel } from '../components/ui'
+import { Tag } from '../components/ui'
 import Gallery from '../components/Gallery'
 import { usePageTitle } from '../hooks/usePageTitle'
 
@@ -129,7 +129,7 @@ export default function Ignitia() {
             <Gallery items={lascPhotos} variant="carousel" />
           </div>
 
-          <SectionLabel>{t('ignitia.lasc.patchesTitle')}</SectionLabel>
+          <h3 className="subheading" style={{ marginBottom: 16 }}>{t('ignitia.lasc.patchesTitle')}</h3>
           <div className="patch-row">
             {patches.map((p) => (
               <figure key={p.src} style={{ margin: 0 }}>

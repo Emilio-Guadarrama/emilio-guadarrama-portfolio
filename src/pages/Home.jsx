@@ -1,16 +1,15 @@
-import { useState, useRef } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Reveal, Stagger } from '../components/Reveal'
 import { staggerItem } from '../components/variants'
-import { Tag, SectionLabel } from '../components/ui'
-import { GitHubIcon, LinkedInIcon } from '../components/icons'
+import { Tag, SectionHeading } from '../components/ui'
+import { GitHubIcon, LinkedInIcon, EmailIcon } from '../components/icons'
 import ContactForm from '../components/ContactForm'
 import Experience from '../components/Experience'
 import { thumb } from '../components/thumb'
-import AwardsCarousel from '../components/AwardsCarousel'
 import { ChevronDown } from 'lucide-react'
 
 /* ── Hero entrance variants (unchanged) ─────────────────────────────── */
@@ -24,19 +23,24 @@ const fadeUp = {
 
 
 export default function Home() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   usePageTitle(t('titles.home'))
   const stats        = t('stats',              { returnObjects: true })
   const skillGroups  = t('skills.groups',      { returnObjects: true })
   const expItems     = t('experience.items',   { returnObjects: true })
   const projects     = t('projects.items',     { returnObjects: true })
+  const otherProjects = Array.isArray(projects) ? projects.filter((p) => p.key !== 'ignis') : []
+  const volunteering = t('volunteering.items',  { returnObjects: true })
+  const featuredFacts = t('featured.facts',     { returnObjects: true })
+  const failures     = t('ignis.failures.items', { returnObjects: true })
+  const failure      = Array.isArray(failures) ? failures[1] : null
   const achievements = t('achievements.items', { returnObjects: true })
   const languages    = t('about.languages',    { returnObjects: true })
 
   return (
     <>
       {/* ── HERO ─────────────────────────────────────────────────────── */}
-      <section className="hero-section" style={{ paddingTop: 'calc(60px + 80px)', paddingBottom: 80, borderBottom: '1px solid #1a1a1a' }}>
+      <section id="about" className="hero-section" style={{ paddingTop: 'calc(60px + 80px)', paddingBottom: 80, borderBottom: '1px solid #1a1a1a' }}>
         <div
           style={{
             maxWidth: 1100, margin: '0 auto', padding: '0 24px',
@@ -55,61 +59,46 @@ export default function Home() {
             </motion.h1>
             </div>
 
-            <motion.div initial="hidden" animate="visible" variants={fadeUp} custom={1} className="hero-degree"
-              style={{ fontSize: 'clamp(19px, 2.4vw, 24px)', fontWeight: 500, color: '#f0f0f0',
-                letterSpacing: '-0.015em', lineHeight: 1.3, marginBottom: 6 }}>
-              {t('hero.title')}
-            </motion.div>
+            <motion.p initial="hidden" animate="visible" variants={fadeUp} custom={1} className="hero-headline">
+              {t('hero.headline')}
+            </motion.p>
 
-            <motion.div initial="hidden" animate="visible" variants={fadeUp} custom={2} className="hero-focus"
-              style={{ fontSize: 'clamp(16px, 2vw, 19px)', fontWeight: 400, color: '#c8c8c8',
-                letterSpacing: '-0.01em', marginBottom: 24 }}>
-              {t('hero.subtitle')}
-            </motion.div>
+            <motion.p initial="hidden" animate="visible" variants={fadeUp} custom={2} className="hero-who">
+              {t('hero.who')}
+            </motion.p>
 
-            <motion.div initial="hidden" animate="visible" variants={fadeUp} custom={3} className="hero-role"
-              style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 12, color: '#b89060',
-                borderLeft: '2px solid #b89060', paddingLeft: 12, marginBottom: 28, lineHeight: 1.5 }}>
-              {t('hero.role')}
-            </motion.div>
-
-            <motion.p initial="hidden" animate="visible" variants={fadeUp} custom={4} className="hero-desc"
-              style={{ fontSize: 15, color: '#c8c8c8', lineHeight: 1.7, maxWidth: 520, marginBottom: 36 }}>
+            <motion.p initial="hidden" animate="visible" variants={fadeUp} custom={3} className="hero-desc">
               {t('hero.description')}
             </motion.p>
 
-            <motion.div initial="hidden" animate="visible" variants={fadeUp} custom={5} className="hero-actions"
-              style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center' }}>
-              <Link to="#projects"
-                onClick={() => { const el = document.getElementById('projects'); if (el) el.scrollIntoView({ behavior: 'smooth' }) }}
-                style={{ display: 'inline-flex', alignItems: 'center', border: '1px solid #d8d8d8',
-                  padding: '10px 24px', fontSize: 14, fontWeight: 500, color: '#d8d8d8', textDecoration: 'none',
-                  transition: 'border-color 0.15s ease, color 0.15s ease', borderRadius: 'var(--radius-sm)' }}
-                onMouseEnter={(e) => { e.currentTarget.style.borderColor = '#f0f0f0'; e.currentTarget.style.color = '#f0f0f0' }}
-                onMouseLeave={(e) => { e.currentTarget.style.borderColor = '#d8d8d8'; e.currentTarget.style.color = '#d8d8d8' }}>
-                {t('hero.viewProjects')}
-              </Link>
-              <Link to="/projects/ignis" className="hero-btn-ignis">
-                {t('hero.ignis')} →
-              </Link>
-              <a href="https://github.com/Emilio-Guadarrama" target="_blank" rel="noopener noreferrer"
-                style={{ display: 'inline-flex', alignItems: 'center', gap: 8, border: '1px solid #242424',
-                  padding: '10px 20px', fontSize: 14, color: '#c8c8c8', textDecoration: 'none',
-                  transition: 'border-color 0.15s ease, color 0.15s ease', borderRadius: 'var(--radius-sm)' }}
-                onMouseEnter={(e) => { e.currentTarget.style.borderColor = '#2a2a2a'; e.currentTarget.style.color = '#f0f0f0' }}
-                onMouseLeave={(e) => { e.currentTarget.style.borderColor = '#242424'; e.currentTarget.style.color = '#c8c8c8' }}>
-                <GitHubIcon /> GitHub
-              </a>
-              <a href="https://www.linkedin.com/in/emilioguadarrama/" target="_blank" rel="noopener noreferrer"
-                style={{ display: 'inline-flex', alignItems: 'center', gap: 8, border: '1px solid #242424',
-                  padding: '10px 20px', fontSize: 14, color: '#c8c8c8', textDecoration: 'none',
-                  transition: 'border-color 0.15s ease, color 0.15s ease', borderRadius: 'var(--radius-sm)' }}
-                onMouseEnter={(e) => { e.currentTarget.style.borderColor = '#2a2a2a'; e.currentTarget.style.color = '#f0f0f0' }}
-                onMouseLeave={(e) => { e.currentTarget.style.borderColor = '#242424'; e.currentTarget.style.color = '#c8c8c8' }}>
-                <LinkedInIcon /> LinkedIn
-              </a>
+            <motion.p initial="hidden" animate="visible" variants={fadeUp} custom={4} className="hero-open">
+              {t('hero.openTo')}
+            </motion.p>
+
+            <motion.div initial="hidden" animate="visible" variants={fadeUp} custom={5} className="hero-actions">
               <CVDropdown label={t('hero.downloadCV')} />
+              <Link to="/projects/ignis" className="hero-btn hero-btn-secondary">
+                {t('hero.ignis')}
+              </Link>
             </motion.div>
+
+            <motion.ul initial="hidden" animate="visible" variants={fadeUp} custom={6} className="hero-links">
+              <li>
+                <a href="mailto:emilio.guadarrama@outlook.com" className="hero-link">
+                  <EmailIcon /> {t('hero.email')}
+                </a>
+              </li>
+              <li>
+                <a href="https://www.linkedin.com/in/emilioguadarrama/" target="_blank" rel="noopener noreferrer" className="hero-link">
+                  <LinkedInIcon /> LinkedIn
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/Emilio-Guadarrama" target="_blank" rel="noopener noreferrer" className="hero-link">
+                  <GitHubIcon /> GitHub
+                </a>
+              </li>
+            </motion.ul>
           </div>
 
           <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }}
@@ -136,57 +125,157 @@ export default function Home() {
           delayChildren={0.1}
         >
           {Array.isArray(stats) && stats.map((stat, i) => (
-            <motion.div key={i} variants={staggerItem}
+            <motion.div key={i} variants={staggerItem} className="stat"
               style={{
-                padding: '28px 0',
                 borderRight: i < stats.length - 1 ? '1px solid #1a1a1a' : 'none',
                 paddingLeft: i > 0 ? 24 : 0,
               }}>
-              <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 20, fontWeight: 600,
-                color: stat.amber ? '#b89060' : '#f0f0f0', marginBottom: 4 }}>
-                {stat.value}
-              </div>
-              <div style={{ fontSize: 12, color: '#8a8a8a', lineHeight: 1.4 }}>{stat.label}</div>
+              <div className="stat-value">{stat.value}</div>
+              <div className="stat-label">{stat.label}</div>
             </motion.div>
           ))}
         </Stagger>
       </section>
 
-      {/* ── ABOUT ────────────────────────────────────────────────────── */}
-      <section id="about" style={{ padding: '96px 0', borderBottom: '1px solid #1a1a1a' }}>
+      {/* ── FEATURED PROJECT: IGNIS ──────────────────────────────────── */}
+      <section id="projects" className="feature-section">
         <div style={{ maxWidth: 1100, margin: '0 auto', padding: '0 24px' }}>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 320px', gap: 64 }} className="about-grid">
+          <Reveal>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 16 }}>
+              <Tag amber>IGNIS</Tag>
+              <Tag amber>LASC 2026</Tag>
+              <Tag>{t('featured.openSource')}</Tag>
+            </div>
+            <SectionHeading mb={16}>{t('featured.title')}</SectionHeading>
+            <p className="feature-lead">{t('featured.lead')}</p>
+          </Reveal>
 
-            <Reveal>
-              <div>
-                <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, letterSpacing: '0.12em',
-                  textTransform: 'uppercase', color: '#8a8a8a', marginBottom: 12 }}>
-                  {t('about.title')}
+          <Reveal>
+            <Link to="/projects/ignis" className="feature-media" aria-label={t('hero.ignis')}>
+              <img src="/photos/ignis/v2-bench.jpg" alt={t('featured.benchAlt')} loading="lazy" decoding="async"
+                width={1600} height={1200} className="feature-img feature-img-main" />
+              <img src="/photos/lasc/ignis1-on-rail.jpg" alt={t('featured.railAlt')} loading="lazy" decoding="async"
+                className="feature-img feature-img-side" />
+            </Link>
+          </Reveal>
+
+          <Reveal>
+            <dl className="feature-facts">
+              {Array.isArray(featuredFacts) && featuredFacts.map((f) => (
+                <div key={f.k}>
+                  <dt>{f.k}</dt>
+                  <dd>{f.v}</dd>
                 </div>
-                <p style={{ fontSize: 16, color: '#c8c8c8', lineHeight: 1.8, maxWidth: 600 }}>
-                  {t('about.bio')}
-                </p>
+              ))}
+            </dl>
+          </Reveal>
+
+          {failure && (
+            <Reveal>
+              <div className="feature-failure">
+                <h3 className="subheading" style={{ marginBottom: 4 }}>{t('featured.failureLabel')}</h3>
+                <p style={{ fontSize: 15, color: '#c8c8c8', marginBottom: 16 }}>{failure.title}</p>
+                <dl className="feature-failure-grid">
+                  <div><dt>{t('ignis.failures.symptom')}</dt><dd>{failure.symptom}</dd></div>
+                  <div><dt>{t('ignis.failures.cause')}</dt><dd>{failure.cause}</dd></div>
+                  <div><dt>{t('ignis.failures.fix')}</dt><dd>{failure.fix}</dd></div>
+                </dl>
               </div>
             </Reveal>
+          )}
 
-            <Reveal delay={0.12}>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
+          <Link to="/projects/ignis" className="hero-btn hero-btn-secondary">
+            {t('hero.ignis')}
+          </Link>
+        </div>
+      </section>
+
+      {/* ── MORE PROJECTS ────────────────────────────────────────────── */}
+      <section id="more-projects" style={{ padding: '72px 0', borderBottom: '1px solid #1a1a1a' }}>
+        <div style={{ maxWidth: 1100, margin: '0 auto', padding: '0 24px' }}>
+          <SectionHeading animate>{t('projects.moreTitle')}</SectionHeading>
+          <Stagger className="cgrid projects-grid" stagger={0.07}>
+            {otherProjects.map((project) => <ProjectCard key={project.key} project={project} cta={t('projects.viewProject')} />)}
+          </Stagger>
+        </div>
+      </section>
+
+      {/* ── EXPERIENCE ───────────────────────────────────────────────── */}
+      <section id="experience" style={{ padding: '80px 0 64px', borderBottom: '1px solid #1a1a1a' }}>
+        <div style={{ maxWidth: 1100, margin: '0 auto', padding: '0 24px' }}>
+          <SectionHeading animate>{t('experience.title')}</SectionHeading>
+          <Experience items={expItems} />
+          <a href={i18n.language === 'es' ? '/brand_assets/Resume_Spanish.pdf' : '/brand_assets/Resume_English.pdf'}
+            target="_blank" rel="noopener noreferrer" className="text-link" style={{ marginTop: 24 }}>
+            {t('experience.cvLink')}
+          </a>
+        </div>
+      </section>
+
+      {/* ── TECHNICAL SKILLS ─────────────────────────────────────────── */}
+      <section id="skills" style={{ padding: '48px 0', borderBottom: '1px solid #1a1a1a' }}>
+        <div style={{ maxWidth: 1100, margin: '0 auto', padding: '0 24px' }}>
+          <SectionHeading animate>{t('skills.title')}</SectionHeading>
+          <Reveal>
+            <dl className="skills-list">
+              {Array.isArray(skillGroups) && skillGroups.map((group) => (
+                <div key={group.name} className="skills-row">
+                  <dt className="skills-name">{group.name}</dt>
+                  <dd className="skills-chips">
+                    {group.items.map((item) => <span key={item} className="skill-chip">{item}</span>)}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ── AWARDS AND CERTIFICATIONS ──────────────────────────────────
+          One static grid, grouped so every row is full: four competition
+          results (2 × 2), then three certifications and academics (3 across). */}
+      <section id="achievements" style={{ padding: '80px 0', borderBottom: '1px solid #1a1a1a' }}>
+        <div style={{ maxWidth: 1100, margin: '0 auto', padding: '0 24px' }}>
+          <SectionHeading animate>{t('achievements.title')}</SectionHeading>
+          {['competition', 'academic'].map((group) => (
+            <div key={group} className="ach-group">
+              <h3 className="subheading">{t(`achievements.groups.${group}`)}</h3>
+              <Stagger className={`ach-grid ach-grid-${group}`} stagger={0.06}>
+                {Array.isArray(achievements) && achievements.filter((a) => a.group === group).map((ach) => (
+                  <motion.div key={ach.title} variants={staggerItem} className="ach-card">
+                    <div style={{ minWidth: 0 }}>
+                      <h4 style={{ fontSize: 16, fontWeight: 600, color: '#f0f0f0', marginBottom: 6, lineHeight: 1.35 }}>
+                        {ach.title}
+                      </h4>
+                      <p style={{ fontSize: 14, color: '#c8c8c8', lineHeight: 1.6 }}>{ach.desc}</p>
+                    </div>
+                    {ach.logo && (
+                      <img src={`/logos/${ach.logo}.png`} alt={ach.org} className="ach-logo" />
+                    )}
+                  </motion.div>
+                ))}
+              </Stagger>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ── EDUCATION AND LANGUAGES ───────────────────────────────────── */}
+      <section id="education" style={{ padding: '72px 0', borderBottom: '1px solid #1a1a1a' }}>
+        <div style={{ maxWidth: 1100, margin: '0 auto', padding: '0 24px' }}>
+          <SectionHeading animate>{t('about.eduLangTitle')}</SectionHeading>
+          <Reveal>
+            <div className="edu-grid">
                 <div>
-                  <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, letterSpacing: '0.12em',
-                    textTransform: 'uppercase', color: '#8a8a8a', marginBottom: 12 }}>
-                    {t('about.educationLabel')}
-                  </div>
-                  <div style={{ border: '1px solid #242424', padding: '16px', borderRadius: 'var(--radius-sm)' }}>
+                  <h3 className="subheading">{t('about.educationLabel')}</h3>
+                  <div style={{ border: '1px solid #242424', background: '#111111', padding: '16px', borderRadius: 'var(--radius-sm)' }}>
                     <div style={{ fontSize: 14, fontWeight: 600, color: '#f0f0f0', marginBottom: 4 }}>{t('about.degree')}</div>
                     <div style={{ fontSize: 13, color: '#c8c8c8', marginBottom: 4 }}>{t('about.institution')}</div>
-                    <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, color: '#8a8a8a' }}>{t('about.period')}</div>
+                    <div style={{ fontSize: 13, color: '#8a8a8a' }}>{t('about.period')}</div>
                   </div>
                 </div>
                 <div>
-                  <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, letterSpacing: '0.12em',
-                    textTransform: 'uppercase', color: '#8a8a8a', marginBottom: 12 }}>
-                    {t('about.languagesLabel')}
-                  </div>
+                  <h3 className="subheading">{t('about.languagesLabel')}</h3>
 
                   {/* Language bars */}
                   <div style={{ border: '1px solid #242424', background: '#111111', borderRadius: 'var(--radius-sm)', overflow: 'hidden' }}>
@@ -205,17 +294,10 @@ export default function Home() {
                           alignItems: 'baseline',
                           marginBottom: 10,
                         }}>
-                          <span style={{
-                            fontFamily: "'JetBrains Mono', monospace",
-                            fontSize: 12, fontWeight: 500,
-                            color: '#f0f0f0', letterSpacing: '0.06em',
-                          }}>
-                            {lang.code} — {lang.name}
+                          <span lang={lang.code.toLowerCase()} style={{ fontSize: 14, fontWeight: 500, color: '#f0f0f0' }}>
+                            {lang.name}
                           </span>
-                          <span style={{
-                            fontFamily: "'JetBrains Mono', monospace",
-                            fontSize: 10, color: '#8a8a8a', letterSpacing: '0.06em',
-                          }}>
+                          <span style={{ fontSize: 13, color: '#8a8a8a' }}>
                             {lang.level}
                           </span>
                         </div>
@@ -234,7 +316,7 @@ export default function Home() {
                             transition={{ duration: 0.9, delay: i * 0.12, ease: [0.22, 1, 0.36, 1] }}
                             style={{
                               position: 'absolute', top: 0, left: 0, bottom: 0,
-                              background: '#b89060',
+                              background: 'var(--text-secondary)',
                             }}
                           />
                         </div>
@@ -242,142 +324,17 @@ export default function Home() {
                     ))}
                   </div>
                 </div>
-              </div>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* ── EXPERIENCE ───────────────────────────────────────────────── */}
-      <section id="experience" style={{ padding: '80px 0 64px', borderBottom: '1px solid #1a1a1a' }}>
-        <div style={{ maxWidth: 1100, margin: '0 auto', padding: '0 24px' }}>
-          <SectionLabel animate mb={32}>{t('experience.title')}</SectionLabel>
-          <Experience items={expItems} />
-        </div>
-      </section>
-
-      {/* ── TECHNICAL SKILLS ─────────────────────────────────────────── */}
-      <section id="skills" style={{ padding: '48px 0', borderBottom: '1px solid #1a1a1a' }}>
-        <div style={{ maxWidth: 1100, margin: '0 auto', padding: '0 24px' }}>
-          <SectionLabel animate mb={20}>{t('skills.title')}</SectionLabel>
-          <Reveal>
-            <dl className="skills-list">
-              {Array.isArray(skillGroups) && skillGroups.map((group) => (
-                <div key={group.name} className="skills-row">
-                  <dt className="skills-name">{group.name}</dt>
-                  <dd className="skills-chips">
-                    {group.items.map((item) => <span key={item} className="skill-chip">{item}</span>)}
-                  </dd>
-                </div>
-              ))}
-            </dl>
+            </div>
           </Reveal>
         </div>
       </section>
 
-      {/* ── PROJECTS ─────────────────────────────────────────────────── */}
-      <section id="projects" style={{ padding: '72px 0', borderBottom: '1px solid #1a1a1a' }}>
+      {/* ── VOLUNTEERING ─────────────────────────────────────────────── */}
+      <section id="volunteering" style={{ padding: '72px 0', borderBottom: '1px solid #1a1a1a' }}>
         <div style={{ maxWidth: 1100, margin: '0 auto', padding: '0 24px' }}>
-          <SectionLabel animate mb={48}>{t('projects.title')}</SectionLabel>
-
-          {Array.isArray(projects) && (
-            <div>
-              {/* Featured card */}
-              <Reveal>
-                <Link to={projects[0].link}
-                  style={{ display: 'block', background: '#111111', border: '1px solid #242424',
-                    padding: '32px', marginBottom: 8, textDecoration: 'none',
-                    transition: 'border-color 0.15s ease', borderRadius: 'var(--radius-sm)' }}
-                  onMouseEnter={(e) => (e.currentTarget.style.borderColor = '#2a2a2a')}
-                  onMouseLeave={(e) => (e.currentTarget.style.borderColor = '#242424')}>
-                  <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap', gap: 16 }}>
-                    <div style={{ flex: 1 }}>
-                      <div style={{ display: 'flex', gap: 8, marginBottom: 16, flexWrap: 'wrap' }}>
-                        <Tag amber>{t('projects.featuredLabel')}</Tag>
-                        {projects[0].tags.map((tag, j) => <Tag key={j} amber={projects[0].amber}>{tag}</Tag>)}
-                      </div>
-                      <div style={{ fontSize: 22, fontWeight: 600, color: '#f0f0f0', marginBottom: 12, letterSpacing: '-0.02em' }}>
-                        {projects[0].name}
-                      </div>
-                      <p style={{ fontSize: 14, color: '#c8c8c8', lineHeight: 1.7, maxWidth: 560 }}>{projects[0].desc}</p>
-                    </div>
-                    <div style={{ border: '1px solid #242424', overflow: 'hidden', flexShrink: 0, borderRadius: 'var(--radius-sm)' }} className="featured-pcb">
-                      <img src="/photos/ignis/v2-board.jpg" alt={t('projects.featuredImageAlt')}
-                        style={{ width: 200, height: 140, objectFit: 'cover', display: 'block' }} />
-                    </div>
-                  </div>
-                  <div style={{ marginTop: 20, fontFamily: "'JetBrains Mono', monospace", fontSize: 11,
-                    color: '#b89060', letterSpacing: '0.06em' }}>
-                    {t('projects.viewProject')}
-                  </div>
-                </Link>
-              </Reveal>
-
-              {/* Regular cards grid */}
-              <Stagger
-                className="cgrid projects-grid"
-                stagger={0.07}
-              >
-                {projects.slice(1).map((project) => (
-                  <motion.div key={project.key} variants={staggerItem}>
-                    <Link to={project.link}
-                      style={{ display: 'block', background: '#111111', border: '1px solid #242424',
-                        padding: '24px', textDecoration: 'none',
-                        transition: 'border-color 0.15s ease', height: '100%', borderRadius: 'var(--radius-sm)' }}
-                      onMouseEnter={(e) => (e.currentTarget.style.borderColor = '#2a2a2a')}
-                      onMouseLeave={(e) => (e.currentTarget.style.borderColor = '#242424')}>
-                      <div style={{ display: 'flex', gap: 12, justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 14, minHeight: 64 }}>
-                        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-                          {project.tags.map((tag, j) => <Tag key={j} amber={project.amber}>{tag}</Tag>)}
-                        </div>
-                        {project.image && (
-                          <img src={thumb(project.image)} alt="" loading="lazy" className={`project-thumb${project.imageFit === 'contain' ? ' is-contain' : ''}`} />
-                        )}
-                      </div>
-                      <div style={{ fontSize: 15, fontWeight: 600, color: '#f0f0f0', marginBottom: 10,
-                        letterSpacing: '-0.01em', lineHeight: 1.3 }}>
-                        {project.name}
-                      </div>
-                      <p style={{ fontSize: 13, color: '#c8c8c8', lineHeight: 1.65, marginBottom: 16 }}>{project.desc}</p>
-                      <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, color: '#8a8a8a', letterSpacing: '0.06em' }}>
-                        {t('projects.viewProject')}
-                      </div>
-                    </Link>
-                  </motion.div>
-                ))}
-              </Stagger>
-            </div>
-          )}
-        </div>
-      </section>
-
-      {/* ── AWARDS CAROUSEL ──────────────────────────────────────────── */}
-      <AwardsCarousel />
-
-      {/* ── ACHIEVEMENTS ─────────────────────────────────────────────── */}
-      <section id="achievements" style={{ padding: '96px 0', borderBottom: '1px solid #1a1a1a' }}>
-        <div style={{ maxWidth: 1100, margin: '0 auto', padding: '0 24px' }}>
-          <SectionLabel animate mb={48}>{t('achievements.title')}</SectionLabel>
-          <Stagger
-            className="cgrid ach-grid"
-            stagger={0.08}
-          >
-            {Array.isArray(achievements) && achievements.map((ach, i) => (
-              <motion.div key={i} variants={staggerItem} className="ach-card"
-                style={{ border: '1px solid #242424', padding: '24px', background: '#111111',
-                  borderRadius: 'var(--radius-sm)' }}>
-                <div style={{ minWidth: 0 }}>
-                  <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 12, fontWeight: 600,
-                    color: '#f0f0f0', marginBottom: 8 }}>
-                    {ach.title}
-                  </div>
-                  <div style={{ fontSize: 13, color: '#c8c8c8', lineHeight: 1.6 }}>{ach.desc}</div>
-                </div>
-                {ach.logo && (
-                  <img src={`/logos/${ach.logo}.png`} alt={ach.org} className="ach-logo" />
-                )}
-              </motion.div>
-            ))}
+          <SectionHeading animate>{t('volunteering.title')}</SectionHeading>
+          <Stagger className="cgrid projects-grid" stagger={0.07}>
+            {Array.isArray(volunteering) && volunteering.map((item) => <ProjectCard key={item.key} project={item} cta={t('volunteering.cta')} layout="row" />)}
           </Stagger>
         </div>
       </section>
@@ -388,46 +345,91 @@ export default function Home() {
   )
 }
 
-/* ── CV download dropdown ──────────────────────────────────────────── */
+/* ── Project / volunteering card ───────────────────────────────────── */
+function ProjectCard({ project, cta, layout }) {
+  // layout="row": photo on the left, text on the right (cards without tags)
+  if (layout === 'row') {
+    return (
+      <motion.div variants={staggerItem}>
+        <Link to={project.link} className="project-card project-card-row">
+          {project.image && <img src={thumb(project.image)} alt="" loading="lazy" className="project-card-photo" />}
+          <div style={{ minWidth: 0 }}>
+            <h3 style={{ fontSize: 17, fontWeight: 600, color: '#f0f0f0', marginBottom: 8, letterSpacing: '-0.01em', lineHeight: 1.3 }}>
+              {project.name}
+            </h3>
+            <p style={{ fontSize: 14, color: '#c8c8c8', lineHeight: 1.65, marginBottom: 14 }}>{project.desc}</p>
+            <div className="card-cta">{cta}</div>
+          </div>
+        </Link>
+      </motion.div>
+    )
+  }
+  return (
+    <motion.div variants={staggerItem}>
+      <Link to={project.link} className="project-card">
+        <div style={{ display: 'flex', gap: 12, justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 14, minHeight: 64 }}>
+          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+            {project.tags?.map((tag) => <Tag key={tag} amber={project.amber}>{tag}</Tag>)}
+          </div>
+          {project.image && (
+            <img src={thumb(project.image)} alt="" loading="lazy" className={`project-thumb${project.imageFit === 'contain' ? ' is-contain' : ''}`} />
+          )}
+        </div>
+        <h3 style={{ fontSize: 17, fontWeight: 600, color: '#f0f0f0', marginBottom: 10, letterSpacing: '-0.01em', lineHeight: 1.3 }}>
+          {project.name}
+        </h3>
+        <p style={{ fontSize: 14, color: '#c8c8c8', lineHeight: 1.65, marginBottom: 16 }}>{project.desc}</p>
+        <div className="card-cta">{cta}</div>
+      </Link>
+    </motion.div>
+  )
+}
+
+/* ── CV download dropdown ──────────────────────────────────────────────
+   Opens on click (or Enter/Space), closes on Escape, a click outside, or
+   focus leaving the menu. Hover no longer opens it, so a click never fights
+   a hover-open and shuts the menu again. ─────────────────────────────── */
 function CVDropdown({ label }) {
-  const [open, setOpen]   = useState(false)
-  const [hovered, setHovered] = useState(false)
-  const timer = useRef(null)
+  const [open, setOpen] = useState(false)
+  const wrapRef   = useRef(null)
+  const buttonRef = useRef(null)
 
-  const openMenu  = () => { clearTimeout(timer.current); setOpen(true) }
-  const closeMenu = () => { timer.current = setTimeout(() => setOpen(false), 150) }
-
-  const lit = open || hovered
+  useEffect(() => {
+    if (!open) return
+    const onPointer = (e) => { if (!wrapRef.current?.contains(e.target)) setOpen(false) }
+    const onKey = (e) => {
+      if (e.key === 'Escape') { setOpen(false); buttonRef.current?.focus() }
+    }
+    document.addEventListener('pointerdown', onPointer)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('pointerdown', onPointer)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [open])
 
   return (
     <div
+      ref={wrapRef}
       style={{ position: 'relative', display: 'inline-flex' }}
-      onMouseEnter={openMenu}
-      onMouseLeave={closeMenu}
+      onBlur={(e) => { if (!wrapRef.current?.contains(e.relatedTarget)) setOpen(false) }}
     >
       <button
+        ref={buttonRef}
+        type="button"
+        aria-haspopup="true"
+        aria-expanded={open}
         onClick={() => setOpen(o => !o)}
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
-        style={{
-          display: 'inline-flex', alignItems: 'center', gap: 8,
-          border: `1px solid ${lit ? '#2a2a2a' : '#242424'}`,
-          background: 'none',
-          padding: '10px 18px',
-          fontSize: 14, color: lit ? '#f0f0f0' : '#c8c8c8',
-          cursor: 'pointer',
-          fontFamily: 'Inter, sans-serif',
-          transition: 'border-color 0.15s ease, color 0.15s ease',
-          borderRadius: 'var(--radius-sm)',
-        }}
+        className="hero-btn hero-btn-primary"
       >
         {label}
         <ChevronDown
-          size={13}
+          size={14}
+          aria-hidden="true"
           style={{
             transition: 'transform 0.18s ease',
             transform: open ? 'rotate(180deg)' : 'none',
-            opacity: 0.5,
+            opacity: 0.7,
           }}
         />
       </button>
@@ -439,8 +441,6 @@ function CVDropdown({ label }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 6, scale: 0.98 }}
             transition={{ duration: 0.15, ease: [0.22, 1, 0.36, 1] }}
-            onMouseEnter={openMenu}
-            onMouseLeave={closeMenu}
             style={{
               position: 'absolute',
               top: 'calc(100% + 8px)',
@@ -478,7 +478,7 @@ function CVDropdown({ label }) {
                 {lang}
                 <span style={{
                   fontFamily: "'JetBrains Mono', monospace",
-                  fontSize: 9, color: '#8a8a8a', letterSpacing: '0.06em',
+                  fontSize: 11, color: '#8a8a8a', letterSpacing: '0.04em',
                 }}>
                   PDF ↗
                 </span>

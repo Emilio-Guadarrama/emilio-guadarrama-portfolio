@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Tag, SectionLabel } from '../components/ui'
+import { Tag, SectionHeading } from '../components/ui'
 import Gallery from '../components/Gallery'
 import { usePageTitle } from '../hooks/usePageTitle'
 
@@ -54,7 +54,7 @@ export default function Satellite() {
       {/* ── MISSION ── */}
       <section style={{ padding: '72px 0', borderBottom: '1px solid var(--divider)' }}>
         <div style={wrap}>
-          <SectionLabel>{t('satellite.missionTitle')}</SectionLabel>
+          <SectionHeading>{t('satellite.missionTitle')}</SectionHeading>
           <div className="split-2">
             <div>
               <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 16 }}>
@@ -72,7 +72,7 @@ export default function Satellite() {
             <dl className="hw-table">
               {facts.map((f) => (
                 <div key={f.k} className="hw-row">
-                  <dt style={{ ...mono, fontSize: 11, color: 'var(--text-secondary)', paddingTop: 2 }}>{f.k}</dt>
+                  <dt style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-muted)', paddingTop: 2 }}>{f.k}</dt>
                   <dd style={{ fontSize: 14, color: 'var(--text-primary)', lineHeight: 1.6 }}>{f.v}</dd>
                 </div>
               ))}
@@ -84,7 +84,7 @@ export default function Satellite() {
       {/* ── PHOTOS ── */}
       <section style={{ padding: '72px 0' }}>
         <div style={wrap}>
-          <SectionLabel>{t('satellite.photosTitle')}</SectionLabel>
+          <SectionHeading>{t('satellite.photosTitle')}</SectionHeading>
           <Gallery items={photos} columns={3} />
         </div>
       </section>

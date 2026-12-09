@@ -3,7 +3,6 @@ import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import BootScreen from './components/BootScreen'
-import Cursor from './components/Cursor'
 import ScrollManager from './components/ScrollManager'
 import Home from './pages/Home'
 // Subpages load on demand so the first visit only downloads Home
@@ -35,7 +34,6 @@ export default function App() {
   return (
     <>
       <ScrollManager />
-      <Cursor />
       {!booted && <BootScreen onDone={handleBootDone} />}
 
       <div style={{
