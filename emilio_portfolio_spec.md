@@ -95,7 +95,7 @@ Technical font:   JetBrains Mono
 
 > Source of truth for degree, experience, projects, skills and awards: Emilio's CV
 > (`brand_assets/Resume_English.pdf`). Hardware tables come from the public IGNIS repos.
-> Exception: LASC 2026 results were corrected by Emilio (Oct 2026) — Rocket Challenge 1 km: 9th of 25;
+> Exception: LASC 2026 results were corrected by Emilio (Oct 2026), and the Rocket Challenge ranking again on 9 Dec 2026: 9th of 45 (the IGNIS-1 poster and the first correction said 25); Rocket Challenge 1 km: 9th of 45;
 > Satellite Challenge CanSat: 9th of 50. The CV still says 10th of 100 and is out of date on this point.
 
 ---
@@ -115,7 +115,7 @@ Technical font:   JetBrains Mono
 | Value | Label |
 |---|---|
 | IGNIS | Flight computer flown at LASC 2026 (amber) |
-| 9th / 25 | LASC 2026 Rocket Challenge · 1 km |
+| 9th / 45 | LASC 2026 Rocket Challenge · 1 km |
 | 9th / 50 | LASC 2026 Satellite Challenge |
 | v1 → v5 | IGNIS hardware revisions |
 
@@ -137,7 +137,7 @@ Technical font:   JetBrains Mono
 **Ignitia Rocket Lab** · Tecnológico de Monterrey · Aug 2025 – Feb 2027 (Emilio leaves the team in Feb 2027) · Zapopan, Jalisco
 | Period | Role |
 |---|---|
-| Jan 2026 – Feb 2027 | Vice President & Electronics & Avionics Lead — 30-member team, leads the 9-member electronics area; IGNIS lead hardware designer; LASC 2026 (9th/25 Rocket Challenge 1 km, CanSat Mission Leader 9th/50); v5 DFM; trained the new generation's electronics members until they designed VEGA v1.3 themselves; presented at FIL Guadalajara 2026 |
+| Jan 2026 – Feb 2027 | Vice President & Electronics & Avionics Lead — 30-member team, leads the 9-member electronics area; IGNIS lead hardware designer; LASC 2026 (9th/45 Rocket Challenge 1 km, CanSat Mission Leader 9th/50); v5 DFM; trained the new generation's electronics members until they designed VEGA v1.3 themselves; presented at FIL Guadalajara 2026 |
 | Aug 2025 – Dec 2025 | Electronics & Avionics Division Member — ENMICE 2025 |
 
 **FIRST Robotics Competition** · Team Daedalus 7102 · Jan 2023 – May 2025 · Zapopan, Jalisco
@@ -163,7 +163,7 @@ Technical font:   JetBrains Mono
 > IGNIS is the featured/large card. All others are standard size.
 
 #### Achievements (Emilio's own — team awards from before Aug 2025 live only on the Ignitia timeline)
-- LASC 2026 — 9th of 25, Rocket Challenge (1 km category) · 9th of 50, Satellite Challenge (CanSat Mission Leader)
+- LASC 2026 — 9th of 45, Rocket Challenge (1 km category) · 9th of 50, Satellite Challenge (CanSat Mission Leader)
 - FIRST World Championship qualifier — Hermosillo Regional winner, 2024
 - ENMICE 2025 — 2nd place, project presentation (WIRIKUTA 1.1 test bench) + Honorary Recognition for Team Conduct
 - Tec de Monterrey Engineering Expo 2025 — 1st place, Physical Prototype (Ignitia Rocket Lab)
@@ -313,7 +313,7 @@ Divided into clear sections, with jump links under the hero.
 - **Links:** Website https://ignitia.space · Instagram https://www.instagram.com/ignitia.rocketlab
 
 #### LASC 2026 · Brazil
-- Rocket Challenge, 1 km category: **9th of 25** (IGNIS 1, IGNIS v2.2 as primary flight computer)
+- Rocket Challenge, 1 km category: **9th of 45** (IGNIS 1, IGNIS v2.2 as primary flight computer)
 - Satellite Challenge, CanSat: **9th of 50**
 - Main media: the ignition and launch video, then Emilio's final avionics-bay integration photo
 - Mission patches: IGNIS-1 (Rocket Challenge) and CanSat (Satellite Challenge)
@@ -350,7 +350,7 @@ Divided into clear sections, with jump links under the hero.
 | 2025 | ENMICE 2025 | WATI I launch (129m) · WIRIKUTA 1.1 test bench · 2nd place presentation · Honorary Recognition for Team Conduct |
 | 2025 | Engineering Expo TEC | 1st place Physical Prototype |
 | 2025 | FIL Guadalajara | Scientific outreach exhibition |
-| Sep 2026 | LASC 2026 · Brazil | IGNIS v2.2 flown as primary flight computer · Rocket Challenge 1 km: 9th of 25 · Satellite Challenge CanSat: 9th of 50 |
+| Sep 2026 | LASC 2026 · Brazil | IGNIS v2.2 flown as primary flight computer · Rocket Challenge 1 km: 9th of 45 · Satellite Challenge CanSat: 9th of 50 |
 | Oct–Dec 2026 | Third-generation recruitment challenge | Emilio trained the new electronics members, who designed VEGA v1.3 on their own |
 | Dec 2026 | FIL Guadalajara 2026 | Presented the team's electronics and avionics at the Tec de Monterrey stand |
 

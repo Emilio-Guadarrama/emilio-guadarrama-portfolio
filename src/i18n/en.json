@@ -31,7 +31,7 @@
   },
   "stats": [
     { "value": "IGNIS",      "label": "Flight computer flown at LASC 2026", "amber": true },
-    { "value": "9th / 25",   "label": "LASC 2026 Rocket Challenge · 1 km",  "amber": false },
+    { "value": "9th / 45",   "label": "LASC 2026 Rocket Challenge · 1 km",  "amber": false },
     { "value": "9th / 50",   "label": "LASC 2026 Satellite Challenge",      "amber": false },
     { "value": "v1 → v5",    "label": "IGNIS hardware revisions",           "amber": false }
   ],
@@ -75,7 +75,7 @@
             "bullets": [
               "**Lead hardware designer** of IGNIS, an **open-source rocket flight computer** (ESP32-S3, LoRa telemetry, GNSS, IMU, barometer, two opto-isolated pyro channels). Responsible for architecture, schematics, 4-layer PCB layout, RF and power design, sourcing, bring-up and lab debugging.",
               "Developed **successive IGNIS revisions (v1 to v5)** based on issues found during bring-up, bench and flight testing, including floating sensor pins, shared-SPI initialization, USB-C net errors, pyro-channel wiring and watchdog resets.",
-              "Flew IGNIS v2.2 as the primary flight computer at **LASC 2026 (Brazil)**, placing 9th of 25 in the Rocket Challenge 1 km category. Analyzed test and competition **flight logs in Python**; measured 188 ms barometric apogee-detection latency.",
+              "Flew IGNIS v2.2 as the primary flight computer at **LASC 2026 (Brazil)**, placing 9th of 45 in the Rocket Challenge 1 km category. Analyzed test and competition **flight logs in Python**; measured 188 ms barometric apogee-detection latency.",
               "Mission Leader of the team's CanSat: 9th of 50 in the Satellite Challenge.",
               "Redesigned v5 for **turnkey SMT assembly** at JLCPCB (109 placements, 40 BOM lines) after component availability problems on v4. Checked stock and lifecycle before layout and prepared a manufacturing package for **repeatable production** independent of the original designer.",
               "Defined **firmware requirements** and validated successive flight-software changes through bench and flight testing: 8-state flight state machine, barometric apogee detection, safety interlocks, LoRa telemetry and SD logging.",
@@ -165,7 +165,7 @@
   "achievements": {
     "title": "Achievements",
     "items": [
-      { "title": "LASC 2026", "desc": "9th of 25 · Rocket Challenge, 1 km category · 9th of 50 · Satellite Challenge (CanSat Mission Leader)", "logo": "lasc", "org": "LASC" },
+      { "title": "LASC 2026", "desc": "9th of 45 · Rocket Challenge, 1 km category · 9th of 50 · Satellite Challenge (CanSat Mission Leader)", "logo": "lasc", "org": "LASC" },
       { "title": "FIRST World Championship 2024", "desc": "Qualified as Hermosillo Regional winner · Team Daedalus", "logo": "first", "org": "FIRST" },
       { "title": "ENMICE 2025", "desc": "2nd place project presentation (WIRIKUTA 1.1 test bench) + Honorary Recognition for Team Conduct", "logo": "enmice", "org": "ENMICE" },
       { "title": "Engineering Expo TEC 2025", "desc": "1st place Physical Prototype · Ignitia Rocket Lab", "logo": "tec", "org": "Tecnológico de Monterrey" },
@@ -283,7 +283,7 @@
     },
     "flight": {
       "title": "Flight at LASC 2026",
-      "lead": "IGNIS v2.2 flew as the primary flight computer at the Latin American Space Challenge 2026 in Brazil, where the team placed 9th of 25 in the Rocket Challenge 1 km category. I analyzed the test and competition flight logs with Python and pandas.",
+      "lead": "IGNIS v2.2 flew as the primary flight computer at the Latin American Space Challenge 2026 in Brazil, where the team placed 9th of 45 in the Rocket Challenge 1 km category. I analyzed the test and competition flight logs with Python and pandas.",
       "latency": "Barometric apogee-detection latency, measured from flight logs",
       "loss": "Telemetry packet loss, traced and fixed with a dual-antenna ground station"
     },
@@ -495,7 +495,7 @@
       "lead": "At the Latin American Space Challenge 2026 the team flew IGNIS 1 in the Rocket Challenge 1 km category, with IGNIS v2.2 as its primary flight computer, and entered a CanSat in the Satellite Challenge.",
       "results": [
         {
-          "value": "9th / 25",
+          "value": "9th / 45",
           "label": "Rocket Challenge · 1 km category · IGNIS 1"
         },
         {
@@ -613,7 +613,7 @@
         {
           "year": "Sep 2026",
           "event": "LASC 2026 · Brazil",
-          "detail": "IGNIS v2.2 flown as the primary flight computer · Rocket Challenge, 1 km: 9th of 25 · Satellite Challenge, CanSat: 9th of 50",
+          "detail": "IGNIS v2.2 flown as the primary flight computer · Rocket Challenge, 1 km: 9th of 45 · Satellite Challenge, CanSat: 9th of 50",
           "highlight": true
         },
         {
@@ -760,9 +760,9 @@
         "source": "LASC 2026",
         "category": "Competition",
         "highlight": "9th",
-        "highlightLabel": "of 25 teams",
+        "highlightLabel": "of 45 teams",
         "title": "Rocket Challenge — 1 km category",
-        "detail": "Placed 9th of 25 in the 1 km category at the Latin American Space Challenge 2026 in Brazil, flying IGNIS v2.2."
+        "detail": "Placed 9th of 45 in the 1 km category at the Latin American Space Challenge 2026 in Brazil, flying IGNIS v2.2."
       },
       "lasc26-cansat": {
         "source": "LASC 2026",
