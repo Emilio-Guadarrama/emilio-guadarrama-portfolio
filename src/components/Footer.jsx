@@ -40,6 +40,7 @@ export default function Footer() {
             style={{
               fontSize: 13,
               color: '#8a8a8a',
+              fontFamily: "'JetBrains Mono', monospace",
             }}
           >
             {t('footer.role')}
@@ -114,8 +115,9 @@ export default function Footer() {
         {/* Right: copyright */}
         <div
           style={{
-            fontSize: 13,
+            fontSize: 12,
             color: '#8a8a8a',
+            fontFamily: "'JetBrains Mono', monospace",
           }}
         >
           {t('footer.copyright', { year: new Date().getFullYear() })}

@@ -1,21 +1,23 @@
 import { useEffect, useRef, useState } from 'react'
-import { motion, useMotionValue, useSpring } from 'framer-motion'
+import { motion, useMotionValue, useSpring, useReducedMotion } from 'framer-motion'
 
 /**
  * Gaming-style crosshair:
  *   - 4 short arms tracking mouse instantly (DOM-driven, zero lag)
- *   - Hollow circle in the centre following with spring delay
+ *   - Hollow circle in the centre following with a short, tight spring
+ *     (settles in ~60 ms with no overshoot, so it trails only slightly)
  *   - White (#d8d8d8) → Amber (#b89060) on hover
  */
 export default function Cursor() {
   const crossRef = useRef(null)
+  const reduceMotion = useReducedMotion()
 
   const mouseX = useMotionValue(-300)
   const mouseY = useMotionValue(-300)
 
-  // Circle trails the crosshair
-  const circleX = useSpring(mouseX, { stiffness: 110, damping: 16, mass: 0.6 })
-  const circleY = useSpring(mouseY, { stiffness: 110, damping: 16, mass: 0.6 })
+  // Circle trails the crosshair a little; critically damped, so no wobble
+  const circleX = useSpring(mouseX, { stiffness: 700, damping: 45, mass: 0.4 })
+  const circleY = useSpring(mouseY, { stiffness: 700, damping: 45, mass: 0.4 })
 
   const [hovering, setHovering] = useState(false)
   const [visible,  setVisible]  = useState(false)
@@ -121,8 +123,9 @@ export default function Cursor() {
           position:      'fixed',
           top:           0,
           left:          0,
-          x:             circleX,
-          y:             circleY,
+          // No trailing spring when the visitor asks for reduced motion
+          x:             reduceMotion ? mouseX : circleX,
+          y:             reduceMotion ? mouseY : circleY,
           pointerEvents: 'none',
           zIndex:        10001,
           opacity:       visible ? 1 : 0,

@@ -227,23 +227,26 @@
     "title": "Contacto",
     "location": "Monterrey, Nuevo León, México",
     "getInTouch": "Contáctame",
-    "intro": "Escríbeme directamente o envía un mensaje con el formulario.",
-    "emailMe": "Escríbeme",
-    "copyEmail": "Copiar correo",
-    "copied": "Correo copiado",
-    "cv": "Descargar mi CV (PDF)",
-    "form": {
-      "title": "Envía un mensaje",
-      "labels": {
-        "name": "Nombre",
-        "email": "Correo",
-        "message": "Mensaje"
+    "terminal": {
+      "eyebrow": "// Canal abierto",
+      "title": "// TERMINAL DE MENSAJES — ABIERTA",
+      "vars": {
+        "name": "NOMBRE_REMITENTE",
+        "email": "CORREO_REMITENTE",
+        "message": "CUERPO_MENSAJE"
       },
-      "submit": "Enviar mensaje",
-      "sending": "Enviando…",
+      "placeholders": {
+        "name": "Tu nombre",
+        "email": "tu@correo.com",
+        "message": "Escribe tu mensaje…"
+      },
+      "received": "› Paquete recibido",
+      "routing": "› Enrutando a {{email}}",
       "sent": "Mensaje enviado.",
-      "newMessage": "Escribir otro mensaje",
-      "failed": "No se pudo enviar el mensaje. Inténtalo de nuevo o escríbeme directamente."
+      "newMessage": "› Nuevo mensaje",
+      "failed": "› Falló la transmisión — inténtalo de nuevo",
+      "submit": "›_ TRANSMITIR MENSAJE →",
+      "sending": "TRANSMITIENDO…"
     },
     "fields": {
       "name": "Tu nombre",

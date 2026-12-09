@@ -244,6 +244,7 @@ export default function Home() {
                 {Array.isArray(achievements) && achievements.filter((a) => a.group === group).map((ach) => (
                   <motion.div key={ach.title} variants={staggerItem} className="ach-card">
                     <div style={{ minWidth: 0 }}>
+                      {ach.org && <div style={{ marginBottom: 12 }}><Tag amber={group === 'competition'}>{ach.org}</Tag></div>}
                       <h4 style={{ fontSize: 16, fontWeight: 600, color: '#f0f0f0', marginBottom: 6, lineHeight: 1.35 }}>
                         {ach.title}
                       </h4>

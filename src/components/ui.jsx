@@ -15,9 +15,9 @@ export function Tag({ children, amber }) {
         display: 'inline-flex',
         alignItems: 'center',
         fontFamily: 'var(--font-mono)',
-        fontSize: 12,
+        fontSize: 11,
         fontWeight: 500,
-        letterSpacing: '0.02em',
+        letterSpacing: '0.06em',
         padding: '3px 8px',
         border: `1px solid ${amber ? 'var(--amber-border)' : 'var(--border)'}`,
         color: amber ? 'var(--amber)' : 'var(--text-muted)',
@@ -35,7 +35,7 @@ export function Tag({ children, amber }) {
 export function SectionHeading({ children, id, animate = false, mb }) {
   const inner = (
     <h2 id={id} className="section-heading" style={mb != null ? { marginBottom: mb } : undefined}>
-      {children}
+      <span className="section-slash" aria-hidden="true">//</span>{children}
     </h2>
   )
   return animate ? <Reveal y={10}>{inner}</Reveal> : inner
