@@ -15,6 +15,7 @@ const LINKS = {
   website: 'https://ignitia.space',
   instagram: 'https://www.instagram.com/ignitia.rocketlab',
   lasc: 'https://www.lasc.space/',
+  vega: 'https://github.com/LuisFLara04/VEGA-V1.3-FlightComputer',
 }
 
 function ResultBoxes({ items }) {
@@ -63,6 +64,10 @@ export default function Ignitia() {
     { src: `${P}/ignitia/wati-ii.jpg`, caption: c('ignitia.watiII') },
     { src: `${P}/ignitia/ignis1-after-test-flight.jpg`, caption: c('ignitia.ignis1Test') },
   ]
+  const filPhotos = [
+    { src: `${P}/ignitia/fil-talk-1.jpg`, caption: c('ignitia.filTalk1'), focus: 'center 55%' },
+    { src: `${P}/ignitia/fil-talk-2.jpg`, caption: c('ignitia.filTalk2'), focus: 'center 45%' },
+  ]
   const patches = [
     { src: `${P}/lasc/patch-rocket-challenge.png`, caption: t('ignitia.lasc.patchRocket') },
     { src: `${P}/lasc/patch-cansat.png`, caption: t('ignitia.lasc.patchCansat') },
@@ -106,7 +111,7 @@ export default function Ignitia() {
       {/* ── JUMP LINKS ── */}
       <nav aria-label={t('ignitia.sectionsLabel')} style={{ borderBottom: '1px solid var(--divider)' }}>
         <div style={{ ...wrap, display: 'flex', gap: 24, flexWrap: 'wrap', padding: '18px 24px' }}>
-          {['lasc', 'enmice', 'flights', 'other', 'history'].map((id) => (
+          {['lasc', 'enmice', 'flights', 'newgen', 'fil', 'other', 'history'].map((id) => (
             <a key={id} href={`#${id}`} className="text-link">{t(`ignitia.${id}.title`)}</a>
           ))}
         </div>
@@ -169,6 +174,34 @@ export default function Ignitia() {
             ))}
           </ul>
           <Gallery items={flightPhotos} variant="carousel" />
+        </div>
+      </section>
+
+      {/* ── TRAINING THE NEW GENERATION (VEGA) ── */}
+      <section id="newgen" style={section}>
+        <div style={wrap}>
+          <h2 style={h2}>{t('ignitia.newgen.title')}</h2>
+          <p style={lead}>{t('ignitia.newgen.lead')}</p>
+          <ul style={{ listStyle: 'none', borderTop: '1px solid var(--border)', marginBottom: 32, maxWidth: 760 }}>
+            {list('ignitia.newgen.items').map((it) => (
+              <li key={it.label} className="timeline-row" style={{ display: 'grid', gridTemplateColumns: '120px 1fr', gap: 24, padding: '18px 0', borderBottom: '1px solid var(--border)' }}>
+                <div style={{ ...mono, fontSize: 12, color: 'var(--text-secondary)', paddingTop: 2 }}>{it.label}</div>
+                <div style={{ fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.6 }}>{it.text}</div>
+              </li>
+            ))}
+          </ul>
+          <a href={LINKS.vega} target="_blank" rel="noopener noreferrer" className="ext-link">{t('ignitia.newgen.repo')} ↗</a>
+        </div>
+      </section>
+
+      {/* ── FIL GUADALAJARA 2026 ── */}
+      <section id="fil" style={section}>
+        <div style={wrap}>
+          <h2 style={h2}>{t('ignitia.fil.title')}</h2>
+          <p style={lead}>{t('ignitia.fil.lead')}</p>
+          <div style={{ maxWidth: 760 }}>
+            <Gallery items={filPhotos} columns={2} aspect="4 / 5" />
+          </div>
         </div>
       </section>
 

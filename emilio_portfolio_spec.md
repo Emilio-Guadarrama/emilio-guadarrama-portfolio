@@ -137,7 +137,7 @@ Technical font:   JetBrains Mono
 **Ignitia Rocket Lab** · Tecnológico de Monterrey · Aug 2025 – Feb 2027 (Emilio leaves the team in Feb 2027) · Zapopan, Jalisco
 | Period | Role |
 |---|---|
-| Jan 2026 – Feb 2027 | Vice President & Electronics & Avionics Lead — 30-member team, leads the 9-member electronics area; IGNIS lead hardware designer; LASC 2026 (9th/25 Rocket Challenge 1 km, CanSat Mission Leader 9th/50); v5 DFM |
+| Jan 2026 – Feb 2027 | Vice President & Electronics & Avionics Lead — 30-member team, leads the 9-member electronics area; IGNIS lead hardware designer; LASC 2026 (9th/25 Rocket Challenge 1 km, CanSat Mission Leader 9th/50); v5 DFM; trained the new generation's electronics members until they designed VEGA v1.3 themselves; presented at FIL Guadalajara 2026 |
 | Aug 2025 – Dec 2025 | Electronics & Avionics Division Member — ENMICE 2025 |
 
 **FIRST Robotics Competition** · Team Daedalus 7102 · Jan 2023 – May 2025 · Zapopan, Jalisco
@@ -327,6 +327,14 @@ Divided into clear sections, with jump links under the hero.
 - WATI I Qualification Mission · Oct 2025 · first successful launch · 124 m apogee
 - Launch-day photos, including IGNIS 1 after a test flight with a failed recovery
 
+#### Training the new generation (VEGA v1.3) — added Dec 2026
+- Third-generation recruitment challenge (Oct–Dec 2026). Emilio taught flight-computer design to the new electronics members as a series of Altium Designer challenges, until they designed VEGA v1.3, a simplified flight computer, themselves, using the IGNIS schematics as reference and his advice. The design is entirely theirs.
+- Rows: Method · Hardware (ESP32-DevKitC-32E, RFM95W 915 MHz, BMP180, MPU-6050, microSD, 2 opto-isolated pyro channels with continuity sensing) · Firmware (7-state flight sequence, remove-before-flight pin as the only arming switch) · Status (assembled, programmed and bench-tested; first flight 10 Dec 2026).
+- Link: github.com/LuisFLara04/VEGA-V1.3-FlightComputer. The new members are not named (no-roster rule).
+
+#### FIL Guadalajara 2026 — added Dec 2026
+- Emilio presented the team's electronics and avionics at the Tec de Monterrey stand, as Vice President and Electronics & Avionics Lead. Two photos of him speaking (`photos/Ignitia General/FIL 2026 talk 1/2.jpg`, served from `public/photos/ignitia/fil-talk-*.jpg`). The slides are not shown.
+
 #### Other activities
 - Engineering Expo TEC 2025 — 1st place Physical Prototype
 - FIL Guadalajara 2025 — scientific outreach exhibition
@@ -343,6 +351,8 @@ Divided into clear sections, with jump links under the hero.
 | 2025 | Engineering Expo TEC | 1st place Physical Prototype |
 | 2025 | FIL Guadalajara | Scientific outreach exhibition |
 | Sep 2026 | LASC 2026 · Brazil | IGNIS v2.2 flown as primary flight computer · Rocket Challenge 1 km: 9th of 25 · Satellite Challenge CanSat: 9th of 50 |
+| Oct–Dec 2026 | Third-generation recruitment challenge | Emilio trained the new electronics members, who designed VEGA v1.3 on their own |
+| Dec 2026 | FIL Guadalajara 2026 | Presented the team's electronics and avionics at the Tec de Monterrey stand |
 
 > No team roster: other members are not listed on the site.
 
@@ -462,6 +472,10 @@ Originals live in `brand_assets/photos/`. The site serves resized copies from
 - [ ] IGNIS v5 render or photo
 - [ ] WGS project photos / demo
 - [ ] Ignitia Rocket Lab LinkedIn URL
+- [ ] Confirm FIL talk year (2026 assumed from the stand backdrop; the 2025 FIL exhibition entry is kept)
+- [ ] Engineering Expo (Dec 2026): poster only, no event name, date or result known. Not added to the site yet
+- [ ] VEGA first flight (10 Dec 2026): update the Status row with the result and add launch photos
+- [ ] Decide whether to name the new members who designed VEGA (currently not named)
 
 ---
 
