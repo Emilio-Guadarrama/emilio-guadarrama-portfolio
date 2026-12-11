@@ -217,7 +217,7 @@ function Carousel({ items, stageAspect, mobileAspect, onOpen, registerTrigger })
   )
 }
 
-function Lightbox({ items, index, setIndex, onClose }) {
+export function Lightbox({ items, index, setIndex, onClose }) {
   const { t } = useTranslation()
   const closeBtn = useRef(null)
   const dialog = useRef(null)

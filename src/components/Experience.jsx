@@ -29,7 +29,7 @@ function ProjectLinks({ links }) {
   if (!links?.length) return null
   return (
     <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', marginTop: 14 }}>
-      {links.map((l) => <Link key={l.to} to={l.to} className="text-link">{l.label} →</Link>)}
+      {links.map((l) => <Link key={l.to} to={l.to} className="text-link">{l.label}</Link>)}
     </div>
   )
 }
@@ -49,8 +49,8 @@ export default function Experience({ items }) {
             <div style={{ minWidth: 0 }}>
               <h3 style={{ fontSize: 18, fontWeight: 600, color: 'var(--text-primary)', letterSpacing: '-0.01em', lineHeight: 1.3 }}>{org.org}</h3>
               {org.sub && <div style={{ fontSize: 14, color: 'var(--text-secondary)', marginTop: 2 }}>{org.sub}</div>}
-              <div style={{ ...mono, fontSize: 11, color: 'var(--text-secondary)', marginTop: 6 }}>
-                {org.period} · {org.location}
+              <div style={{ ...mono, fontSize: 11, color: 'var(--text-secondary)', marginTop: 6, display: 'flex', flexWrap: 'wrap', columnGap: 16 }}>
+                <span>{org.period}</span><span>{org.location}</span>
               </div>
             </div>
           </header>

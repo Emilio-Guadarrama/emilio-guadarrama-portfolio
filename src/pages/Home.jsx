@@ -8,6 +8,7 @@ import { staggerItem } from '../components/variants'
 import { Tag, SectionHeading } from '../components/ui'
 import { GitHubIcon, LinkedInIcon, EmailIcon } from '../components/icons'
 import ContactForm from '../components/ContactForm'
+import PhotoStrip from '../components/PhotoStrip'
 import Experience from '../components/Experience'
 import { thumb } from '../components/thumb'
 import { ChevronDown } from 'lucide-react'
@@ -230,6 +231,9 @@ export default function Home() {
           </Reveal>
         </div>
       </section>
+
+      {/* ── PHOTO STRIP: moving row of photos, drag it or click one to open ── */}
+      <PhotoStrip />
 
       {/* ── AWARDS AND CERTIFICATIONS ──────────────────────────────────
           One static grid, grouped so every row is full: four competition

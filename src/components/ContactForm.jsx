@@ -111,8 +111,8 @@ export default function ContactForm() {
 
         {/* Header */}
         <Reveal y={10}>
-          <h2 className="section-heading" style={{ marginBottom: 48 }}>
-            <span className="section-slash" aria-hidden="true">//</span>{t('contact.getInTouch')}
+          <h2 className="section-heading title-bar" style={{ marginBottom: 48 }}>
+            {t('contact.getInTouch')}
           </h2>
         </Reveal>
 
