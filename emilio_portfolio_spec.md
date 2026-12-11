@@ -96,7 +96,7 @@ Technical font:   JetBrains Mono
 > Source of truth for degree, experience, projects, skills and awards: Emilio's CV
 > (`brand_assets/Resume_English.pdf`). Hardware tables come from the public IGNIS repos.
 > Exception: LASC 2026 results were corrected by Emilio (Oct 2026), and the Rocket Challenge ranking again on 9 Dec 2026: 9th of 45 (the IGNIS-1 poster and the first correction said 25); Rocket Challenge 1 km: 9th of 45;
-> Satellite Challenge CanSat: 9th of 50. The CV still says 10th of 100 and is out of date on this point.
+> Satellite Challenge CanSat: 9th of 24 in the PocketQube/CanSat category (13th of 49 entries overall; source: official LASC 2026 Satellite scoreboard, mission 217). The CV still says 10th of 100 and is out of date on this point.
 
 ---
 
@@ -116,7 +116,7 @@ Technical font:   JetBrains Mono
 |---|---|
 | IGNIS | Flight computer flown at LASC 2026 (amber) |
 | 9th / 45 | LASC 2026 Rocket Challenge · 1 km |
-| 9th / 50 | LASC 2026 Satellite Challenge |
+| 9th / 24 | LASC 2026 Satellite Challenge, PocketQube/CanSat category |
 | v1 → v5 | IGNIS hardware revisions |
 
 #### About
@@ -154,7 +154,7 @@ Technical font:   JetBrains Mono
 | Project | Tag | Link |
 |---|---|---|
 | IGNIS Flight Computer | LASC 2026 · Flown | `/projects/ignis` |
-| LASC 2026 CanSat | LASC 2026 · 9th of 50 | `/projects/satellite` |
+| LASC 2026 CanSat | LASC 2026 · 9th of 24 | `/projects/satellite` |
 | Ignitia Rocket Lab | Rocketry | `/projects/ignitia` |
 | FIRST Robotics — Team Daedalus | Robotics | `/projects/frc` |
 | Water Growth Solutions | IoT · Sustainability | `/projects/wgs` |
@@ -163,7 +163,7 @@ Technical font:   JetBrains Mono
 > IGNIS is the featured/large card. All others are standard size.
 
 #### Achievements (Emilio's own — team awards from before Aug 2025 live only on the Ignitia timeline)
-- LASC 2026 — 9th of 45, Rocket Challenge (1 km category) · 9th of 50, Satellite Challenge (CanSat Mission Leader)
+- LASC 2026 — 9th of 45, Rocket Challenge (1 km category) · 9th of 24, Satellite Challenge PocketQube/CanSat category (CanSat Mission Leader)
 - FIRST World Championship qualifier — Hermosillo Regional winner, 2024
 - ENMICE 2025 — 2nd place, project presentation (WIRIKUTA 1.1 test bench) + Honorary Recognition for Team Conduct
 - Tec de Monterrey Engineering Expo 2025 — 1st place, Physical Prototype (Ignitia Rocket Lab)
@@ -286,7 +286,7 @@ Altium Designer · ESP32-S3 · RFM95W LoRa · u-blox GNSS · C/C++ · Python · 
 #### Hero
 - **Title:** LASC 2026 CanSat — Satellite Challenge
 - **Role:** Mission Leader · Ignitia Rocket Lab · 2026
-- **Result:** 9th of 50 teams (CanSat category)
+- **Result:** 9th of 24 entries (PocketQube/CanSat category)
 - **Image:** CanSat mission patch
 - **Tag:** LASC 2026
 
@@ -314,7 +314,7 @@ Divided into clear sections, with jump links under the hero.
 
 #### LASC 2026 · Brazil
 - Rocket Challenge, 1 km category: **9th of 45** (IGNIS 1, IGNIS v2.2 as primary flight computer)
-- Satellite Challenge, CanSat: **9th of 50**
+- Satellite Challenge, PocketQube/CanSat category: **9th of 24**
 - Main media: the ignition and launch video, then Emilio's final avionics-bay integration photo
 - Mission patches: IGNIS-1 (Rocket Challenge) and CanSat (Satellite Challenge)
 - Links: IGNIS page · CanSat page · LASC website https://www.lasc.space/
@@ -351,7 +351,7 @@ Divided into clear sections, with jump links under the hero.
 | 2025 | ENMICE 2025 | WATI I launch (129m) · WIRIKUTA 1.1 test bench · 2nd place presentation · Honorary Recognition for Team Conduct |
 | 2025 | Engineering Expo TEC | 1st place Physical Prototype |
 | 2025 | FIL Guadalajara | Scientific outreach exhibition |
-| Sep 2026 | LASC 2026 · Brazil | IGNIS v2.2 flown as primary flight computer · Rocket Challenge 1 km: 9th of 45 · Satellite Challenge CanSat: 9th of 50 |
+| Sep 2026 | LASC 2026 · Brazil | IGNIS v2.2 flown as primary flight computer · Rocket Challenge 1 km: 9th of 45 · Satellite Challenge CanSat: 9th of 24 |
 | Oct–Dec 2026 | Third-generation recruitment challenge | Emilio trained the new electronics members, who designed VEGA v1.3 on their own |
 | Dec 2026 | FIL Guadalajara 2026 | Presented the team's electronics and avionics at the Tec de Monterrey stand |
 
