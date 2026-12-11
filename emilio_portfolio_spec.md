@@ -334,7 +334,7 @@ Divided into clear sections, with jump links under the hero.
 - Gallery (carousel, added 11 Dec 2026, files in `public/photos/vega/`, originals in `brand_assets/photos/vega/`): fully assembled in the avionics bay · powered on the bench · bare board top · bare board bottom (cropped so the silkscreen names are not shown) · board in the soldering holder · reflow oven · 8 s lab video with the unit hoisted on a cord (caption is a neutral description; confirm what the test was).
 
 #### FIL Guadalajara 2026 — added Dec 2026
-- Emilio presented the team's electronics and avionics at the Tec de Monterrey stand, as Vice President and Electronics & Avionics Lead. Two photos of him speaking (`photos/Ignitia General/FIL 2026 talk 1/2.jpg`, served from `public/photos/ignitia/fil-talk-*.jpg`). The slides are not shown.
+- The whole team presented everything it did to get to LASC 2026 at the Tec de Monterrey stand. Emilio, as Vice President and Electronics & Avionics Lead, presented the electronics and avionics. Two photos of him speaking (`photos/Ignitia General/FIL 2026 talk 1/2.jpg`, served from `public/photos/ignitia/fil-talk-*.jpg`). The slides are not shown.
 
 #### Other activities
 - Engineering Expo TEC 2025 — 1st place Physical Prototype
@@ -353,7 +353,7 @@ Divided into clear sections, with jump links under the hero.
 | 2025 | FIL Guadalajara | Scientific outreach exhibition |
 | Sep 2026 | LASC 2026 · Brazil | IGNIS v2.2 flown as primary flight computer · Rocket Challenge 1 km: 9th of 45 · Satellite Challenge CanSat: 9th of 50 |
 | Oct–Dec 2026 | Third-generation recruitment challenge | Emilio trained the new electronics members, who designed VEGA v1.3 on their own |
-| Dec 2026 | FIL Guadalajara 2026 | Presented the team's electronics and avionics at the Tec de Monterrey stand |
+| Dec 2026 | FIL Guadalajara 2026 | The whole team presented the road to LASC 2026 at the Tec de Monterrey stand; Emilio presented the electronics and avionics |
 
 > No team roster: other members are not listed on the site.
 

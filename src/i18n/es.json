@@ -507,7 +507,7 @@
       "launchDayElectronics": "Equipo de electrónica en un día de lanzamiento.",
       "watiII": "Con un cohete pequeño de prueba en un día de lanzamiento.",
       "ignis1Test": "IGNIS 1 después de un vuelo de prueba con recuperación fallida.",
-      "filTalk1": "Presentando la electrónica y la aviónica del equipo en el stand de la FIL Guadalajara.",
+      "filTalk1": "Emilio presentando la electrónica y la aviónica en el stand de la FIL Guadalajara.",
       "filTalk2": "El público en el stand del Tec de Monterrey durante la plática."
     },
     "vega": {
@@ -646,7 +646,7 @@
     },
     "fil": {
       "title": "FIL Guadalajara 2026",
-      "lead": "Emilio presentó la electrónica y la aviónica del equipo en el stand del Tecnológico de Monterrey en la Feria Internacional del Libro de Guadalajara, como Vicepresidente y Líder de Electrónica y Aviónica."
+      "lead": "Todo el equipo presentó lo que hicimos para llegar a LASC 2026 en el stand del Tecnológico de Monterrey en la Feria Internacional del Libro de Guadalajara. Emilio, como Vicepresidente y Líder de Electrónica y Aviónica, presentó la electrónica y la aviónica."
     },
     "other": {
       "title": "Otras actividades",
@@ -723,7 +723,7 @@
         {
           "year": "Dic 2026",
           "event": "FIL Guadalajara 2026",
-          "detail": "Presentó la electrónica y la aviónica del equipo en el stand del Tec de Monterrey"
+          "detail": "Todo el equipo presentó el camino hacia LASC 2026 en el stand del Tec de Monterrey; Emilio presentó la electrónica y la aviónica"
         }
       ]
     }
