@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Reveal, Stagger } from '../components/Reveal'
 import { staggerItem } from '../components/variants'
 import { Tag, SectionHeading } from '../components/ui'
+import AwardsCarousel from '../components/AwardsCarousel'
 import { GitHubIcon, LinkedInIcon, EmailIcon } from '../components/icons'
 import ContactForm from '../components/ContactForm'
 import Experience from '../components/Experience'
@@ -34,7 +35,6 @@ export default function Home() {
   const featuredFacts = t('featured.facts',     { returnObjects: true })
   const failures     = t('ignis.failures.items', { returnObjects: true })
   const failure      = Array.isArray(failures) ? failures[1] : null
-  const achievements = t('achievements.items', { returnObjects: true })
   const languages    = t('about.languages',    { returnObjects: true })
 
   return (
@@ -200,17 +200,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── PHOTO BAND: full-width launch-site photo between the grids ── */}
-      <figure className="photo-band">
-        <img src="/photos/lasc/launch-team.jpg" alt={t('captions.lasc.launchTeam')}
-          width={1280} height={853} loading="lazy" decoding="async" />
-        <figcaption>
-          <div style={{ maxWidth: 1100, margin: '0 auto', padding: '0 24px' }}>
-            {t('captions.lasc.launchTeam')} <span className="photo-band-place">LASC 2026</span>
-          </div>
-        </figcaption>
-      </figure>
-
       {/* ── EXPERIENCE ───────────────────────────────────────────────── */}
       <section id="experience" style={{ padding: '80px 0 64px', borderBottom: '1px solid #1a1a1a' }}>
         <div style={{ maxWidth: 1100, margin: '0 auto', padding: '0 24px' }}>
@@ -245,31 +234,12 @@ export default function Home() {
       {/* ── AWARDS AND CERTIFICATIONS ──────────────────────────────────
           One static grid, grouped so every row is full: four competition
           results (2 × 2), then three certifications and academics (3 across). */}
-      <section id="achievements" style={{ padding: '80px 0', borderBottom: '1px solid #1a1a1a' }}>
+      <section id="achievements" style={{ padding: '80px 0', borderBottom: '1px solid #1a1a1a', overflow: 'clip' }}>
         <div style={{ maxWidth: 1100, margin: '0 auto', padding: '0 24px' }}>
           <SectionHeading animate>{t('achievements.title')}</SectionHeading>
-          {['competition', 'academic'].map((group) => (
-            <div key={group} className="ach-group">
-              <h3 className="subheading">{t(`achievements.groups.${group}`)}</h3>
-              <Stagger className={`ach-grid ach-grid-${group}`} stagger={0.06}>
-                {Array.isArray(achievements) && achievements.filter((a) => a.group === group).map((ach) => (
-                  <motion.div key={ach.title} variants={staggerItem} className="ach-card">
-                    <div style={{ minWidth: 0 }}>
-                      {ach.org && <div style={{ marginBottom: 12 }}><Tag amber={group === 'competition'}>{ach.org}</Tag></div>}
-                      <h4 style={{ fontSize: 16, fontWeight: 600, color: '#f0f0f0', marginBottom: 6, lineHeight: 1.35 }}>
-                        {ach.title}
-                      </h4>
-                      <p style={{ fontSize: 14, color: '#c8c8c8', lineHeight: 1.6 }}>{ach.desc}</p>
-                    </div>
-                    {ach.logo && (
-                      <img src={`/logos/${ach.logo}.png`} alt={ach.org} className="ach-logo" />
-                    )}
-                  </motion.div>
-                ))}
-              </Stagger>
-            </div>
-          ))}
         </div>
+        {/* Moving band: drag it, or tap a card to open its details */}
+        <AwardsCarousel />
       </section>
 
       {/* ── EDUCATION AND LANGUAGES ───────────────────────────────────── */}

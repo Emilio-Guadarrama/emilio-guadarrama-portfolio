@@ -112,7 +112,7 @@ export default function ContactForm() {
         {/* Header */}
         <Reveal y={10}>
           <h2 className="section-heading" style={{ marginBottom: 48 }}>
-            <span className="section-mark" aria-hidden="true" />{t('contact.getInTouch')}
+            <span className="section-slash" aria-hidden="true">//</span>{t('contact.getInTouch')}
           </h2>
         </Reveal>
 
@@ -135,35 +135,25 @@ export default function ContactForm() {
               overflow: 'hidden',
               borderRadius: 'var(--radius-md)',
             }}>
-              {/* Ground-station header: link status light shows the form state */}
+              {/* Terminal chrome */}
               <div style={{
                 display: 'flex',
                 alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: 12,
+                gap: 6,
                 padding: '10px 14px',
                 borderBottom: '1px solid #1a1a1a',
                 background: '#0d0d0d',
               }}>
+                {/* Traffic-light dots */}
+                {['#ff5f57', '#febc2e', '#28c840'].map((c, i) => (
+                  <div key={i} style={{ width: 10, height: 10, borderRadius: '50%', background: c, opacity: 0.85 }} />
+                ))}
                 <span style={{
                   fontFamily: "'JetBrains Mono', monospace",
                   fontSize: 10, color: '#8a8a8a',
-                  letterSpacing: '0.1em',
+                  letterSpacing: '0.1em', marginLeft: 8,
                 }}>
                   {t('contact.terminal.title')}
-                </span>
-                <span aria-hidden="true" style={{
-                  display: 'inline-flex', alignItems: 'center', gap: 6,
-                  fontFamily: "'JetBrains Mono', monospace",
-                  fontSize: 10, letterSpacing: '0.1em',
-                  color: status === 'error' ? '#c8c8c8' : '#b89060',
-                }}>
-                  <span style={{
-                    width: 7, height: 7, borderRadius: '50%',
-                    background: status === 'error' ? 'transparent' : '#b89060',
-                    border: '1px solid ' + (status === 'error' ? '#c8c8c8' : '#b89060'),
-                  }} />
-                  {t(`contact.terminal.link.${status}`)}
                 </span>
               </div>
 
@@ -186,7 +176,7 @@ export default function ContactForm() {
                       fontFamily: "'JetBrains Mono', monospace",
                       fontSize: 12, color: '#d8d8d8', lineHeight: 2,
                     }}>
-                      <div style={{ color: '#8a8a8a' }}>$ uplink --status</div>
+                      <div style={{ color: '#8a8a8a' }}>$ transmit --status</div>
                       <div>{t('contact.terminal.received')}</div>
                       <div>{t('contact.terminal.routing', { email: 'emilio.guadarrama@outlook.com' })}</div>
                       <div style={{ marginTop: 16, color: '#d8d8d8' }}>

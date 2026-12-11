@@ -545,18 +545,6 @@ textarea::placeholder {
   .ignis-meta, .hw-row { grid-template-columns: 1fr; gap: 2px; }
 }
 
-/* ── Home: full-width photo band ───────────────────────────────────── */
-.photo-band { margin: 0; border-bottom: 1px solid var(--divider); }
-.photo-band img {
-  display: block; width: 100%; height: clamp(260px, 42vw, 600px);
-  object-fit: cover; object-position: center 12%;
-}
-.photo-band figcaption {
-  padding: 12px 0;
-  font-family: var(--font-mono); font-size: 12px; color: var(--text-muted);
-}
-.photo-band-place { color: var(--amber); margin-left: 8px; }
-
 /* ── In-page contents row (IGNIS) ──────────────────────────────────── */
 .page-toc {
   display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px;
@@ -881,11 +869,11 @@ section[id] { scroll-margin-top: 60px; }
   letter-spacing: -0.025em; color: var(--text-primary);
   margin-bottom: 32px;
 }
-/* Tracking reticle before every section title: the same mark as the cursor */
-.section-mark {
-  display: inline-block; width: 0.62em; height: 0.62em;
-  margin-right: 0.42em; vertical-align: -0.02em;
-  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b89060' stroke-width='2' stroke-linecap='round'><circle cx='12' cy='12' r='3.5'/><path d='M12 1.5v5M12 17.5v5M1.5 12h5M17.5 12h5'/></svg>") center / contain no-repeat;
+/* Code-comment marker before every section title */
+.section-slash {
+  font-family: var(--font-mono); font-size: 0.5em; font-weight: 500;
+  letter-spacing: 0; color: var(--amber);
+  margin-right: 0.6em; vertical-align: 0.3em;
 }
 .subheading {
   font-family: var(--font-mono);

@@ -229,25 +229,24 @@
     "getInTouch": "Get in touch",
     "terminal": {
       "eyebrow": "// Open Channel",
-      "title": "GROUND STATION UPLINK",
+      "title": "// MESSAGE TERMINAL — OPEN",
       "vars": {
-        "name": "CALLSIGN",
-        "email": "REPLY_TO",
-        "message": "PAYLOAD"
+        "name": "SENDER_NAME",
+        "email": "SENDER_EMAIL",
+        "message": "MESSAGE_BODY"
       },
       "placeholders": {
         "name": "Your name",
         "email": "your@email.com",
         "message": "Enter your message…"
       },
-      "received": "› Uplink received",
+      "received": "› Packet received",
       "routing": "› Routing to {{email}}",
       "sent": "Message sent.",
       "newMessage": "› New message",
-      "failed": "› No ACK. Try again, or email me directly.",
-      "submit": "›_ TRANSMIT",
-      "sending": "TRANSMITTING…",
-      "link": { "idle": "READY", "sending": "TX", "sent": "ACK", "error": "NO ACK" }
+      "failed": "› Transmission failed — try again",
+      "submit": "›_ TRANSMIT MESSAGE →",
+      "sending": "TRANSMITTING…"
     },
     "fields": {
       "name": "Your name",

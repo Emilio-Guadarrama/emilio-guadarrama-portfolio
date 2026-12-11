@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 
 // Card text lives in awards.items.<key> in the translation files
@@ -28,7 +28,7 @@ function normalizeX(val, halfWidth) {
 }
 
 export default function AwardsCarousel() {
-  const { t } = useTranslation()
+  const reduceMotion = useReducedMotion()
   const [active,    setActive]    = useState(null)
   const trackRef    = useRef(null)
   const containerRef = useRef(null)
@@ -49,8 +49,10 @@ export default function AwardsCarousel() {
     }
   }, [])
 
-  // RAF auto-scroll
+  // RAF auto-scroll. With reduced motion the rail stays still; dragging and
+  // keyboard focus still move it
   useEffect(() => {
+    if (reduceMotion) return
     const tick = (t) => {
       if (!isDragging.current && !keyboardFocus.current) {
         if (lastTime.current !== null && halfWidth.current > 0) {
@@ -69,7 +71,7 @@ export default function AwardsCarousel() {
     }
     rafId.current = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(rafId.current)
-  }, [])
+  }, [reduceMotion])
 
   const onPointerDown = (e) => {
     if (e.button !== 0) return
@@ -129,26 +131,11 @@ export default function AwardsCarousel() {
     setActive(prev => prev === key ? null : key)
   }
 
+  // The section and its heading live in Home; this is only the moving rail.
+  // Its parent clips overflow (clip, not hidden: focusing a card must not
+  // scroll the section sideways)
   return (
-    <section
-      style={{
-        padding: '96px 0',
-        borderBottom: '1px solid #1a1a1a',
-        // clip, not hidden: focusing a card must not scroll the section sideways
-        overflow: 'clip',
-      }}
-    >
-      {/* Header */}
-      <Reveal y={10} style={{ maxWidth: 1100, margin: '0 auto', padding: '0 24px', marginBottom: 48 }}>
-        <div style={{
-          fontFamily: "'JetBrains Mono', monospace",
-          fontSize: 11, letterSpacing: '0.12em',
-          textTransform: 'uppercase', color: '#8a8a8a',
-        }}>
-          {t('awards.title')}
-        </div>
-      </Reveal>
-
+    <>
       {/* Draggable scrolling track */}
       <div
         ref={containerRef}
@@ -183,7 +170,7 @@ export default function AwardsCarousel() {
           ))}
         </div>
       </div>
-    </section>
+    </>
   )
 }
 
@@ -324,20 +311,5 @@ function Card({ item, isCopy, isActive, onToggle }) {
       </AnimatePresence>
       </div>
     </div>
-  )
-}
-
-/* ── Inline Reveal shim (avoids circular import) ─────────────────── */
-function Reveal({ children, y = 20, style }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-      style={style}
-    >
-      {children}
-    </motion.div>
   )
 }
