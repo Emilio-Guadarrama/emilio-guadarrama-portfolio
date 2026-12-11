@@ -195,7 +195,7 @@ export default function IGNIS() {
               <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 14, marginBottom: 20 }}>
                 {changes.map((ch, i) => (
                   <li key={i} style={{ display: 'grid', gridTemplateColumns: '20px 1fr', fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.65 }}>
-                    <span aria-hidden="true" style={{ ...mono, color: 'var(--text-muted)' }}>→</span>
+                    <span aria-hidden="true" style={{ ...mono, color: 'var(--text-muted)' }}>–</span>
                     <span>{ch}</span>
                   </li>
                 ))}
@@ -294,7 +294,7 @@ export default function IGNIS() {
             <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 14, paddingTop: 36 }}>
               {v5Points.map((p, i) => (
                 <li key={i} style={{ display: 'grid', gridTemplateColumns: '20px 1fr', fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.65 }}>
-                  <span aria-hidden="true" style={{ ...mono, color: 'var(--text-muted)' }}>→</span>
+                  <span aria-hidden="true" style={{ ...mono, color: 'var(--text-muted)' }}>–</span>
                   <span>{p}</span>
                 </li>
               ))}
