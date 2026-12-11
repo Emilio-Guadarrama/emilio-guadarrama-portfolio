@@ -12,7 +12,7 @@
     "volunteerPrograms": "// 2 programas de voluntariado",
     "desc": {
       "ignis": "Aviónica de código abierto, voló en LASC 2026",
-      "satellite": "Líder de misión, 9.º de 50 equipos",
+      "satellite": "Líder de misión, 9.º de 24 en la categoría CanSat",
       "ignitia": "Equipo de cohetería estudiantil del Tec de Monterrey",
       "frc": "Ganó el Regional Hermosillo, clasificó a Houston 2024",
       "wgs": "Riego inteligente con Arduino y energía solar",
@@ -33,7 +33,7 @@
     {"value": "Voló", "label": "IGNIS v2.2 fue la computadora de vuelo principal en LASC 2026, Brasil"},
     {"value": "9.º de 45", "label": "equipos en el Rocket Challenge de LASC 2026, categoría 1 km"},
     {"value": "188 ms", "label": "latencia de detección de apogeo barométrica, medida en un vuelo de prueba de IGNIS"},
-    {"value": "40.2%", "label": "pérdida de paquetes de telemetría, rastreada y resuelta con una estación terrena de doble antena"}
+    {"value": "40.2%", "label": "pérdida de paquetes de telemetría, rastreada; llevó a una estación terrena de doble antena"}
   ],
   "about": {
     "title": "Sobre mí",
@@ -153,7 +153,7 @@
     "moreTitle": "Más proyectos",
     "items": [
       { "key": "ignis", "name": "IGNIS Flight Computer", "tags": ["LASC 2026", "Volado"], "desc": "Computadora de vuelo de código abierto para cohetes, de v1 a v5. ESP32-S3, telemetría LoRa, GNSS, IMU, barómetro y dos canales pirotécnicos optoaislados. La v2.2 voló en LASC 2026 como computadora de vuelo principal.", "link": "/projects/ignis", "amber": true },
-      { "key": "satellite", "image": "/photos/lasc/patch-cansat.png", "imageFit": "contain", "name": "LASC 2026 CanSat", "tags": ["LASC 2026", "9.º de 50"], "desc": "Líder de misión. CanSat derivado de IGNIS con medición de vibraciones, telemetría LoRa y recuperación independiente con paracaídas.", "link": "/projects/satellite", "amber": true },
+      { "key": "satellite", "image": "/photos/lasc/patch-cansat.png", "imageFit": "contain", "name": "LASC 2026 CanSat", "tags": ["LASC 2026", "9.º de 24"], "desc": "Líder de misión. CanSat derivado de IGNIS con medición de vibraciones, telemetría LoRa y recuperación independiente con paracaídas.", "link": "/projects/satellite", "amber": true },
       { "key": "ignitia", "image": "/photos/ignis/v2-silkscreen.jpg", "name": "Ignitia Rocket Lab", "tags": ["Cohetería"], "desc": "Equipo de cohetería estudiantil del Tec de Monterrey. Vicepresidente y líder del área de electrónica de 9 personas.", "link": "/projects/ignitia", "amber": false },
       { "key": "frc", "image": "/photos/frc/2024-robot.jpg", "name": "FIRST Robotics, Team Daedalus", "tags": ["Robótica"], "desc": "3 años de trayectoria como técnico y Líder Mecánico. Ganó Regional Hermosillo 2024, clasificó al Campeonato Mundial.", "link": "/projects/frc", "amber": false },
       { "key": "wgs", "name": "Water Growth Solutions", "tags": ["IoT", "Sostenibilidad"], "desc": "Riego vertical automatizado con Arduino, sensores, bombas y energía solar. Electrónica, firmware e interfaz web.", "link": "/projects/wgs", "amber": false }
@@ -207,7 +207,7 @@
     "title": "Premios y certificaciones",
     "groups": {"competition": "Competencias", "academic": "Certificaciones y logros académicos"},
     "items": [
-      { "title": "LASC 2026", "desc": "9.º de 45 en el Rocket Challenge (categoría 1 km) y 9.º de 50 en el Satellite Challenge como líder de misión CanSat", "logo": "lasc", "org": "LASC",
+      { "title": "LASC 2026", "desc": "9.º de 45 en el Rocket Challenge (categoría 1 km) y 9.º de 24 en la categoría PocketQube/CanSat del Satellite Challenge como líder de misión CanSat", "logo": "lasc", "org": "LASC",
  "group": "competition" },
       { "title": "FIRST World Championship 2024", "desc": "Clasificó al ganar el Regional Hermosillo con Team Daedalus", "logo": "first", "org": "FIRST",
  "group": "competition" },
@@ -375,7 +375,7 @@
         "colVel": "Velocidad (m/s)"
       },
       "latency": "Latencia de detección de apogeo barométrica, medida en un vuelo de prueba de IGNIS",
-      "loss": "Pérdida de paquetes de telemetría, rastreada y resuelta con una estación terrena de doble antena"
+      "loss": "Pérdida de paquetes de telemetría, rastreada; llevó a una estación terrena de doble antena"
     },
     "failures": {
       "title": "Análisis de fallas",
@@ -400,13 +400,13 @@
         ["Alimentación","Doble AMS1117, VBAT → 5 V → 3.3 V, monitoreo de batería"],
         ["USB","USB-C 2.0, protección ESD, programación USB nativa"],
         ["Pirotecnia","2 canales, MOSFET optoaislados, detección de continuidad"],
-        ["PCB","4 capas, Ø75 mm, fabricación y ensamble en JLCPCB"]
+        ["PCB","4 capas, Ø75 mm, diseñada para fabricación y ensamble en JLCPCB"]
       ],
       "title": "Rediseño v5 para manufactura",
       "lead": "Después de que la disponibilidad de componentes detuvo la v4, rediseñé la v5 empezando por el abastecimiento: revisé existencias y ciclo de vida antes del layout y preparé la tarjeta para ensamble SMT llave en mano en JLCPCB, de modo que pueda producirse de nuevo sin depender de su diseñador original.",
       "hardware": "Hardware",
       "stats": [
-        { "value": "109", "label": "Colocaciones SMT, ensambladas por JLCPCB" },
+        { "value": "109", "label": "Colocaciones SMT, preparadas para ensamble en JLCPCB" },
         { "value": "40", "label": "Líneas de BOM, pasivos estandarizados 0603/0805" },
         { "value": "37 / 40", "label": "Líneas de BOM también disponibles con un distribuidor mexicano para reparación local" },
         { "value": "Ø75 mm", "label": "Tarjeta circular montada a lo ancho del fuselaje" }
@@ -558,7 +558,7 @@
       "title": "LASC 2026 CanSat",
       "role": "Líder de misión en el Satellite Challenge, Ignitia Rocket Lab",
       "ordinal": "º",
-      "result": "de 50 equipos en el Satellite Challenge, categoría CanSat, del Latin American Space Challenge 2026 en Brasil.",
+      "result": "de 24 participaciones en la categoría PocketQube/CanSat del Satellite Challenge del Latin American Space Challenge 2026 en Brasil.",
       "back": "← Regresar a Proyectos"
     },
     "missionTitle": "Misión",
@@ -569,7 +569,7 @@
     ],
     "facts": [
       { "k": "Competencia", "v": "Latin American Space Challenge (LASC 2026), Brasil, septiembre de 2026" },
-      { "k": "Resultado", "v": "9.º de 50 equipos" },
+      { "k": "Resultado", "v": "9.º de 24 participaciones en la categoría PocketQube/CanSat" },
       { "k": "Rol", "v": "Líder de misión" },
       { "k": "Masa", "v": "~300 g" },
       { "k": "Presupuesto", "v": "~$800 USD" },
@@ -598,8 +598,8 @@
           "label": "Rocket Challenge, categoría 1 km, con IGNIS 1"
         },
         {
-          "value": "9.º / 50",
-          "label": "Satellite Challenge (CanSat)"
+          "value": "9.º / 24",
+          "label": "Satellite Challenge, categoría PocketQube/CanSat"
         }
       ],
       "patchesTitle": "Parches de misión",
@@ -712,7 +712,7 @@
         {
           "year": "Sep 2026",
           "event": "LASC 2026, Brasil",
-          "detail": "IGNIS v2.2 voló como computadora de vuelo principal. 9.º de 45 en el Rocket Challenge (1 km) y 9.º de 50 en el Satellite Challenge (CanSat)",
+          "detail": "IGNIS v2.2 voló como computadora de vuelo principal. 9.º de 45 en el Rocket Challenge (1 km) y 9.º de 24 en el Satellite Challenge (categoría PocketQube/CanSat)",
           "highlight": true
         },
         {
@@ -868,9 +868,9 @@
         "source": "LASC 2026",
         "category": "Competencia",
         "highlight": "9.º",
-        "highlightLabel": "de 50 equipos",
+        "highlightLabel": "de 24 participaciones",
         "title": "Satellite Challenge — Líder de misión CanSat",
-        "detail": "9.º de 50 en la categoría CanSat del Latin American Space Challenge 2026 en Brasil, con un CanSat derivado de IGNIS."
+        "detail": "9.º de 24 en la categoría PocketQube/CanSat del Latin American Space Challenge 2026 en Brasil, con un CanSat derivado de IGNIS."
       },
       "frc24": {
         "source": "FIRST Robotics",
