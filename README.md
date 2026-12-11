@@ -1,5 +1,9 @@
 # Emilio Guadarrama — Portfolio
 
+<p align="center">
+  <img src="public/og-image.png" alt="Emilio Guadarrama, Electronics and Semiconductor Engineering student, Ignitia Rocket Lab" width="100%">
+</p>
+
 Source code for the personal portfolio of **Emilio Guadarrama**, Electronics and Semiconductor Engineering student at Tecnológico de Monterrey, Vice President and Electronics & Avionics Lead of Ignitia Rocket Lab, and lead hardware designer of **IGNIS**, an open-source rocket flight computer flown at LASC 2026. The site covers embedded hardware, PCB design, rocketry, FIRST Robotics and volunteering, in English and Spanish.
 
 **Live site:** https://emilio-guadarrama-portfolio.vercel.app
@@ -25,9 +29,19 @@ From October to December 2026 I taught flight-computer design to the new electro
 
 VEGA v1.3 uses an ESP32-DevKitC-32E with an RFM95W 915 MHz LoRa radio, a BMP180 barometer, an MPU-6050 IMU, microSD logging, and two opto-isolated pyro channels with continuity sensing. Its firmware runs a 7-state flight sequence, and a remove-before-flight pin is its only arming switch. The unit is assembled, programmed and bench-tested.
 
+<p align="center">
+  <img src="public/photos/vega/avionics-bay.jpg" alt="VEGA v1.3 fully assembled in the avionics bay" width="360"><br>
+  <sub>VEGA v1.3, fully assembled in the avionics bay</sub>
+</p>
+
 Repository: [VEGA-V1.3-FlightComputer](https://github.com/LuisFLara04/VEGA-V1.3-FlightComputer)
 
 ## What the portfolio covers
+
+<p align="center">
+  <img src="public/photos/ignis/v2-assembled.jpg" alt="IGNIS v2 flight computer, assembled" width="420"><br>
+  <sub>IGNIS v2 flight computer, assembled in-house</sub>
+</p>
 
 **Home** (`/`), a single scrolling page:
 - Hero, about, and experience with Ignitia Rocket Lab and FIRST Robotics Team Daedalus 7102
