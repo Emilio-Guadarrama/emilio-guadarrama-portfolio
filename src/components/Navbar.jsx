@@ -32,7 +32,7 @@ const projectLinks = [
     Icon: Flame,
   },
   {
-    name: 'FIRST Robotics — Team Daedalus',
+    name: 'FIRST Robotics, Team Daedalus',
     descKey: 'nav.desc.frc',
     link: '/projects/frc',
     amber: false,

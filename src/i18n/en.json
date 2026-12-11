@@ -7,17 +7,17 @@
     "contact": "Contact",
     "downloadCV": "Download CV",
     "menu": "Menu",
-    "home": "Emilio Guadarrama — Home",
+    "home": "Emilio Guadarrama, home",
     "activeProjects": "// 5 active projects",
     "volunteerPrograms": "// 2 volunteering programs",
     "desc": {
-      "ignis": "Open-source avionics · flown at LASC 2026",
-      "satellite": "Mission Leader · 9th of 50 teams",
-      "ignitia": "Student rocketry · Tec de Monterrey",
-      "frc": "Won Regional Hermosillo · Houston WC 2024",
-      "wgs": "Smart irrigation · Arduino · solar power",
-      "techo": "Emergency housing · Area Monitor · Jalisco",
-      "fifa": "Ceremonies volunteer · Guadalajara"
+      "ignis": "Open-source avionics, flown at LASC 2026",
+      "satellite": "Mission Leader, 9th of 50 teams",
+      "ignitia": "Student rocketry team at Tec de Monterrey",
+      "frc": "Won the Hermosillo Regional, qualified for Houston 2024",
+      "wgs": "Solar-powered smart irrigation with Arduino",
+      "techo": "Emergency housing in Jalisco, now Area Monitor",
+      "fifa": "Ceremonies volunteer in Guadalajara"
     }
   },
   "hero": {
@@ -46,7 +46,7 @@
     "eduLangTitle": "Education and languages",
     "languages": [
       { "code": "ES", "name": "Español", "level": "Native",             "percent": 100 },
-      { "code": "EN", "name": "English", "level": "C1 CEFR · TOEFL 99", "percent": 88 },
+      { "code": "EN", "name": "English", "level": "C1 CEFR, TOEFL 99", "percent": 88 },
       { "code": "DE", "name": "Deutsch", "level": "Elementary",         "percent": 18  }
     ]
   },
@@ -54,7 +54,7 @@
     "title": "Technical skills",
     "groups": [
       { "name": "Hardware & PCB", "items": ["Altium Designer", "Schematic capture", "4-layer PCB layout", "RF layout", "Power distribution", "BOM management"] },
-      { "name": "Embedded", "items": ["ESP32-S3", "C / C++ · Arduino", "SPI · I2C · UART · USB", "LoRa (RFM95W / SX1276)", "GNSS", "Sensor integration"] },
+      { "name": "Embedded", "items": ["ESP32-S3", "C / C++ (Arduino)", "SPI, I2C, UART, USB", "LoRa (RFM95W / SX1276)", "GNSS", "Sensor integration"] },
       { "name": "Lab & Test", "items": ["Oscilloscope", "Signal generator", "Bench power supply", "Multimeter", "Board bring-up", "Failure analysis"] },
       { "name": "Assembly & Manufacturing", "items": ["DFM for turnkey SMT (JLCPCB / LCSC)", "Stencil printing", "Reflow oven", "Soldering & hot-air rework"] },
       { "name": "Software & Tools", "items": ["KiCad", "LTspice", "NI Multisim", "Verilog", "Python (pandas, PySide6)", "Git / GitHub"] }
@@ -66,7 +66,7 @@
     "items": [
       {
         "org": "Ignitia Rocket Lab",
-        "sub": "Tecnológico de Monterrey · Competitive rocketry team",
+        "sub": "Competitive rocketry team at Tecnológico de Monterrey",
         "logo": "/logos/ignitia.png",
         "period": "Aug 2025 – Feb 2027",
         "location": "Zapopan, Jalisco",
@@ -155,7 +155,7 @@
       { "key": "ignis", "name": "IGNIS Flight Computer", "tags": ["LASC 2026", "Flown"], "desc": "Open-source rocket flight computer, v1 to v5. ESP32-S3, LoRa telemetry, GNSS, IMU, barometer and two opto-isolated pyro channels. v2.2 flew at LASC 2026 as the primary flight computer.", "link": "/projects/ignis", "amber": true },
       { "key": "satellite", "image": "/photos/lasc/patch-cansat.png", "imageFit": "contain", "name": "LASC 2026 CanSat", "tags": ["LASC 2026", "9th of 50"], "desc": "Mission Leader. IGNIS-derived CanSat with vibration sensing, LoRa telemetry and independent parachute recovery.", "link": "/projects/satellite", "amber": true },
       { "key": "ignitia", "image": "/photos/ignis/v2-silkscreen.jpg", "name": "Ignitia Rocket Lab", "tags": ["Rocketry"], "desc": "Tec de Monterrey student rocketry team. Vice President and lead of the 9-member electronics area.", "link": "/projects/ignitia", "amber": false },
-      { "key": "frc", "image": "/photos/frc/2024-robot.jpg", "name": "FIRST Robotics — Team Daedalus", "tags": ["Robotics"], "desc": "3-year journey from technician to Mechanical Lead. Won Regional Hermosillo 2024, qualified World Championship.", "link": "/projects/frc", "amber": false },
+      { "key": "frc", "image": "/photos/frc/2024-robot.jpg", "name": "FIRST Robotics, Team Daedalus", "tags": ["Robotics"], "desc": "3-year journey from technician to Mechanical Lead. Won Regional Hermosillo 2024, qualified World Championship.", "link": "/projects/frc", "amber": false },
       { "key": "wgs", "name": "Water Growth Solutions", "tags": ["IoT", "Sustainability"], "desc": "Automated vertical irrigation with Arduino, sensors, pumps and solar power. Electronics, firmware and web interface.", "link": "/projects/wgs", "amber": false }
     ]
   },
@@ -189,7 +189,7 @@
         "key": "techo",
         "image": "/photos/techo/2026-handover.jpg",
         "name": "TECHO México",
-        "desc": "Emergency housing builds in Jalisco. Volunteer → Crew Co-Leader → Crew Leader → Area Monitor.",
+        "desc": "Emergency housing builds in Jalisco. Started as a volunteer, then crew co-leader and crew leader, now Area Monitor.",
         "link": "/volunteering/techo",
         "amber": false
       },
@@ -207,19 +207,19 @@
     "title": "Awards and certifications",
     "groups": {"competition": "Competitions", "academic": "Certifications and academics"},
     "items": [
-      { "title": "LASC 2026", "desc": "9th of 45 · Rocket Challenge, 1 km category · 9th of 50 · Satellite Challenge (CanSat Mission Leader)", "logo": "lasc", "org": "LASC",
+      { "title": "LASC 2026", "desc": "9th of 45 in the Rocket Challenge (1 km category) and 9th of 50 in the Satellite Challenge as CanSat Mission Leader", "logo": "lasc", "org": "LASC",
  "group": "competition" },
-      { "title": "FIRST World Championship 2024", "desc": "Qualified as Hermosillo Regional winner · Team Daedalus", "logo": "first", "org": "FIRST",
+      { "title": "FIRST World Championship 2024", "desc": "Qualified by winning the Hermosillo Regional with Team Daedalus", "logo": "first", "org": "FIRST",
  "group": "competition" },
-      { "title": "ENMICE 2025", "desc": "2nd place project presentation (WIRIKUTA 1.1 test bench) + Honorary Recognition for Team Conduct", "logo": "enmice", "org": "ENMICE",
+      { "title": "ENMICE 2025", "desc": "2nd place project presentation (WIRIKUTA 1.1 test bench) and Honorary Recognition for Team Conduct", "logo": "enmice", "org": "ENMICE",
  "group": "competition" },
-      { "title": "Engineering Expo TEC 2025", "desc": "1st place Physical Prototype · Ignitia Rocket Lab", "logo": "tec", "org": "Tecnológico de Monterrey",
+      { "title": "Engineering Expo TEC 2025", "desc": "1st place in Physical Prototype with Ignitia Rocket Lab", "logo": "tec", "org": "Tecnológico de Monterrey",
  "group": "competition" },
-      { "title": "TOEFL iBT", "desc": "Score 99/120 · C1 CEFR · ETS · April 2025", "logo": "ets", "org": "ETS",
+      { "title": "TOEFL iBT", "desc": "Score 99/120 (C1 CEFR), April 2025", "logo": "ets", "org": "ETS",
  "group": "academic" },
-      { "title": "Advanced Robotics Course", "desc": "Asociación de Robótica Aplicada y Ciencias de la Tecnología (UNAM) · July 2024 · 45 h · Final grade 10/10", "logo": "unam", "org": "UNAM",
+      { "title": "Advanced Robotics Course", "desc": "45-hour course by the Asociación de Robótica Aplicada y Ciencias de la Tecnología (UNAM), July 2024. Final grade 10/10.", "logo": "unam", "org": "UNAM",
  "group": "academic" },
-      { "title": "Honorable Mention", "desc": "Bicultural High School · GPA 96/100 · Tec de Monterrey · May 2025", "logo": "tec", "org": "Tecnológico de Monterrey",
+      { "title": "Honorable Mention", "desc": "Bicultural High School at Tec de Monterrey, GPA 96/100, May 2025", "logo": "tec", "org": "Tecnológico de Monterrey",
  "group": "academic" }
     ]
   },
@@ -244,7 +244,7 @@
       "routing": "› Routing to {{email}}",
       "sent": "Message sent.",
       "newMessage": "› New message",
-      "failed": "› Transmission failed — try again",
+      "failed": "› Transmission failed. Try again.",
       "submit": "›_ TRANSMIT MESSAGE →",
       "sending": "TRANSMITTING…"
     },
@@ -278,12 +278,12 @@
     },
     "hero": {
       "title": "IGNIS Flight Computer",
-      "subtitle": "Open-source rocket flight computer · Ignitia Rocket Lab · 2025 – Present",
-      "status": "v2.2 flown at LASC 2026 · v5 redesigned for turnkey assembly",
-      "intro": "Custom flight computer for student rocketry: it senses the flight, detects apogee in real time, fires the recovery charges, streams LoRa telemetry and logs every sample. Each revision was driven by findings from the one before it.",
+      "subtitle": "Open-source rocket flight computer for Ignitia Rocket Lab, 2025 to present",
+      "status": "v2.2 flew at LASC 2026; v5 is redesigned for turnkey assembly",
+      "intro": "Custom flight computer for student rocketry: it senses the flight, detects apogee in real time, fires the recovery charges, streams LoRa telemetry and logs every sample. Each revision fixes what testing found in the one before.",
       "back": "← Back to Projects",
       "roleLabel": "Role",
-      "role": "Lead hardware designer — architecture, schematics, 4-layer PCB layout in Altium Designer, RF and power design, sourcing, bring-up and lab debugging.",
+      "role": "Lead hardware designer: architecture, schematics, 4-layer PCB layout in Altium Designer, RF and power design, sourcing, bring-up and lab debugging.",
       "partnerLabel": "Pyro circuit",
       "tags": ["Avionics","Open source"],
       "partner": "Javier Aristóteles Prieto Flores"
@@ -303,24 +303,24 @@
       "earlierLead": "v1 and v4 never flew. Both were stopped by problems found before flight, and what they taught shaped v2 and v5."
     },
     "v2": {
-      "title": "v2 / v2.2 — Flight hardware",
-      "lead": "The first flight computer PCB I designed from scratch, built around an ESP32-S3 with LoRa telemetry, GPS, inertial and barometric sensing, onboard logging and two recovery channels. Designing it in Altium was only the first part: once v2 was assembled, testing the real hardware showed problems that weren't obvious on the schematic or layout.",
+      "title": "v2 and v2.2 flight hardware",
+      "lead": "The first flight computer PCB I designed from scratch, built around an ESP32-S3 with LoRa telemetry, GPS, inertial and barometric sensing, onboard logging and two recovery channels. Once v2 was assembled, bench testing turned up problems that weren't visible in the schematic or the layout.",
       "hardware": "Hardware",
       "changesTitle": "What changed in v2.2",
       "changes": [
         "Removed the SHT40. Humidity wasn't useful for the avionics, and temperature already comes from the barometer.",
         "Corrected the barometer's configuration on the I²C bus after finding how one of its interface pins had been handled in v2.",
         "Fixed the footprint of the addressable RGB LEDs, which didn't match the real part.",
-        "Added hardware continuity LEDs to both recovery channels, giving an immediate visual check on the board without relying on firmware output."
+        "Added hardware continuity LEDs to both recovery channels, so continuity can be checked on the board itself without the firmware."
       ],
-      "changesNote": "None of these changes required rethinking the architecture. They are the details that only show up once a PCB stops being a design on a screen and becomes hardware on the bench.",
+      "changesNote": "None of these changes touched the architecture. All of them only showed up once the board was on the bench.",
       "buildTitle": "Build and bench testing",
       "buildLead": "We assembled it in-house with a laser-cut stencil, reflow oven and hot-air rework, then bench-tested it before flight.",
       "designTitle": "PCB viewer",
       "designLabels": {
-        "top3d": "3D · top",
-        "side3d": "3D · angled",
-        "bottom3d": "3D · bottom",
+        "top3d": "3D top",
+        "side3d": "3D angled",
+        "bottom3d": "3D bottom",
         "layerTop": "Top copper",
         "layerGnd": "GND plane",
         "layerPwr": "PWR plane",
@@ -329,14 +329,14 @@
       },
       "hardwareRows": [
         ["MCU","ESP32-S3-WROOM-1-N8R8"],
-        ["RF telemetry","RFM95W · 915 MHz LoRa · SMA antenna"],
+        ["RF telemetry","RFM95W, 915 MHz LoRa, SMA antenna"],
         ["Barometer","BMP180"],
-        ["IMU","MPU-6050 · 6-DOF"],
+        ["IMU","MPU-6050, 6-DOF"],
         ["GPS","Adafruit Ultimate GPS breakout"],
-        ["Storage","MicroSD · SPI"],
-        ["Power","Dual AMS1117 · VBAT → 5 V → 3.3 V"],
+        ["Storage","MicroSD, SPI"],
+        ["Power","Dual AMS1117, VBAT → 5 V → 3.3 V"],
         ["Pyro","2-channel MOSFET deployment"],
-        ["PCB","4-layer · Altium Designer · JLCPCB fab"]
+        ["PCB","4-layer, Altium Designer, JLCPCB fab"]
       ]
     },
     "flight": {
@@ -359,18 +359,18 @@
     },
     "v5": {
       "hardwareRows": [
-        ["MCU","ESP32-S3-WROOM-1-N16R8 · 16 MB flash / 8 MB PSRAM"],
-        ["RF telemetry","RFM95W · 915 MHz LoRa · SMA antenna port"],
-        ["GNSS","u-blox SAM-M10Q · integrated patch antenna"],
-        ["IMU","LSM6DSV32X · 6-DOF · ±32 g / ±4000 dps"],
+        ["MCU","ESP32-S3-WROOM-1-N16R8, 16 MB flash / 8 MB PSRAM"],
+        ["RF telemetry","RFM95W, 915 MHz LoRa, SMA antenna port"],
+        ["GNSS","u-blox SAM-M10Q, integrated patch antenna"],
+        ["IMU","LSM6DSV32X, 6-DOF, ±32 g / ±4000 dps"],
         ["Barometer","Infineon DPS368 (BMP280 drop-in compatible)"],
-        ["Storage","MicroSD · SPI · card detect"],
-        ["Power","Dual AMS1117 · VBAT → 5 V → 3.3 V · battery monitoring"],
-        ["USB","USB-C 2.0 · ESD protected · native USB programming"],
-        ["Pyro","2 channels · optically isolated MOSFET · continuity sensing"],
-        ["PCB","4-layer · Ø75 mm · JLCPCB fabrication and assembly"]
+        ["Storage","MicroSD, SPI, card detect"],
+        ["Power","Dual AMS1117, VBAT → 5 V → 3.3 V, battery monitoring"],
+        ["USB","USB-C 2.0, ESD protected, native USB programming"],
+        ["Pyro","2 channels, optically isolated MOSFET, continuity sensing"],
+        ["PCB","4-layer, Ø75 mm, JLCPCB fabrication and assembly"]
       ],
-      "title": "v5 — Designed for manufacturing",
+      "title": "v5 redesign for manufacturing",
       "lead": "After component-availability problems stopped v4, I redesigned v5 around sourcing first: stock and lifecycle were checked before layout, and the board was prepared for turnkey SMT assembly at JLCPCB so it can be produced again without depending on its original designer.",
       "hardware": "Hardware",
       "stats": [
@@ -403,11 +403,11 @@
       ]
     },
     "decisions": {
-      "title": "Key design decisions",
+      "title": "Design decisions",
       "headers": ["Decision", "Reason"],
       "rows": [
         {"decision":"ESP32-S3 as MCU","reason":"Native USB (no USB-UART bridge), dual-core LX7 at 240 MHz, octal PSRAM for flight logging"},
-        {"decision":"Dual AMS1117 instead of XL4005 buck","reason":"XL4005 not available in Mexico; thermal analysis: 0.95 W on the 5 V stage, 0.68 W on 3.3 V — acceptable for a short flight"},
+        {"decision":"Dual AMS1117 instead of XL4005 buck","reason":"XL4005 not available in Mexico; thermal analysis: 0.95 W on the 5 V stage, 0.68 W on 3.3 V, acceptable for a short flight"},
         {"decision":"LoRa 915 MHz","reason":"Long range, low power, license-free band in Latin America"}
       ]
     },
@@ -515,7 +515,7 @@
   "satellite": {
     "hero": {
       "title": "LASC 2026 CanSat",
-      "role": "Satellite Challenge · Mission Leader · Ignitia Rocket Lab",
+      "role": "Mission Leader in the Satellite Challenge, Ignitia Rocket Lab",
       "ordinal": "th",
       "result": "of 50 teams in the CanSat Satellite Challenge at the Latin American Space Challenge 2026 in Brazil.",
       "back": "← Back to Projects"
@@ -527,43 +527,43 @@
       "It transmits over LoRa telemetry and has its own parachute recovery, independent of the rocket."
     ],
     "facts": [
-      { "k": "Competition", "v": "LASC 2026 · Latin American Space Challenge · Brazil · September 2026" },
+      { "k": "Competition", "v": "Latin American Space Challenge (LASC 2026), Brazil, September 2026" },
       { "k": "Result", "v": "9th of 50 teams" },
       { "k": "Role", "v": "Mission Leader" },
       { "k": "Mass", "v": "~300 g" },
       { "k": "Budget", "v": "~$800 USD" },
-      { "k": "Tools", "v": "ESP32 · RFM95W LoRa · environmental and vibration sensors · Python" }
+      { "k": "Tools", "v": "ESP32, RFM95W LoRa, environmental and vibration sensors, Python" }
     ],
     "photosTitle": "At LASC 2026",
-    "toIgnis": "IGNIS Flight Computer →",
-    "toIgnitia": "Ignitia Rocket Lab →"
+    "toIgnis": "IGNIS Flight Computer",
+    "toIgnitia": "Ignitia Rocket Lab"
   },
   "ignitia": {
     "hero": {
       "title": "Ignitia Rocket Lab",
-      "subtitle": "Tecnológico de Monterrey · Campus Guadalajara",
+      "subtitle": "Tecnológico de Monterrey, Campus Guadalajara",
       "tagline": "Pasión con Impacto",
       "back": "← Home"
     },
     "roleLabel": "Emilio's role",
-    "role": "Vice President & Electronics & Avionics Lead · 30-member team · leads the 9-member electronics area and trains new members on flight-computer design and assembly",
+    "role": "Vice President and Electronics & Avionics Lead of a 30-member team. Leads the 9-member electronics area and trains new members in flight-computer design and assembly.",
     "sectionsLabel": "Sections",
     "lasc": {
-      "title": "LASC 2026 · Brazil",
+      "title": "LASC 2026, Brazil",
       "lead": "At the Latin American Space Challenge 2026 the team flew IGNIS 1 in the Rocket Challenge 1 km category, with IGNIS v2.2 as its primary flight computer, and entered a CanSat in the Satellite Challenge.",
       "results": [
         {
           "value": "9th / 45",
-          "label": "Rocket Challenge · 1 km category · IGNIS 1"
+          "label": "Rocket Challenge, 1 km category, flying IGNIS 1"
         },
         {
           "value": "9th / 50",
-          "label": "Satellite Challenge · CanSat"
+          "label": "Satellite Challenge (CanSat)"
         }
       ],
       "patchesTitle": "Mission patches",
-      "patchRocket": "IGNIS-1 mission patch · Rocket Challenge",
-      "patchCansat": "CanSat mission patch · Satellite Challenge",
+      "patchRocket": "IGNIS-1 mission patch for the Rocket Challenge",
+      "patchCansat": "CanSat mission patch for the Satellite Challenge",
       "toIgnis": "IGNIS Flight Computer",
       "toCansat": "LASC 2026 CanSat"
     },
@@ -573,7 +573,7 @@
       "results": [
         {
           "value": "2nd",
-          "label": "Project presentation · WIRIKUTA 1.1 test bench"
+          "label": "Project presentation of the WIRIKUTA 1.1 test bench"
         },
         {
           "value": "★",
@@ -588,16 +588,16 @@
         {
           "year": "Oct 2025",
           "event": "WATI I Qualification Mission",
-          "detail": "First successful launch · 124 m apogee · avionics, ignition and recovery validated"
+          "detail": "First successful launch, to 124 m apogee; avionics, ignition and recovery validated"
         }
       ]
     },
     "newgen": {
       "title": "Training the new generation",
-      "lead": "For Ignitia's third-generation recruits, Emilio taught flight-computer design as a series of Altium Designer challenges, each one a step the new members could do on their own. They then designed VEGA v1.3, a simplified flight computer, using the IGNIS schematics as reference and his advice. The design is entirely theirs.",
+      "lead": "For Ignitia's third-generation recruits, Emilio taught flight-computer design as a series of Altium Designer challenges, each one a step the new members could do on their own. They then designed VEGA v1.3, a simplified flight computer, with the IGNIS schematics as a reference and his advice, but the design is their own.",
       "items": [
         { "label": "Method", "text": "Altium Designer challenges that build from small exercises up to a complete board." },
-        { "label": "Hardware", "text": "ESP32-DevKitC-32E · RFM95W 915 MHz LoRa · BMP180 · MPU-6050 · microSD · two opto-isolated pyro channels with continuity sensing." },
+        { "label": "Hardware", "text": "ESP32-DevKitC-32E, RFM95W 915 MHz LoRa, BMP180, MPU-6050, microSD and two opto-isolated pyro channels with continuity sensing." },
         { "label": "Firmware", "text": "Seven-state flight sequence from pad to landing, with the remove-before-flight pin as the only arming switch." },
         { "label": "Status", "text": "Assembled, programmed and bench-tested, with very few mistakes for a first board. First flight on 10 Dec 2026." }
       ],
@@ -631,7 +631,7 @@
         {
           "year": "2022",
           "event": "AKIRA II Validation Mission",
-          "detail": "1,000 m apogee · flight stability, recovery and onboard electronics validation"
+          "detail": "1,000 m apogee; validated flight stability, recovery and onboard electronics"
         },
         {
           "year": "2023",
@@ -641,22 +641,22 @@
         {
           "year": "2023",
           "event": "Spaceport America Cup",
-          "detail": "WATAKAME I · First Mexican team to complete the full mission profile · Rank 79"
+          "detail": "With WATAKAME I, the first Mexican team to complete the full mission profile. Ranked 79th."
         },
         {
           "year": "2023–2024",
           "event": "ENMICE",
-          "detail": "WATAKAME IA · 5,000 m apogee design · Technical Excellence Award"
+          "detail": "WATAKAME IA, designed for 5,000 m apogee, won the Technical Excellence Award"
         },
         {
           "year": "Oct 2025",
           "event": "WATI I Qualification Mission",
-          "detail": "First successful launch · 124 m apogee · avionics, ignition and recovery validated"
+          "detail": "First successful launch, to 124 m apogee; avionics, ignition and recovery validated"
         },
         {
           "year": "2025",
           "event": "ENMICE 2025",
-          "detail": "WATI I launch (129 m) · WIRIKUTA 1.1 test bench · 2nd place presentation · Honorary Recognition for Team Conduct"
+          "detail": "Launched WATI I to 129 m and presented the WIRIKUTA 1.1 test bench: 2nd place in presentation and Honorary Recognition for Team Conduct"
         },
         {
           "year": "2025",
@@ -670,8 +670,8 @@
         },
         {
           "year": "Sep 2026",
-          "event": "LASC 2026 · Brazil",
-          "detail": "IGNIS v2.2 flown as the primary flight computer · Rocket Challenge, 1 km: 9th of 45 · Satellite Challenge, CanSat: 9th of 50",
+          "event": "LASC 2026, Brazil",
+          "detail": "IGNIS v2.2 flew as the primary flight computer. 9th of 45 in the Rocket Challenge (1 km) and 9th of 50 in the Satellite Challenge (CanSat)",
           "highlight": true
         },
         {
@@ -690,7 +690,7 @@
   "frc": {
     "hero": {
       "title": "FIRST Robotics Competition",
-      "team": "Team Daedalus · 7102",
+      "team": "Team Daedalus 7102",
       "teamLabel": "Team",
       "period": "Jan 2023 – May 2025",
       "periodLabel": "Period",
@@ -698,8 +698,8 @@
       "locationLabel": "Location",
       "back": "← Home"
     },
-    "achievementLabel": "Key achievement",
-    "achievement": "FIRST World Championship Houston 2024 — qualified by winning the Hermosillo Regional",
+    "achievementLabel": "Best result",
+    "achievement": "Qualified for the FIRST World Championship in Houston 2024 by winning the Hermosillo Regional",
     "qualifier": "World Championship qualifier",
     "seasons": [
       {
@@ -727,21 +727,21 @@
     "hero": {
       "title": "Smart Irrigation System",
       "subtitle": "Water Growth Solutions (WGS)",
-      "context": "Team project · Sustainable Technology & Renewable Energy",
+      "context": "Team project, Sustainable Technology & Renewable Energy",
       "back": "← Home"
     },
-    "overview": "Project Overview",
+    "overview": "Project overview",
     "role": "Arduino code, electronic control system and web interface for real-time monitoring and automation.",
     "tech": "Technologies",
     "techs": ["Arduino","Sensors","Bluetooth / Wi-Fi","Web interface","Solar power"],
     "whatLabel": "What",
-    "what": "Automated vertical irrigation system with Arduino, sensors, pumps and solar power, aligned with six UN Sustainable Development Goals.",
+    "what": "Automated vertical irrigation system with Arduino, sensors, pumps and solar power. It targets six UN Sustainable Development Goals.",
     "roleLabel": "Emilio's role"
   },
   "techo": {
     "hero": {
       "title": "TECHO México",
-      "role": "Volunteer → Crew Co-Leader → Crew Leader → Area Monitor",
+      "role": "Volunteer, then Crew Co-Leader and Crew Leader, now Area Monitor",
       "roleLabel": "Role",
       "period": "Aug 2024 – Present",
       "periodLabel": "Period",
@@ -807,7 +807,7 @@
       },
       {
         "k": "Tournament",
-        "v": "June 11 – July 19, 2026 · Canada, Mexico and the United States"
+        "v": "June 11 to July 19, 2026, in Canada, Mexico and the United States"
       }
     ]
   }
@@ -877,7 +877,7 @@
         "highlight": "10",
         "highlightLabel": "Final grade",
         "title": "Advanced Robotics Course",
-        "detail": "Asociación de Robótica Aplicada y Ciencias de la Tecnología · 45 hours · July 2024."
+        "detail": "Asociación de Robótica Aplicada y Ciencias de la Tecnología, 45 hours, July 2024."
       },
       "bicultural": {
         "source": "Tec de Monterrey",
@@ -903,7 +903,7 @@
     "ignis": "IGNIS Flight Computer — Emilio Guadarrama",
     "satellite": "LASC 2026 CanSat — Emilio Guadarrama",
     "ignitia": "Ignitia Rocket Lab — Emilio Guadarrama",
-    "frc": "FIRST Robotics — Team Daedalus — Emilio Guadarrama",
+    "frc": "FIRST Robotics, Team Daedalus — Emilio Guadarrama",
     "wgs": "Water Growth Solutions — Emilio Guadarrama",
     "techo": "TECHO México — Emilio Guadarrama",
     "fifawc": "FIFA World Cup 2026 — Emilio Guadarrama",

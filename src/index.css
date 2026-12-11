@@ -261,8 +261,8 @@ textarea::placeholder {
   border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
 }
 .feature-facts dt, .feature-failure-grid dt {
-  font-family: var(--font-mono); font-size: 11px; font-weight: 500;
-  letter-spacing: 0.12em; text-transform: uppercase;
+  font-family: var(--font-mono); font-size: 12px; font-weight: 500;
+  letter-spacing: 0.02em;
   color: var(--text-muted); margin-bottom: 8px;
 }
 .feature-facts dd { font-size: 15px; line-height: 1.6; color: var(--text-primary); }
@@ -399,6 +399,32 @@ textarea::placeholder {
 .gallery-thumb:hover img { transform: scale(1.02); }
 .gallery-thumb:focus-visible { outline: 2px solid var(--accent-white); outline-offset: 2px; }
 .gallery-thumb:active { border-color: var(--text-secondary); }
+
+/* Moving photo strip on the home page (PhotoStrip.jsx) */
+.photo-strip { padding: 40px 0; border-bottom: 1px solid var(--divider); overflow: clip; }
+.photo-strip-rail { cursor: grab; user-select: none; touch-action: pan-y; }
+.photo-strip-rail.is-dragging { cursor: grabbing; }
+.photo-strip-track { display: flex; gap: 8px; width: max-content; will-change: transform; }
+.photo-strip-item {
+  flex: none;
+  width: 280px;
+  height: 210px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  cursor: inherit;
+  transition: border-color 0.15s ease;
+}
+.photo-strip-item img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.photo-strip-item:hover { border-color: var(--amber); }
+.photo-strip-item:focus-visible { outline: 2px solid var(--accent-white); outline-offset: 2px; }
+.photo-strip-item:active { border-color: var(--text-secondary); }
+@media (max-width: 640px) {
+  .photo-strip { padding: 28px 0; }
+  .photo-strip-item { width: 200px; height: 150px; }
+}
 
 .gallery-video-badge {
   position: absolute;
@@ -869,17 +895,14 @@ section[id] { scroll-margin-top: 60px; }
   letter-spacing: -0.025em; color: var(--text-primary);
   margin-bottom: 32px;
 }
-/* Code-comment marker before every section title */
-.section-slash {
-  font-family: var(--font-mono); font-size: 0.5em; font-weight: 500;
-  letter-spacing: 0; color: var(--amber);
-  margin-right: 0.6em; vertical-align: 0.3em;
-}
+/* Section titles: the same 2px amber side bar as the hero role line */
+.title-bar { border-left: 2px solid var(--amber); padding-left: 16px; }
+@media (max-width: 640px) { .title-bar { padding-left: 12px; } }
 .subheading {
   font-family: var(--font-mono);
-  font-size: 11px; font-weight: 500; line-height: 1.4;
-  letter-spacing: 0.12em; text-transform: uppercase;
-  color: var(--text-muted); margin-bottom: 16px;
+  font-size: 12px; font-weight: 500; line-height: 1.4;
+  letter-spacing: 0.02em;
+  color: var(--text-muted); margin-bottom: 14px;
 }
 
 /* ── Card call to action ("View project"): text, underline on hover ─ */
@@ -889,7 +912,6 @@ section[id] { scroll-margin-top: 60px; }
   border-bottom: 1px solid var(--border); padding-bottom: 1px;
   transition: color 0.15s ease, border-color 0.15s ease;
 }
-.card-cta::after { content: ' →'; }
 a:hover .card-cta { color: var(--text-primary); border-color: var(--text-secondary); }
 a:focus-visible .card-cta { color: var(--text-primary); }
 
