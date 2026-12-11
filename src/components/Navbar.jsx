@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { motion, AnimatePresence } from 'framer-motion'
+import { focusTarget } from '../utils/focusTarget'
 import {
   Cpu, Radio, Flame, Bot, Droplets, Home, Trophy,
   ChevronDown,
@@ -264,7 +265,9 @@ export default function Navbar() {
 
   const handleNavClick = (sectionId) => {
     if (isHome) {
-      document.getElementById(sectionId)?.scrollIntoView({ behavior: scrollBehavior() })
+      const section = document.getElementById(sectionId)
+      section?.scrollIntoView({ behavior: scrollBehavior() })
+      focusTarget(section)
     } else {
       navigate('/#' + sectionId)
     }
