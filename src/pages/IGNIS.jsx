@@ -154,7 +154,7 @@ export default function IGNIS() {
       {/* ── REVISIONS ── */}
       <section id="revisions" style={section}>
         <div style={wrap}>
-          <h2 style={{ ...h2, marginBottom: 24 }}>{t('ignis.revisions.title')}</h2>
+          <h2 style={{ ...h2, marginBottom: 24 }}><span className="section-slash" aria-hidden="true">//</span>{t('ignis.revisions.title')}</h2>
           <ol className="rev-track" style={{ listStyle: 'none' }}>
             {revisions.map((r) => {
               const anchor = revAnchor[r.rev]
@@ -178,7 +178,7 @@ export default function IGNIS() {
       {/* ── v2 / v2.2 ── */}
       <section id="v2" style={section}>
         <div style={wrap}>
-          <h2 style={h2}>{t('ignis.v2.title')}</h2>
+          <h2 style={h2}><span className="section-slash" aria-hidden="true">//</span>{t('ignis.v2.title')}</h2>
           <p style={{ ...lead, marginBottom: 16 }}>{t('ignis.v2.lead')}</p>
           <p style={lead}>{t('ignis.v2.buildLead')}</p>
 
@@ -218,7 +218,7 @@ export default function IGNIS() {
       <section id="flight" style={section}>
         <div style={wrap}>
           <div style={{ display: 'flex', gap: 8, marginBottom: 16 }}><Tag amber>LASC 2026</Tag></div>
-          <h2 style={h2}>{t('ignis.flight.title')}</h2>
+          <h2 style={h2}><span className="section-slash" aria-hidden="true">//</span>{t('ignis.flight.title')}</h2>
           <p style={{ ...lead, marginBottom: 20 }}>{t('ignis.flight.lead')}</p>
           <div style={{ marginBottom: 40 }}>
             <ExternalLink href="https://www.lasc.space/">{t('ignis.docs.lasc')} ↗</ExternalLink>
@@ -243,7 +243,7 @@ export default function IGNIS() {
       {/* ── FAILURE ANALYSIS ── */}
       <section id="failures" style={section}>
         <div style={wrap}>
-          <h2 style={h2}>{t('ignis.failures.title')}</h2>
+          <h2 style={h2}><span className="section-slash" aria-hidden="true">//</span>{t('ignis.failures.title')}</h2>
           <p style={lead}>{t('ignis.failures.lead')}</p>
           <div className="failure-grid">
             {failures.map((f) => (
@@ -275,7 +275,7 @@ export default function IGNIS() {
       {/* ── v5 ── */}
       <section id="v5" style={section}>
         <div style={wrap}>
-          <h2 style={h2}>{t('ignis.v5.title')}</h2>
+          <h2 style={h2}><span className="section-slash" aria-hidden="true">//</span>{t('ignis.v5.title')}</h2>
           <p style={lead}>{t('ignis.v5.lead')}</p>
 
           <div className="v5-stats" style={{ marginBottom: 48 }}>
@@ -309,7 +309,7 @@ export default function IGNIS() {
       {/* ── PLATFORM + FIRMWARE ── */}
       <section id="platform" style={section}>
         <div style={wrap}>
-          <h2 style={{ ...h2, marginBottom: 40 }}>{t('ignis.platform.title')}</h2>
+          <h2 style={{ ...h2, marginBottom: 40 }}><span className="section-slash" aria-hidden="true">//</span>{t('ignis.platform.title')}</h2>
           <div className="split-2" style={{ marginBottom: 64 }}>
             {[
               [t('ignis.platform.hardwareTitle'), platformHw],
@@ -346,7 +346,7 @@ export default function IGNIS() {
       {/* ── EARLIER REVISIONS ── */}
       <section style={section}>
         <div style={wrap}>
-          <h2 style={{ ...h2, fontSize: 'clamp(22px, 2.6vw, 26px)' }}>{t('ignis.revisions.earlier')}</h2>
+          <h2 style={{ ...h2, fontSize: 'clamp(22px, 2.6vw, 26px)' }}><span className="section-slash" aria-hidden="true">//</span>{t('ignis.revisions.earlier')}</h2>
           <p style={lead}>{t('ignis.revisions.earlierLead')}</p>
           <div style={{ maxWidth: 720 }}>
             <Gallery items={earlierRevs} columns={2} />
@@ -357,7 +357,7 @@ export default function IGNIS() {
       {/* ── TOOLS ── */}
       <section style={{ padding: '64px 0' }}>
         <div style={wrap}>
-          <h2 style={{ ...h2, marginBottom: 20 }}>{t('ignis.docs.title')}</h2>
+          <h2 style={{ ...h2, marginBottom: 20 }}><span className="section-slash" aria-hidden="true">//</span>{t('ignis.docs.title')}</h2>
           <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
             {['Altium Designer', 'ESP32-S3', 'RFM95W LoRa', 'u-blox GNSS', 'C/C++', 'Python', 'JLCPCB / LCSC'].map((tool) => (
               <Tag key={tool}>{tool}</Tag>

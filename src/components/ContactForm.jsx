@@ -111,19 +111,8 @@ export default function ContactForm() {
 
         {/* Header */}
         <Reveal y={10}>
-          <div style={{
-            fontFamily: "'JetBrains Mono', monospace",
-            fontSize: 11, letterSpacing: '0.12em',
-            textTransform: 'uppercase', color: '#8a8a8a', marginBottom: 12,
-          }}>
-            {t('contact.terminal.eyebrow')}
-          </div>
-          <h2 style={{
-            fontSize: 'clamp(32px, 4vw, 48px)', fontWeight: 700,
-            color: '#f0f0f0', letterSpacing: '-0.03em', lineHeight: 1.1,
-            marginBottom: 48,
-          }}>
-            {t('contact.getInTouch')}
+          <h2 className="section-heading" style={{ marginBottom: 48 }}>
+            <span className="section-slash" aria-hidden="true">//</span>{t('contact.getInTouch')}
           </h2>
         </Reveal>
 

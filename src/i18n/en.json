@@ -32,8 +32,8 @@
   "stats": [
     {"value": "Flown", "label": "IGNIS v2.2 was the primary flight computer at LASC 2026, Brazil"},
     {"value": "9th of 45", "label": "teams in the LASC 2026 Rocket Challenge, 1 km category"},
-    {"value": "v1 to v5", "label": "IGNIS hardware revisions, each driven by bench and flight findings"},
-    {"value": "Vice President", "label": "of a 30-member team; I lead its 9-person avionics area"}
+    {"value": "188 ms", "label": "barometric apogee-detection latency, measured from IGNIS flight logs"},
+    {"value": "40.2%", "label": "telemetry packet loss, traced and fixed with a dual-antenna ground station"}
   ],
   "about": {
     "title": "About",

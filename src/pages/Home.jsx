@@ -267,15 +267,17 @@ export default function Home() {
           <SectionHeading animate>{t('about.eduLangTitle')}</SectionHeading>
           <Reveal>
             <div className="edu-grid">
-                <div>
+                <div className="edu-col">
                   <h3 className="subheading">{t('about.educationLabel')}</h3>
-                  <div style={{ border: '1px solid #242424', background: '#111111', padding: '16px', borderRadius: 'var(--radius-sm)' }}>
-                    <div style={{ fontSize: 14, fontWeight: 600, color: '#f0f0f0', marginBottom: 4 }}>{t('about.degree')}</div>
-                    <div style={{ fontSize: 13, color: '#c8c8c8', marginBottom: 4 }}>{t('about.institution')}</div>
-                    <div style={{ fontSize: 13, color: '#8a8a8a' }}>{t('about.period')}</div>
+                  <div className="edu-card">
+                    <div>
+                      <div style={{ fontSize: 16, fontWeight: 600, color: '#f0f0f0', marginBottom: 6, lineHeight: 1.35 }}>{t('about.degree')}</div>
+                      <div style={{ fontSize: 14, color: '#c8c8c8' }}>{t('about.institution')}</div>
+                    </div>
+                    <div className="edu-period">{t('about.period')}</div>
                   </div>
                 </div>
-                <div>
+                <div className="edu-col">
                   <h3 className="subheading">{t('about.languagesLabel')}</h3>
 
                   {/* Language bars */}
