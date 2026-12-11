@@ -32,7 +32,7 @@
   "stats": [
     {"value": "Flown", "label": "IGNIS v2.2 was the primary flight computer at LASC 2026, Brazil"},
     {"value": "9th of 45", "label": "teams in the LASC 2026 Rocket Challenge, 1 km category"},
-    {"value": "188 ms", "label": "barometric apogee-detection latency, measured from IGNIS flight logs"},
+    {"value": "188 ms", "label": "barometric apogee-detection latency, measured on an IGNIS test flight"},
     {"value": "40.2%", "label": "telemetry packet loss, traced and fixed with a dual-antenna ground station"}
   ],
   "about": {
@@ -76,7 +76,7 @@
             "period": "Jan 2026 – Feb 2027",
             "bullets": [
               "Lead hardware designer of IGNIS from v1 to v5; each revision fixed problems found in bring-up, bench and flight testing, such as floating sensor pins and watchdog resets.",
-              "Analyzed test and competition flight logs in Python; measured 188 ms barometric apogee-detection latency.",
+              "Analyzed test and competition flight logs in Python; measured 188 ms barometric apogee-detection latency on a test flight.",
               "Defined firmware requirements and validated them on the bench and in flight: 8-state flight state machine, safety interlocks, LoRa telemetry and SD logging.",
               "Vice President of a 30-member team; lead the 9-person avionics area and trained new members in Altium Designer until they designed VEGA v1.3 on their own."
             ],
@@ -342,7 +342,39 @@
     "flight": {
       "title": "Flight at LASC 2026",
       "lead": "IGNIS v2.2 flew as the primary flight computer at the Latin American Space Challenge 2026 in Brazil, where the team placed 9th of 45 in the Rocket Challenge 1 km category. I analyzed the test and competition flight logs with Python and pandas.",
-      "latency": "Barometric apogee-detection latency, measured from flight logs",
+      "chart": {
+        "title": "Altitude, launch to parachute",
+        "sub": "RRC3 backup altimeter log reported to LASC, 20 samples per second",
+        "aria": "Altitude against time for the LASC 2026 flight. Apogee 308.9 m at 9.1 s, parachute at 11.9 s. Use the left and right arrow keys to read each quarter second.",
+        "yLabel": "Altitude (m)",
+        "xLabel": "Seconds since launch",
+        "apogee": "Apogee {{alt}} m at {{t}} s",
+        "deploy": "Parachute {{t}} s",
+        "caption": "The parachute deployed at 11.9 s, fired by two redundant e-matches: one on IGNIS's pyro channel and one on the RRC3. The ejection charge disturbs the barometer, so the trace ends there. The motor peaked at about 244 N of thrust against a 983 N design average, which is most of the gap to the planned 1,000 m.",
+        "facts": [
+          {
+            "k": "Apogee",
+            "v": "308.9 m (planned 1,000 m)"
+          },
+          {
+            "k": "Max velocity",
+            "v": "67.8 m/s"
+          },
+          {
+            "k": "Max acceleration",
+            "v": "4.95 g"
+          },
+          {
+            "k": "Motor burn",
+            "v": "about 2.7 s"
+          }
+        ],
+        "table": "Show the data (every 0.25 s)",
+        "colTime": "Time (s)",
+        "colAlt": "Altitude (m)",
+        "colVel": "Velocity (m/s)"
+      },
+      "latency": "Barometric apogee-detection latency, measured on an IGNIS test flight",
       "loss": "Telemetry packet loss, traced and fixed with a dual-antenna ground station"
     },
     "failures": {

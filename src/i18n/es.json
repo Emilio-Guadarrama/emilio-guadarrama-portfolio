@@ -32,7 +32,7 @@
   "stats": [
     {"value": "Voló", "label": "IGNIS v2.2 fue la computadora de vuelo principal en LASC 2026, Brasil"},
     {"value": "9.º de 45", "label": "equipos en el Rocket Challenge de LASC 2026, categoría 1 km"},
-    {"value": "188 ms", "label": "latencia de detección de apogeo barométrica, medida en los registros de vuelo de IGNIS"},
+    {"value": "188 ms", "label": "latencia de detección de apogeo barométrica, medida en un vuelo de prueba de IGNIS"},
     {"value": "40.2%", "label": "pérdida de paquetes de telemetría, rastreada y resuelta con una estación terrena de doble antena"}
   ],
   "about": {
@@ -76,7 +76,7 @@
             "period": "Ene 2026 – Feb 2027",
             "bullets": [
               "Diseñador principal de hardware de IGNIS de la v1 a la v5; cada revisión corrigió problemas encontrados en puesta en marcha, banco y vuelo, como pines de sensores flotantes y reinicios por watchdog.",
-              "Analicé en Python los registros de vuelo de pruebas y de competencia; medí una latencia de 188 ms en la detección barométrica de apogeo.",
+              "Analicé en Python los registros de vuelo de pruebas y de competencia; medí una latencia de 188 ms en la detección barométrica de apogeo en un vuelo de prueba.",
               "Definí los requisitos del firmware y los validé en banco y en vuelo: máquina de estados de 8 estados, bloqueos de seguridad, telemetría LoRa y registro en SD.",
               "Vicepresidente de un equipo de 30 integrantes; lidero el área de aviónica de 9 personas y enseñé Altium Designer a los nuevos integrantes hasta que diseñaron por su cuenta VEGA v1.3."
             ],
@@ -342,7 +342,39 @@
     "flight": {
       "title": "Vuelo en LASC 2026",
       "lead": "IGNIS v2.2 voló como computadora de vuelo principal en el Latin American Space Challenge 2026 en Brasil, donde el equipo quedó 9.º de 45 en la categoría de 1 km del Rocket Challenge. Analicé los registros de vuelo de prueba y de competencia con Python y pandas.",
-      "latency": "Latencia de detección de apogeo barométrica, medida en los registros de vuelo",
+      "chart": {
+        "title": "Altitud, del lanzamiento al paracaídas",
+        "sub": "Registro del altímetro de respaldo RRC3 reportado a LASC, 20 muestras por segundo",
+        "aria": "Altitud contra tiempo del vuelo de LASC 2026. Apogeo de 308.9 m a los 9.1 s, paracaídas a los 11.9 s. Usa las flechas izquierda y derecha para leer cada cuarto de segundo.",
+        "yLabel": "Altitud (m)",
+        "xLabel": "Segundos desde el lanzamiento",
+        "apogee": "Apogeo {{alt}} m a los {{t}} s",
+        "deploy": "Paracaídas {{t}} s",
+        "caption": "El paracaídas se desplegó a los 11.9 s, disparado por dos e-matches redundantes: uno en el canal pirotécnico de IGNIS y otro en el RRC3. La carga de eyección altera el barómetro, así que la curva termina ahí. El motor dio un pico de unos 244 N de empuje contra un promedio de diseño de 983 N, lo que explica la mayor parte de la diferencia con los 1,000 m planeados.",
+        "facts": [
+          {
+            "k": "Apogeo",
+            "v": "308.9 m (planeado: 1,000 m)"
+          },
+          {
+            "k": "Velocidad máxima",
+            "v": "67.8 m/s"
+          },
+          {
+            "k": "Aceleración máxima",
+            "v": "4.95 g"
+          },
+          {
+            "k": "Quemado del motor",
+            "v": "unos 2.7 s"
+          }
+        ],
+        "table": "Ver los datos (cada 0.25 s)",
+        "colTime": "Tiempo (s)",
+        "colAlt": "Altitud (m)",
+        "colVel": "Velocidad (m/s)"
+      },
+      "latency": "Latencia de detección de apogeo barométrica, medida en un vuelo de prueba de IGNIS",
       "loss": "Pérdida de paquetes de telemetría, rastreada y resuelta con una estación terrena de doble antena"
     },
     "failures": {

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Tag } from '../components/ui'
 import Gallery from '../components/Gallery'
+import FlightChart from '../components/FlightChart'
 import MobileCollapse from '../components/MobileCollapse'
 import { GitHubIcon } from '../components/icons'
 import { usePageTitle } from '../hooks/usePageTitle'
@@ -223,6 +224,8 @@ export default function IGNIS() {
           <div style={{ marginBottom: 40 }}>
             <ExternalLink href="https://www.lasc.space/">{t('ignis.docs.lasc')} ↗</ExternalLink>
           </div>
+
+          <FlightChart />
 
           <div className="big-stats" style={{ marginBottom: 48 }}>
             {[

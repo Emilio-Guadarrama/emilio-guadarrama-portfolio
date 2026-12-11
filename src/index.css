@@ -403,6 +403,45 @@ textarea::placeholder {
 .gallery-thumb:focus-visible { outline: 2px solid var(--accent-white); outline-offset: 2px; }
 .gallery-thumb:active { border-color: var(--text-secondary); }
 
+/* LASC flight chart on the IGNIS page (FlightChart.jsx) */
+.flight-chart { margin: 0 0 48px; padding: 24px 24px 20px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--card); }
+.flight-chart-head { margin-bottom: 20px; }
+.flight-chart-title { font-size: 15px; font-weight: 600; color: var(--text-primary); }
+.flight-chart-sub { margin-top: 4px; font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); }
+.flight-chart-plot { position: relative; cursor: crosshair; touch-action: pan-y; }
+.flight-chart-plot:focus { outline: none; }
+.flight-chart-plot:focus-visible { outline: 2px solid var(--accent-white); outline-offset: 4px; }
+.flight-chart svg { display: block; overflow: visible; }
+.fc-tick { font-family: var(--font-mono); font-size: 11px; fill: var(--text-muted); }
+.fc-note { font-family: var(--font-mono); font-size: 11px; fill: var(--text-secondary); }
+.fc-grid { stroke: var(--divider); stroke-width: 1; }
+.fc-ref { stroke: var(--text-secondary); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.fc-line { fill: none; stroke: var(--amber); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.fc-dot { fill: var(--amber); stroke: var(--card); stroke-width: 2; }
+.fc-cross { stroke: var(--text-muted); stroke-width: 1; }
+.flight-chart-tip {
+  position: absolute; top: 34px; transform: translateX(-50%);
+  display: flex; gap: 12px; padding: 6px 10px; white-space: nowrap; pointer-events: none;
+  font-family: var(--font-mono); font-size: 12px; font-variant-numeric: tabular-nums; color: var(--text-primary);
+  background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm);
+}
+.flight-chart-caption { margin: 16px 0 20px; max-width: 68ch; font-size: 14px; line-height: 1.65; color: var(--text-secondary); }
+.flight-chart-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+.flight-chart-facts dt { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); }
+.flight-chart-facts dd { margin: 4px 0 0; font-size: 15px; font-weight: 600; color: var(--text-primary); }
+.flight-chart-table { margin-top: 20px; }
+.flight-chart-table summary { display: inline-block; font-family: var(--font-mono); font-size: 12px; color: var(--text-secondary); cursor: pointer; border-bottom: 1px solid var(--border); transition: color 0.15s ease, border-color 0.15s ease; }
+.flight-chart-table summary:hover { color: var(--text-primary); border-color: var(--text-muted); }
+.flight-chart-table summary:focus-visible { outline: 2px solid var(--accent-white); outline-offset: 2px; }
+.flight-chart-table summary:active { color: var(--accent-white); }
+.flight-chart-table table { display: block; max-height: 320px; overflow: auto; margin-top: 12px; border-collapse: collapse; font-family: var(--font-mono); font-size: 12px; font-variant-numeric: tabular-nums; }
+.flight-chart-table th { position: sticky; top: 0; padding: 6px 24px 6px 0; text-align: left; font-weight: 500; color: var(--text-muted); background: var(--card); }
+.flight-chart-table td { padding: 4px 24px 4px 0; color: var(--text-secondary); border-top: 1px solid var(--divider); }
+@media (max-width: 640px) {
+  .flight-chart { padding: 16px 16px 14px; }
+  .flight-chart-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 /* Moving photo strip on the home page (PhotoStrip.jsx) */
 .photo-strip { padding: 40px 0; border-bottom: 1px solid var(--divider); overflow: clip; }
 .photo-strip-rail { cursor: grab; user-select: none; touch-action: pan-y; }
