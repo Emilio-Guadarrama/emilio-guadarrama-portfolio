@@ -7,7 +7,7 @@
     "contact": "Contact",
     "downloadCV": "Download CV",
     "menu": "Menu",
-    "home": "Emilio Guadarrama, home",
+    "home": "Emilio Guadarrama, home", "skip": "Skip to main content",
     "activeProjects": "// 5 active projects",
     "volunteerPrograms": "// 2 volunteering programs",
     "desc": {
@@ -938,6 +938,17 @@
     "robotics": "Robotics",
     "volunteering": "Volunteering",
     "sustainability": "Sustainability"
+  },
+  "seo": {
+    "home": "Electronics and Semiconductor Engineering student at Tec de Monterrey. Lead designer of IGNIS, an open-source rocket flight computer flown at LASC 2026.",
+    "ignis": "IGNIS, an open-source rocket flight computer for Ignitia Rocket Lab: ESP32-S3, LoRa telemetry, GNSS, IMU and two pyro channels. v2.2 flew at LASC 2026. Revision history, failure analysis and flight data.",
+    "satellite": "LASC 2026 CanSat from Ignitia Rocket Lab, derived from IGNIS, with vibration sensing, LoRa telemetry and independent parachute recovery. Emilio was Mission Leader.",
+    "ignitia": "Ignitia Rocket Lab, a 30-member student rocketry team at Tec de Monterrey. Emilio is Vice President and Electronics & Avionics Lead, leading the 9-member electronics area.",
+    "frc": "Three seasons with FIRST Robotics Competition Team Daedalus 7102, including the 2024 World Championship in Houston, qualified by winning the Hermosillo Regional.",
+    "wgs": "Water Growth Solutions: automated vertical irrigation with Arduino, sensors, pumps and solar power. Emilio built the Arduino code, the electronic control system and the web interface.",
+    "techo": "Building emergency housing alongside families in vulnerable communities across Jalisco with TECHO México, first as a volunteer and later leading crews.",
+    "fifawc": "Cast volunteer in the pre-match ceremonies at Guadalajara Stadium for the FIFA World Cup 2026, the first 48-team World Cup.",
+    "notFound": "This page does not exist."
   },
   "titles": {
     "home": "Emilio Guadarrama — Electronics and Semiconductor Engineering",
