@@ -23,6 +23,31 @@ Source code for the personal portfolio of **Emilio Guadarrama**, Electronics and
 
 This repository holds the code for the portfolio website. It is separate from my GitHub profile page, which lives in its own repository, [`Emilio-Guadarrama/Emilio-Guadarrama`](https://github.com/Emilio-Guadarrama/Emilio-Guadarrama). That profile README shows my current work and links to the flight-computer repositories. This repository is the portfolio itself: the pages, the translations, and the design system behind the live site.
 
+## Now
+
+- Vice President and Electronics & Avionics Lead at [Ignitia Rocket Lab](https://ignitia.space). The team has 30 members and I lead the 9 in electronics.
+- Flew at LASC 2026 in Brazil: 9th of 45 in the Rocket Challenge (1 km), and 9th of 50 in the Satellite Challenge, where I was CanSat Mission Leader.
+- Working on the IGNIS flight computer and its MAGNIS ground station.
+- Studying Electronics and Semiconductor Engineering at Tecnológico de Monterrey, class of 2029.
+- Before university I spent three seasons in FIRST Robotics with Team Daedalus 7102, starting as a technician and ending as Mechanical Lead.
+
+## Highlights
+
+- LASC 2026, Brazil: 9th of 45 in the Rocket Challenge (1 km) and 9th of 50 in the Satellite Challenge
+- ENMICE 2025: 2nd place in the project presentation (WIRIKUTA 1.1 test bench)
+- Tec de Monterrey Engineering Expo 2025: 1st place, Physical Prototype
+- FIRST World Championship 2024: qualified by winning the Hermosillo Regional
+
+## Tools
+
+| Area | Tools |
+|---|---|
+| Hardware & PCB | Altium Designer · KiCad · Schematic capture · 4-layer layout · RF layout · Power distribution · BOM management |
+| Embedded | ESP32-S3 · C/C++ · Arduino · SPI · I2C · UART · USB · LoRa · GNSS · Sensor integration |
+| Lab & Test | Oscilloscope · Signal generator · Bench supply · Board bring-up · Failure analysis |
+| Manufacturing | DFM for turnkey SMT (JLCPCB/LCSC) · Stencil printing · Reflow · Hot-air rework |
+| Software | Python (pandas, PySide6) · Verilog · LTspice · NI Multisim · Git |
+
 ## Teaching the next generation
 
 From October to December 2026 I taught flight-computer design to the new electronics members of Ignitia Rocket Lab. The lessons were a series of Altium Designer challenges. They used the IGNIS schematics as a reference and my advice, and designed **VEGA v1.3**, a simplified flight computer, on their own. The design is entirely theirs.
@@ -119,6 +144,7 @@ The `main` branch deploys to Vercel automatically. Feature branches get preview 
 
 - [IGNIS v2 flight computer](https://github.com/IgnitiaRocketLab/IGNIS-v2-FlightComputer): the flight hardware flown at LASC 2026
 - [IGNIS v5 flight computer](https://github.com/Emilio-Guadarrama/IGNIS-v5-FlightComputer): the redesign for turnkey assembly at JLCPCB
+- [MAGNIS v1 ground station](https://github.com/Emilio-Guadarrama/MAGNIS-v1-GroundStation): the ground station for IGNIS, with two LoRa receivers, microSD logging, and live data over USB or Wi-Fi
 - [VEGA v1.3 flight computer](https://github.com/LuisFLara04/VEGA-V1.3-FlightComputer): a simplified flight computer designed by the new Ignitia electronics members, using the IGNIS schematics as reference
 - [GitHub profile](https://github.com/Emilio-Guadarrama/Emilio-Guadarrama): the front page of my GitHub account
 
