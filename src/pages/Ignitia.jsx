@@ -149,8 +149,8 @@ export default function Ignitia() {
           </div>
 
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 48 }}>
-            <Link to="/projects/ignis" className="ext-link">{t('ignitia.lasc.toIgnis')} →</Link>
-            <Link to="/projects/satellite" className="ext-link">{t('ignitia.lasc.toCansat')} →</Link>
+            <Link to="/projects/ignis" className="ext-link">{t('ignitia.lasc.toIgnis')}</Link>
+            <Link to="/projects/satellite" className="ext-link">{t('ignitia.lasc.toCansat')}</Link>
             <a href={LINKS.lasc} target="_blank" rel="noopener noreferrer" className="ext-link">lasc.space ↗</a>
           </div>
         </div>
