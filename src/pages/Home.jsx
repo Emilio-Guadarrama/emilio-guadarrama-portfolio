@@ -200,6 +200,17 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ── PHOTO BAND: full-width launch-site photo between the grids ── */}
+      <figure className="photo-band">
+        <img src="/photos/lasc/launch-team.jpg" alt={t('captions.lasc.launchTeam')}
+          width={1280} height={853} loading="lazy" decoding="async" />
+        <figcaption>
+          <div style={{ maxWidth: 1100, margin: '0 auto', padding: '0 24px' }}>
+            {t('captions.lasc.launchTeam')} <span className="photo-band-place">LASC 2026</span>
+          </div>
+        </figcaption>
+      </figure>
+
       {/* ── EXPERIENCE ───────────────────────────────────────────────── */}
       <section id="experience" style={{ padding: '80px 0 64px', borderBottom: '1px solid #1a1a1a' }}>
         <div style={{ maxWidth: 1100, margin: '0 auto', padding: '0 24px' }}>

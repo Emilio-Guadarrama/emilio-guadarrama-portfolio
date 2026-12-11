@@ -229,24 +229,25 @@
     "getInTouch": "Contáctame",
     "terminal": {
       "eyebrow": "// Canal abierto",
-      "title": "// TERMINAL DE MENSAJES — ABIERTA",
+      "title": "ENLACE DE ESTACIÓN TERRENA",
       "vars": {
-        "name": "NOMBRE_REMITENTE",
-        "email": "CORREO_REMITENTE",
-        "message": "CUERPO_MENSAJE"
+        "name": "INDICATIVO",
+        "email": "RESPONDER_A",
+        "message": "CARGA_ÚTIL"
       },
       "placeholders": {
         "name": "Tu nombre",
         "email": "tu@correo.com",
         "message": "Escribe tu mensaje…"
       },
-      "received": "› Paquete recibido",
+      "received": "› Enlace recibido",
       "routing": "› Enrutando a {{email}}",
       "sent": "Mensaje enviado.",
       "newMessage": "› Nuevo mensaje",
-      "failed": "› Falló la transmisión — inténtalo de nuevo",
-      "submit": "›_ TRANSMITIR MENSAJE →",
-      "sending": "TRANSMITIENDO…"
+      "failed": "› Sin ACK. Inténtalo de nuevo o escríbeme directamente.",
+      "submit": "›_ TRANSMITIR",
+      "sending": "TRANSMITIENDO…",
+      "link": { "idle": "READY", "sending": "TX", "sent": "ACK", "error": "NO ACK" }
     },
     "fields": {
       "name": "Tu nombre",

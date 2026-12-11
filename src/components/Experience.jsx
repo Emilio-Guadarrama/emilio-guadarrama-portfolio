@@ -29,7 +29,7 @@ function ProjectLinks({ links }) {
   if (!links?.length) return null
   return (
     <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', marginTop: 14 }}>
-      {links.map((l) => <Link key={l.to} to={l.to} className="text-link">{l.label} →</Link>)}
+      {links.map((l) => <Link key={l.to} to={l.to} className="text-link">{l.label}</Link>)}
     </div>
   )
 }

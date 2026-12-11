@@ -121,7 +121,7 @@ export default function Ignitia() {
       <section id="lasc" style={section}>
         <div style={wrap}>
           <div style={{ display: 'flex', gap: 8, marginBottom: 16 }}><Tag amber>LASC 2026</Tag></div>
-          <h2 style={h2}><span className="section-slash" aria-hidden="true">//</span>{t('ignitia.lasc.title')}</h2>
+          <h2 style={h2}><span className="section-mark" aria-hidden="true" />{t('ignitia.lasc.title')}</h2>
           <p style={lead}>{t('ignitia.lasc.lead')}</p>
           <ResultBoxes items={list('ignitia.lasc.results')} />
 
@@ -150,7 +150,7 @@ export default function Ignitia() {
       {/* ── ENMICE 2025 ── */}
       <section id="enmice" style={section}>
         <div style={wrap}>
-          <h2 style={h2}><span className="section-slash" aria-hidden="true">//</span>{t('ignitia.enmice.title')}</h2>
+          <h2 style={h2}><span className="section-mark" aria-hidden="true" />{t('ignitia.enmice.title')}</h2>
           <p style={lead}>{t('ignitia.enmice.lead')}</p>
           <ResultBoxes items={list('ignitia.enmice.results')} />
           <Gallery items={enmicePhotos} variant="carousel" />
@@ -160,7 +160,7 @@ export default function Ignitia() {
       {/* ── TEST FLIGHTS ── */}
       <section id="flights" style={section}>
         <div style={wrap}>
-          <h2 style={h2}><span className="section-slash" aria-hidden="true">//</span>{t('ignitia.flights.title')}</h2>
+          <h2 style={h2}><span className="section-mark" aria-hidden="true" />{t('ignitia.flights.title')}</h2>
           <p style={lead}>{t('ignitia.flights.lead')}</p>
           <ul style={{ listStyle: 'none', borderTop: '1px solid var(--border)', marginBottom: 48, maxWidth: 760 }}>
             {list('ignitia.flights.items').map((it) => (
@@ -180,7 +180,7 @@ export default function Ignitia() {
       {/* ── TRAINING THE NEW GENERATION (VEGA) ── */}
       <section id="newgen" style={section}>
         <div style={wrap}>
-          <h2 style={h2}><span className="section-slash" aria-hidden="true">//</span>{t('ignitia.newgen.title')}</h2>
+          <h2 style={h2}><span className="section-mark" aria-hidden="true" />{t('ignitia.newgen.title')}</h2>
           <p style={lead}>{t('ignitia.newgen.lead')}</p>
           <ul style={{ listStyle: 'none', borderTop: '1px solid var(--border)', marginBottom: 32, maxWidth: 760 }}>
             {list('ignitia.newgen.items').map((it) => (
@@ -197,7 +197,7 @@ export default function Ignitia() {
       {/* ── FIL GUADALAJARA 2026 ── */}
       <section id="fil" style={section}>
         <div style={wrap}>
-          <h2 style={h2}><span className="section-slash" aria-hidden="true">//</span>{t('ignitia.fil.title')}</h2>
+          <h2 style={h2}><span className="section-mark" aria-hidden="true" />{t('ignitia.fil.title')}</h2>
           <p style={lead}>{t('ignitia.fil.lead')}</p>
           <div style={{ maxWidth: 760 }}>
             <Gallery items={filPhotos} columns={2} aspect="4 / 5" />
@@ -208,7 +208,7 @@ export default function Ignitia() {
       {/* ── OTHER ACTIVITIES ── */}
       <section id="other" style={section}>
         <div style={wrap}>
-          <h2 style={h2}><span className="section-slash" aria-hidden="true">//</span>{t('ignitia.other.title')}</h2>
+          <h2 style={h2}><span className="section-mark" aria-hidden="true" />{t('ignitia.other.title')}</h2>
           <div className="cgrid ach-grid">
             {list('ignitia.other.items').map((it) => (
               <div key={it.title} style={{ border: '1px solid var(--border)', background: 'var(--card)', padding: '24px', borderRadius: 'var(--radius-sm)' }}>
@@ -224,7 +224,7 @@ export default function Ignitia() {
       {/* ── TEAM HISTORY ── */}
       <section id="history" style={{ ...section, borderBottom: 'none' }}>
         <div style={wrap}>
-          <h2 style={h2}><span className="section-slash" aria-hidden="true">//</span>{t('ignitia.history.title')}</h2>
+          <h2 style={h2}><span className="section-mark" aria-hidden="true" />{t('ignitia.history.title')}</h2>
           <p style={lead}>{t('ignitia.history.lead')}</p>
           <ol style={{ listStyle: 'none', borderTop: '1px solid var(--border)' }}>
             {timeline.map((item, i) => (

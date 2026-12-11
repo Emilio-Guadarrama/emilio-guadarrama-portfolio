@@ -261,8 +261,8 @@ textarea::placeholder {
   border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
 }
 .feature-facts dt, .feature-failure-grid dt {
-  font-family: var(--font-mono); font-size: 11px; font-weight: 500;
-  letter-spacing: 0.12em; text-transform: uppercase;
+  font-family: var(--font-mono); font-size: 12px; font-weight: 500;
+  letter-spacing: 0.02em;
   color: var(--text-muted); margin-bottom: 8px;
 }
 .feature-facts dd { font-size: 15px; line-height: 1.6; color: var(--text-primary); }
@@ -544,6 +544,18 @@ textarea::placeholder {
   .big-stats { grid-template-columns: 1fr; }
   .ignis-meta, .hw-row { grid-template-columns: 1fr; gap: 2px; }
 }
+
+/* ── Home: full-width photo band ───────────────────────────────────── */
+.photo-band { margin: 0; border-bottom: 1px solid var(--divider); }
+.photo-band img {
+  display: block; width: 100%; height: clamp(260px, 42vw, 600px);
+  object-fit: cover; object-position: center 12%;
+}
+.photo-band figcaption {
+  padding: 12px 0;
+  font-family: var(--font-mono); font-size: 12px; color: var(--text-muted);
+}
+.photo-band-place { color: var(--amber); margin-left: 8px; }
 
 /* ── In-page contents row (IGNIS) ──────────────────────────────────── */
 .page-toc {
@@ -869,17 +881,17 @@ section[id] { scroll-margin-top: 60px; }
   letter-spacing: -0.025em; color: var(--text-primary);
   margin-bottom: 32px;
 }
-/* Code-comment marker before every section title */
-.section-slash {
-  font-family: var(--font-mono); font-size: 0.5em; font-weight: 500;
-  letter-spacing: 0; color: var(--amber);
-  margin-right: 0.6em; vertical-align: 0.3em;
+/* Tracking reticle before every section title: the same mark as the cursor */
+.section-mark {
+  display: inline-block; width: 0.62em; height: 0.62em;
+  margin-right: 0.42em; vertical-align: -0.02em;
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b89060' stroke-width='2' stroke-linecap='round'><circle cx='12' cy='12' r='3.5'/><path d='M12 1.5v5M12 17.5v5M1.5 12h5M17.5 12h5'/></svg>") center / contain no-repeat;
 }
 .subheading {
   font-family: var(--font-mono);
-  font-size: 11px; font-weight: 500; line-height: 1.4;
-  letter-spacing: 0.12em; text-transform: uppercase;
-  color: var(--text-muted); margin-bottom: 16px;
+  font-size: 12px; font-weight: 500; line-height: 1.4;
+  letter-spacing: 0.02em;
+  color: var(--text-muted); margin-bottom: 14px;
 }
 
 /* ── Card call to action ("View project"): text, underline on hover ─ */
@@ -889,7 +901,6 @@ section[id] { scroll-margin-top: 60px; }
   border-bottom: 1px solid var(--border); padding-bottom: 1px;
   transition: color 0.15s ease, border-color 0.15s ease;
 }
-.card-cta::after { content: ' →'; }
 a:hover .card-cta { color: var(--text-primary); border-color: var(--text-secondary); }
 a:focus-visible .card-cta { color: var(--text-primary); }
 

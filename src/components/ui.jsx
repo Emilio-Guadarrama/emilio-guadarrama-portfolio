@@ -35,7 +35,7 @@ export function Tag({ children, amber }) {
 export function SectionHeading({ children, id, animate = false, mb }) {
   const inner = (
     <h2 id={id} className="section-heading" style={mb != null ? { marginBottom: mb } : undefined}>
-      <span className="section-slash" aria-hidden="true">//</span>{children}
+      <span className="section-mark" aria-hidden="true" />{children}
     </h2>
   )
   return animate ? <Reveal y={10}>{inner}</Reveal> : inner
