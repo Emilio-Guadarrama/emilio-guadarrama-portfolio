@@ -18,7 +18,7 @@ export default function NotFound() {
         </p>
         <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
           <Link to="/" className="ext-link">{t('notFound.home')}</Link>
-          <Link to="/projects/ignis" className="ext-link">{t('notFound.ignis')} →</Link>
+          <Link to="/projects/ignis" className="ext-link">{t('notFound.ignis')}</Link>
         </div>
       </div>
     </section>
