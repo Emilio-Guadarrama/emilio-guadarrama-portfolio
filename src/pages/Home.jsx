@@ -201,9 +201,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── PHOTO STRIP: moving row of photos, drag it or click one to open ── */}
-      <PhotoStrip />
-
       {/* ── EXPERIENCE ───────────────────────────────────────────────── */}
       <section id="experience" style={{ padding: '80px 0 64px', borderBottom: '1px solid #1a1a1a' }}>
         <div style={{ maxWidth: 1100, margin: '0 auto', padding: '0 24px' }}>
@@ -234,6 +231,9 @@ export default function Home() {
           </Reveal>
         </div>
       </section>
+
+      {/* ── PHOTO STRIP: moving row of photos, drag it or click one to open ── */}
+      <PhotoStrip />
 
       {/* ── AWARDS AND CERTIFICATIONS ──────────────────────────────────
           One static grid, grouped so every row is full: four competition
