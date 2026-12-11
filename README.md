@@ -19,6 +19,14 @@ Source code for the personal portfolio of **Emilio Guadarrama**, Electronics and
 
 This repository holds the code for the portfolio website. It is separate from my GitHub profile page, which lives in its own repository, [`Emilio-Guadarrama/Emilio-Guadarrama`](https://github.com/Emilio-Guadarrama/Emilio-Guadarrama). That profile README shows my current work and links to the flight-computer repositories. This repository is the portfolio itself: the pages, the translations, and the design system behind the live site.
 
+## Teaching the next generation
+
+From October to December 2026 I taught flight-computer design to the new electronics members of Ignitia Rocket Lab. The lessons were a series of Altium Designer challenges. They used the IGNIS schematics as a reference and my advice, and designed **VEGA v1.3**, a simplified flight computer, on their own. The design is entirely theirs.
+
+VEGA v1.3 uses an ESP32-DevKitC-32E with an RFM95W 915 MHz LoRa radio, a BMP180 barometer, an MPU-6050 IMU, microSD logging, and two opto-isolated pyro channels with continuity sensing. Its firmware runs a 7-state flight sequence, and a remove-before-flight pin is its only arming switch. The unit is assembled, programmed and bench-tested.
+
+Repository: [VEGA-V1.3-FlightComputer](https://github.com/LuisFLara04/VEGA-V1.3-FlightComputer)
+
 ## What the portfolio covers
 
 **Home** (`/`), a single scrolling page:
