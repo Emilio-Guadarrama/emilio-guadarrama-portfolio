@@ -1,7 +1,7 @@
 # Emilio Guadarrama — Portfolio
 
 <p align="center">
-  <img src="public/og-image.png" alt="Emilio Guadarrama, Electronics and Semiconductor Engineering student, Ignitia Rocket Lab" height="260">
+  <img src="public/og-image.png" alt="Emilio Guadarrama, Electronics and Semiconductor Engineering student, Ignitia Rocket Lab" width="100%">
 </p>
 
 Source code for the personal portfolio of **Emilio Guadarrama**, Electronics and Semiconductor Engineering student at Tecnológico de Monterrey, Vice President and Electronics & Avionics Lead of Ignitia Rocket Lab, and lead hardware designer of **IGNIS**, an open-source rocket flight computer flown at LASC 2026. The site covers embedded hardware, PCB design, rocketry, FIRST Robotics and volunteering, in English and Spanish.
