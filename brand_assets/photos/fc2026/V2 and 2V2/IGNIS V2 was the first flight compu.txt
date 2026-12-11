@@ -1,0 +1,29 @@
+LinkedIn post link: https://lnkd.in/p/gev2jqhX
+
+
+IGNIS V2 was the first flight computer PCB I designed from scratch. 
+
+The goal was to build our own flight computer for Ignitia Rocket Lab around an ESP32-S3, with LoRa telemetry, GPS, inertial and barometric sensing, onboard data logging, and two recovery-system channels. 
+
+I worked on the hardware development together with Javier Aristóteles Prieto Flores, from the initial design through assembly, debugging, and the changes that eventually became V2.2. 
+
+Designing the board in Altium was only the first part. Once V2 was assembled and we started testing the actual hardware, several things showed up that weren't obvious while looking at the schematic or layout. 
+
+Some of the changes that led to V2.2 were: 
+→ We removed the SHT40. Humidity wasn't particularly useful for our avionics requirements, while temperature data was already available from the barometric sensor. 
+
+→ We corrected the configuration of the barometric sensor on the I²C bus after finding an issue with how one of its interface pins had been handled in V2. 
+
+→ We fixed the footprint for the addressable RGB LEDs after discovering that the footprint used in V2 didn't match the actual component. 
+
+→ We added hardware continuity LEDs to both recovery channels. The MCU already monitored continuity, but V2.2 also gave us an immediate visual indication directly on the board. This ended up being very useful while troubleshooting the recovery electronics without having to rely entirely on firmware output. 
+
+None of these changes required us to rethink the whole architecture. Most were the kind of details that only start showing up once a PCB stops being a design on a screen and becomes actual hardware on your bench. 
+
+V2.2 was the revision we took to the Latin American Space Challenge 2026 in Brazil. 
+
+I want to share more of the development process behind IGNIS over the next few posts, including how we tested the recovery system and some of the problems we found while preparing the hardware for flight. 
+
+Project files: https://github.com/IgnitiaRocketLab/IGNIS-v2-FlightComputer
+
+#PCBDesign #EmbeddedSystems #Avionics #AltiumDesigner #HardwareEngineering

@@ -478,6 +478,15 @@
       "filTalk1": "Presenting the team's electronics and avionics at the FIL Guadalajara stand.",
       "filTalk2": "The audience at the Tec de Monterrey stand during the talk."
     },
+    "vega": {
+      "bay": "VEGA v1.3 fully assembled in the avionics bay.",
+      "bench": "Powered on the bench with the ESP32, LoRa module and IMU fitted.",
+      "bareTop": "VEGA v1.3 as fabricated, top side.",
+      "bareBottom": "Bottom side: the opto-isolated pyro channels and the microSD slot.",
+      "holder": "Board clamped in the holder for soldering.",
+      "reflow": "Boards in the reflow oven.",
+      "labTest": "Lab test with the unit hoisted on a cord."
+    },
     "ignis": {
       "board": "IGNIS v2 with its GPS and IMU modules mounted.",
       "silkscreen": "IGNIS v2 silkscreen: Ignitia Rocket Lab, Pasión con Impacto.",
