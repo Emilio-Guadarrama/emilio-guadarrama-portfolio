@@ -331,6 +331,7 @@ Divided into clear sections, with jump links under the hero.
 - Third-generation recruitment challenge (Oct–Dec 2026). Emilio taught flight-computer design to the new electronics members as a series of Altium Designer challenges, until they designed VEGA v1.3, a simplified flight computer, themselves, using the IGNIS schematics as reference and his advice. The design is entirely theirs.
 - Rows: Method · Hardware (ESP32-DevKitC-32E, RFM95W 915 MHz, BMP180, MPU-6050, microSD, 2 opto-isolated pyro channels with continuity sensing) · Firmware (7-state flight sequence, remove-before-flight pin as the only arming switch) · Status (assembled, programmed and bench-tested; first flight 10 Dec 2026).
 - Link: github.com/LuisFLara04/VEGA-V1.3-FlightComputer. The new members are not named (no-roster rule).
+- Gallery (carousel, added 11 Dec 2026, files in `public/photos/vega/`, originals in `brand_assets/photos/vega/`): fully assembled in the avionics bay · powered on the bench · bare board top · bare board bottom (cropped so the silkscreen names are not shown) · board in the soldering holder · reflow oven · 8 s lab video with the unit hoisted on a cord (caption is a neutral description; confirm what the test was).
 
 #### FIL Guadalajara 2026 — added Dec 2026
 - Emilio presented the team's electronics and avionics at the Tec de Monterrey stand, as Vice President and Electronics & Avionics Lead. Two photos of him speaking (`photos/Ignitia General/FIL 2026 talk 1/2.jpg`, served from `public/photos/ignitia/fil-talk-*.jpg`). The slides are not shown.

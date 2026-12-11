@@ -8,6 +8,9 @@ import {
   ChevronDown,
 } from 'lucide-react'
 
+const scrollBehavior = () =>
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+
 /* ── Project links with icons ──────────────────────────────────────── */
 const projectLinks = [
   {
@@ -261,7 +264,7 @@ export default function Navbar() {
 
   const handleNavClick = (sectionId) => {
     if (isHome) {
-      document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' })
+      document.getElementById(sectionId)?.scrollIntoView({ behavior: scrollBehavior() })
     } else {
       navigate('/#' + sectionId)
     }
@@ -326,7 +329,7 @@ export default function Navbar() {
             onClick={(e) => {
               if (isHome) {
                 e.preventDefault()
-                window.scrollTo({ top: 0, behavior: 'smooth' })
+                window.scrollTo({ top: 0, behavior: scrollBehavior() })
                 if (window.location.hash) window.history.replaceState(null, '', '/')
               }
             }}
