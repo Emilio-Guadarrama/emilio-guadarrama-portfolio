@@ -34,8 +34,8 @@ export function Tag({ children, amber }) {
  * instead of SectionLabel wherever the label is the section's title. */
 export function SectionHeading({ children, id, animate = false, mb }) {
   const inner = (
-    <h2 id={id} className="section-heading" style={mb != null ? { marginBottom: mb } : undefined}>
-      <span className="section-slash" aria-hidden="true">//</span>{children}
+    <h2 id={id} className="section-heading title-bar" style={mb != null ? { marginBottom: mb } : undefined}>
+      {children}
     </h2>
   )
   return animate ? <Reveal y={10}>{inner}</Reveal> : inner
