@@ -7,7 +7,7 @@
     "contact": "Contacto",
     "downloadCV": "Descargar CV",
     "menu": "Menú",
-    "home": "Emilio Guadarrama, inicio",
+    "home": "Emilio Guadarrama, inicio", "skip": "Saltar al contenido principal",
     "activeProjects": "// 5 proyectos activos",
     "volunteerPrograms": "// 2 programas de voluntariado",
     "desc": {
@@ -938,6 +938,17 @@
     "robotics": "Robótica",
     "volunteering": "Voluntariado",
     "sustainability": "Sostenibilidad"
+  },
+  "seo": {
+    "home": "Estudiante de Ingeniería en Electrónica y Semiconductores en el Tec de Monterrey. Diseñador principal de IGNIS, una computadora de vuelo de cohete de código abierto que voló en LASC 2026.",
+    "ignis": "IGNIS, una computadora de vuelo de cohete de código abierto para Ignitia Rocket Lab: ESP32-S3, telemetría LoRa, GNSS, IMU y dos canales pirotécnicos. La v2.2 voló en LASC 2026. Historial de revisiones, análisis de fallas y datos de vuelo.",
+    "satellite": "CanSat de Ignitia Rocket Lab para LASC 2026, derivado de IGNIS, con medición de vibraciones, telemetría LoRa y recuperación independiente con paracaídas. Emilio fue líder de misión.",
+    "ignitia": "Ignitia Rocket Lab, equipo de cohetería estudiantil de 30 integrantes del Tec de Monterrey. Emilio es Vicepresidente y Líder de Electrónica y Aviónica, y lidera el área de electrónica de 9 personas.",
+    "frc": "Tres temporadas con el equipo Daedalus 7102 de FIRST Robotics Competition, incluido el Campeonato Mundial 2024 en Houston, al que clasificó ganando el Regional Hermosillo.",
+    "wgs": "Water Growth Solutions: riego vertical automatizado con Arduino, sensores, bombas y energía solar. Emilio desarrolló el código de Arduino, el sistema electrónico de control y la interfaz web.",
+    "techo": "Construcción de vivienda de emergencia junto a familias de comunidades vulnerables de Jalisco con TECHO México, primero como voluntario y después liderando cuadrillas.",
+    "fifawc": "Voluntario de elenco en las ceremonias previas a los partidos en el Estadio Guadalajara durante la Copa Mundial de la FIFA 2026, la primera con 48 equipos.",
+    "notFound": "Esta página no existe."
   },
   "titles": {
     "home": "Emilio Guadarrama — Ingeniería en Electrónica y Semiconductores",

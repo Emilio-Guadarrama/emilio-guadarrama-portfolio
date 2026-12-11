@@ -5,6 +5,8 @@ import Footer from './components/Footer'
 import BootScreen from './components/BootScreen'
 import Cursor from './components/Cursor'
 import ScrollManager from './components/ScrollManager'
+import SkipLink from './components/SkipLink'
+import RouteMeta from './components/RouteMeta'
 import Home from './pages/Home'
 // Subpages load on demand so the first visit only downloads Home
 const IGNIS     = lazy(() => import('./pages/IGNIS'))
@@ -34,7 +36,9 @@ export default function App() {
 
   return (
     <>
+      <SkipLink />
       <ScrollManager />
+      <RouteMeta />
       <Cursor />
       {!booted && <BootScreen onDone={handleBootDone} />}
 
@@ -45,7 +49,7 @@ export default function App() {
         maxHeight: booted ? 'unset' : '100vh',
       }}>
         <Navbar />
-        <main style={{ flex: 1 }}>
+        <main id="main-content" tabIndex={-1} style={{ flex: 1 }}>
           <Suspense fallback={<div style={{ minHeight: '100vh' }} />}>
           <Routes>
             <Route path="/"                    element={<Home />} />
