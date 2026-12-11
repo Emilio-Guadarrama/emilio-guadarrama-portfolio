@@ -12,7 +12,7 @@
     "volunteerPrograms": "// 2 volunteering programs",
     "desc": {
       "ignis": "Open-source avionics, flown at LASC 2026",
-      "satellite": "Mission Leader, 9th of 50 teams",
+      "satellite": "Mission Leader, 9th of 24 in the CanSat category",
       "ignitia": "Student rocketry team at Tec de Monterrey",
       "frc": "Won the Hermosillo Regional, qualified for Houston 2024",
       "wgs": "Solar-powered smart irrigation with Arduino",
@@ -33,7 +33,7 @@
     {"value": "Flown", "label": "IGNIS v2.2 was the primary flight computer at LASC 2026, Brazil"},
     {"value": "9th of 45", "label": "teams in the LASC 2026 Rocket Challenge, 1 km category"},
     {"value": "188 ms", "label": "barometric apogee-detection latency, measured on an IGNIS test flight"},
-    {"value": "40.2%", "label": "telemetry packet loss, traced and fixed with a dual-antenna ground station"}
+    {"value": "40.2%", "label": "telemetry packet loss, traced; it led to a dual-antenna ground station"}
   ],
   "about": {
     "title": "About",
@@ -153,7 +153,7 @@
     "moreTitle": "More projects",
     "items": [
       { "key": "ignis", "name": "IGNIS Flight Computer", "tags": ["LASC 2026", "Flown"], "desc": "Open-source rocket flight computer, v1 to v5. ESP32-S3, LoRa telemetry, GNSS, IMU, barometer and two opto-isolated pyro channels. v2.2 flew at LASC 2026 as the primary flight computer.", "link": "/projects/ignis", "amber": true },
-      { "key": "satellite", "image": "/photos/lasc/patch-cansat.png", "imageFit": "contain", "name": "LASC 2026 CanSat", "tags": ["LASC 2026", "9th of 50"], "desc": "Mission Leader. IGNIS-derived CanSat with vibration sensing, LoRa telemetry and independent parachute recovery.", "link": "/projects/satellite", "amber": true },
+      { "key": "satellite", "image": "/photos/lasc/patch-cansat.png", "imageFit": "contain", "name": "LASC 2026 CanSat", "tags": ["LASC 2026", "9th of 24"], "desc": "Mission Leader. IGNIS-derived CanSat with vibration sensing, LoRa telemetry and independent parachute recovery.", "link": "/projects/satellite", "amber": true },
       { "key": "ignitia", "image": "/photos/ignis/v2-silkscreen.jpg", "name": "Ignitia Rocket Lab", "tags": ["Rocketry"], "desc": "Tec de Monterrey student rocketry team. Vice President and lead of the 9-member electronics area.", "link": "/projects/ignitia", "amber": false },
       { "key": "frc", "image": "/photos/frc/2024-robot.jpg", "name": "FIRST Robotics, Team Daedalus", "tags": ["Robotics"], "desc": "3-year journey from technician to Mechanical Lead. Won Regional Hermosillo 2024, qualified World Championship.", "link": "/projects/frc", "amber": false },
       { "key": "wgs", "name": "Water Growth Solutions", "tags": ["IoT", "Sustainability"], "desc": "Automated vertical irrigation with Arduino, sensors, pumps and solar power. Electronics, firmware and web interface.", "link": "/projects/wgs", "amber": false }
@@ -207,7 +207,7 @@
     "title": "Awards and certifications",
     "groups": {"competition": "Competitions", "academic": "Certifications and academics"},
     "items": [
-      { "title": "LASC 2026", "desc": "9th of 45 in the Rocket Challenge (1 km category) and 9th of 50 in the Satellite Challenge as CanSat Mission Leader", "logo": "lasc", "org": "LASC",
+      { "title": "LASC 2026", "desc": "9th of 45 in the Rocket Challenge (1 km category) and 9th of 24 in the Satellite Challenge PocketQube/CanSat category as CanSat Mission Leader", "logo": "lasc", "org": "LASC",
  "group": "competition" },
       { "title": "FIRST World Championship 2024", "desc": "Qualified by winning the Hermosillo Regional with Team Daedalus", "logo": "first", "org": "FIRST",
  "group": "competition" },
@@ -375,7 +375,7 @@
         "colVel": "Velocity (m/s)"
       },
       "latency": "Barometric apogee-detection latency, measured on an IGNIS test flight",
-      "loss": "Telemetry packet loss, traced and fixed with a dual-antenna ground station"
+      "loss": "Telemetry packet loss, traced; it led to a dual-antenna ground station"
     },
     "failures": {
       "title": "Failure analysis",
@@ -400,13 +400,13 @@
         ["Power","Dual AMS1117, VBAT → 5 V → 3.3 V, battery monitoring"],
         ["USB","USB-C 2.0, ESD protected, native USB programming"],
         ["Pyro","2 channels, optically isolated MOSFET, continuity sensing"],
-        ["PCB","4-layer, Ø75 mm, JLCPCB fabrication and assembly"]
+        ["PCB","4-layer, Ø75 mm, designed for JLCPCB fabrication and assembly"]
       ],
       "title": "v5 redesign for manufacturing",
       "lead": "After component-availability problems stopped v4, I redesigned v5 around sourcing first: stock and lifecycle were checked before layout, and the board was prepared for turnkey SMT assembly at JLCPCB so it can be produced again without depending on its original designer.",
       "hardware": "Hardware",
       "stats": [
-        { "value": "109", "label": "SMT placements, assembled by JLCPCB" },
+        { "value": "109", "label": "SMT placements, set up for JLCPCB assembly" },
         { "value": "40", "label": "BOM lines, standardized 0603/0805 passives" },
         { "value": "37 / 40", "label": "BOM lines also stocked by a Mexican distributor for local repair" },
         { "value": "Ø75 mm", "label": "Circular board mounted across the airframe" }
@@ -558,7 +558,7 @@
       "title": "LASC 2026 CanSat",
       "role": "Mission Leader in the Satellite Challenge, Ignitia Rocket Lab",
       "ordinal": "th",
-      "result": "of 50 teams in the CanSat Satellite Challenge at the Latin American Space Challenge 2026 in Brazil.",
+      "result": "of 24 entries in the PocketQube/CanSat category of the Satellite Challenge at the Latin American Space Challenge 2026 in Brazil.",
       "back": "← Back to Projects"
     },
     "missionTitle": "Mission",
@@ -569,7 +569,7 @@
     ],
     "facts": [
       { "k": "Competition", "v": "Latin American Space Challenge (LASC 2026), Brazil, September 2026" },
-      { "k": "Result", "v": "9th of 50 teams" },
+      { "k": "Result", "v": "9th of 24 entries in the PocketQube/CanSat category" },
       { "k": "Role", "v": "Mission Leader" },
       { "k": "Mass", "v": "~300 g" },
       { "k": "Budget", "v": "~$800 USD" },
@@ -598,8 +598,8 @@
           "label": "Rocket Challenge, 1 km category, flying IGNIS 1"
         },
         {
-          "value": "9th / 50",
-          "label": "Satellite Challenge (CanSat)"
+          "value": "9th / 24",
+          "label": "Satellite Challenge, PocketQube/CanSat category"
         }
       ],
       "patchesTitle": "Mission patches",
@@ -712,7 +712,7 @@
         {
           "year": "Sep 2026",
           "event": "LASC 2026, Brazil",
-          "detail": "IGNIS v2.2 flew as the primary flight computer. 9th of 45 in the Rocket Challenge (1 km) and 9th of 50 in the Satellite Challenge (CanSat)",
+          "detail": "IGNIS v2.2 flew as the primary flight computer. 9th of 45 in the Rocket Challenge (1 km) and 9th of 24 in the Satellite Challenge (PocketQube/CanSat category)",
           "highlight": true
         },
         {
@@ -868,9 +868,9 @@
         "source": "LASC 2026",
         "category": "Competition",
         "highlight": "9th",
-        "highlightLabel": "of 50 teams",
+        "highlightLabel": "of 24 entries",
         "title": "Satellite Challenge — CanSat Mission Leader",
-        "detail": "Placed 9th of 50 in the CanSat category at the Latin American Space Challenge 2026 in Brazil with an IGNIS-derived CanSat."
+        "detail": "Placed 9th of 24 in the PocketQube/CanSat category at the Latin American Space Challenge 2026 in Brazil with an IGNIS-derived CanSat."
       },
       "frc24": {
         "source": "FIRST Robotics",
