@@ -64,6 +64,15 @@ export default function Ignitia() {
     { src: `${P}/ignitia/wati-ii.jpg`, caption: c('ignitia.watiII') },
     { src: `${P}/ignitia/ignis1-after-test-flight.jpg`, caption: c('ignitia.ignis1Test') },
   ]
+  const vegaPhotos = [
+    { src: `${P}/vega/avionics-bay.jpg`, caption: c('vega.bay') },
+    { src: `${P}/vega/bench-powered.jpg`, caption: c('vega.bench') },
+    { src: `${P}/vega/bare-top.jpg`, caption: c('vega.bareTop') },
+    { src: `${P}/vega/bare-bottom.jpg`, caption: c('vega.bareBottom') },
+    { src: `${P}/vega/holder.jpg`, caption: c('vega.holder') },
+    { src: `${P}/vega/reflow.jpg`, caption: c('vega.reflow') },
+    { video: `${P}/vega/lab-test.mp4`, poster: `${P}/vega/lab-test-poster.jpg`, caption: c('vega.labTest') },
+  ]
   const filPhotos = [
     { src: `${P}/ignitia/fil-talk-1.jpg`, caption: c('ignitia.filTalk1'), focus: 'center 55%' },
     { src: `${P}/ignitia/fil-talk-2.jpg`, caption: c('ignitia.filTalk2'), focus: 'center 45%' },
@@ -190,6 +199,9 @@ export default function Ignitia() {
               </li>
             ))}
           </ul>
+          <div style={{ marginBottom: 40 }}>
+            <Gallery items={vegaPhotos} variant="carousel" />
+          </div>
           <a href={LINKS.vega} target="_blank" rel="noopener noreferrer" className="ext-link">{t('ignitia.newgen.repo')} ↗</a>
         </div>
       </section>
