@@ -12,6 +12,7 @@ import PageLoading from './components/PageLoading'
 import Home from './pages/Home'
 // Subpages load on demand so the first visit only downloads Home
 const IGNIS     = lazy(() => import('./pages/IGNIS'))
+const MAGNIS    = lazy(() => import('./pages/MAGNIS'))
 const Satellite = lazy(() => import('./pages/Satellite'))
 const Ignitia   = lazy(() => import('./pages/Ignitia'))
 const FRC       = lazy(() => import('./pages/FRC'))
@@ -59,6 +60,7 @@ export default function App() {
             <Route path="/"                    element={<Home />} />
             <Route path="/projects/ignis"      element={<IGNIS />} />
             <Route path="/projects/fc-2026"    element={<Navigate to="/projects/ignis" replace />} />
+            <Route path="/projects/magnis"     element={<MAGNIS />} />
             <Route path="/projects/satellite"  element={<Satellite />} />
             <Route path="/projects/ignitia"    element={<Ignitia />} />
             <Route path="/projects/frc"        element={<FRC />} />

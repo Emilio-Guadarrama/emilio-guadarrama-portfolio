@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { focusTarget } from '../utils/focusTarget'
 import {
   Cpu, Radio, Rocket, Bot, Droplets, Home, Trophy,
-  ChevronDown,
+  ChevronDown, SatelliteDish,
 } from 'lucide-react'
 
 const scrollBehavior = () =>
@@ -20,6 +20,13 @@ const projectLinks = [
     link: '/projects/ignis',
     amber: true,
     Icon: Cpu,
+  },
+  {
+    name: 'MAGNIS Ground Station',
+    descKey: 'nav.desc.magnis',
+    link: '/projects/magnis',
+    amber: false,
+    Icon: SatelliteDish,
   },
   {
     name: 'LASC 2026 CanSat',

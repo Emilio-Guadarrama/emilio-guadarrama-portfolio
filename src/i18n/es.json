@@ -8,9 +8,10 @@
     "downloadCV": "Descargar CV",
     "menu": "Menú",
     "home": "Emilio Guadarrama, inicio", "skip": "Saltar al contenido principal",
-    "activeProjects": "// 5 proyectos activos",
+    "activeProjects": "// 6 proyectos activos",
     "volunteerPrograms": "// 2 programas de voluntariado",
     "desc": {
+      "magnis": "Estación terrena LoRa de doble antena para IGNIS",
       "ignis": "Aviónica de código abierto, voló en LASC 2026",
       "satellite": "Líder de misión, 9.º de 24 en la categoría CanSat",
       "ignitia": "Equipo de cohetería estudiantil del Tec de Monterrey",
@@ -153,6 +154,7 @@
     "moreTitle": "Más proyectos",
     "items": [
       { "key": "ignis", "name": "IGNIS Flight Computer", "tags": ["LASC 2026", "Volado"], "desc": "Computadora de vuelo de código abierto para cohetes, de v1 a v5. ESP32-S3, telemetría LoRa, GNSS, IMU, barómetro y dos canales pirotécnicos optoaislados. La v2.2 voló en LASC 2026 como computadora de vuelo principal.", "link": "/projects/ignis", "amber": true },
+      {"key": "magnis", "image": "/photos/magnis/3d-top.jpg", "name": "Estación terrena MAGNIS v1", "tags": ["Ground station", "LoRa"], "desc": "Estación terrena de IGNIS. Dos receptores LoRa, uno con antena omni y otro con una Yagi apuntada a mano, con registro en microSD y telemetría en vivo.", "link": "/projects/magnis", "amber": false},
       { "key": "satellite", "image": "/photos/lasc/patch-cansat.png", "imageFit": "contain", "name": "LASC 2026 CanSat", "tags": ["LASC 2026", "9.º de 24"], "desc": "Líder de misión. CanSat derivado de IGNIS con medición de vibraciones, telemetría LoRa y recuperación independiente con paracaídas.", "link": "/projects/satellite", "amber": true },
       { "key": "ignitia", "image": "/photos/ignis/v2-silkscreen.jpg", "name": "Ignitia Rocket Lab", "tags": ["Cohetería"], "desc": "Equipo de cohetería estudiantil del Tec de Monterrey. Vicepresidente y líder del área de electrónica de 9 personas.", "link": "/projects/ignitia", "amber": false },
       { "key": "frc", "image": "/photos/frc/2024-robot.jpg", "name": "FIRST Robotics, Team Daedalus", "tags": ["Robótica"], "desc": "3 años de trayectoria como técnico y Líder Mecánico. Ganó Regional Hermosillo 2024, clasificó al Campeonato Mundial.", "link": "/projects/frc", "amber": false },
@@ -375,6 +377,7 @@
         "colVel": "Velocidad (m/s)"
       },
       "latency": "Latencia de detección de apogeo barométrica, medida en un vuelo de prueba de IGNIS",
+      "toMagnis": "MAGNIS v1: la estación terrena de doble antena",
       "loss": "Pérdida de paquetes de telemetría, rastreada; llevó a una estación terrena de doble antena"
     },
     "failures": {
@@ -466,6 +469,7 @@
     "stripPlay": "Reanudar fotos"
   },
   "captions": {
+    "magnis": {"board": "Placas MAGNIS v1 fabricadas, antes de ensamblar: cara superior y serigrafía inferior", "top3d": "Cara superior, render 3D de Altium Designer", "bottom3d": "Cara inferior con la serigrafía de Ignitia, render 3D", "layerTop": "Capa superior: señales y alimentación", "layerBottom": "Capa inferior: plano de tierra", "schematic": "Esquemático en una hoja, con un recuadro por bloque"},
     "fifa": {
       "stadium": "En el Estadio Guadalajara.",
       "ceremony": "Ceremonia previa al partido en el Estadio Guadalajara.",
@@ -575,6 +579,99 @@
       "launchTeam": "Equipo de lanzamiento con el cohete.",
       "railTeam": "En el riel de lanzamiento."
     }
+  },
+  "magnis": {
+    "hero": {
+      "back": "← Regresar a Proyectos",
+      "title": "Estación terrena MAGNIS v1",
+      "role": "Diseñador principal, Ignitia Rocket Lab",
+      "intro": "La estación terrena de la familia de aviónica IGNIS. Recibe la telemetría LoRa de la computadora de vuelo y del CanSat del equipo con dos radios a la vez, guarda cada paquete en microSD y lo muestra en vivo en una laptop por USB y en un teléfono por su propio Wi-Fi.",
+      "status": "Estado: PCB fabricada. El firmware es preliminar y aún no se ha probado en hardware."
+    },
+    "antennas": {
+      "title": "Por qué dos antenas",
+      "lead": "En LASC 2026 los registros mostraron 40.2% de pérdida de paquetes de telemetría. Ninguna antena da a la vez cobertura amplia y largo alcance: la ganancia sale de estrechar el haz. MAGNIS usa dos radios y dos antenas, y cada una cubre lo que la otra sacrifica.",
+      "items": [
+        {
+          "port": "Radio 1 · J1",
+          "name": "Omnidireccional de 10 dBi",
+          "does": "Escucha al cohete en cualquier dirección alrededor de la estación, sin que nadie la apunte. Va inclinada hacia el apogeo esperado.",
+          "cost": "Cambia alcance por cobertura, así que una señal débil y lejana es más difícil de decodificar."
+        },
+        {
+          "port": "Radio 2 · J3",
+          "name": "Yagi-Uda de 13 dBi",
+          "does": "Concentra su ganancia en una dirección para llegar más lejos. Un operador la apunta a mano con el azimut y la elevación del dashboard.",
+          "cost": "Solo ayuda mientras apunta al cohete."
+        }
+      ],
+      "stepsTitle": "Qué pasa con cada paquete",
+      "steps": [
+        "Los dos radios escuchan la misma frecuencia y configuración, así que un paquete suele llegar dos veces.",
+        "El firmware conserva una sola copia por número de secuencia, la de señal más fuerte (RSSI).",
+        "Registra si lo recibieron ambos radios, solo la omni o solo la Yagi. Ese conteo muestra cuánto aporta en realidad la segunda antena.",
+        "Con posición GPS del cohete y de la estación, calcula distancia, azimut y elevación para apuntar la Yagi.",
+        "Si un radio falla al arrancar, la estación sigue funcionando con el otro."
+      ]
+    },
+    "design": {
+      "title": "Esquemático y layout",
+      "lead": "Una placa de dos capas y 100 × 100 mm diseñada en Altium Designer. Las señales y la alimentación van arriba; la capa inferior es un plano de tierra con puentes cortos. Cada línea de RF es una guía coplanar aterrizada de 50 Ω con una valla de vías a cada lado.",
+      "repo": "MAGNIS v1 en GitHub",
+      "labels": {
+        "top3d": "3D superior",
+        "bottom3d": "3D inferior",
+        "layerTop": "Capa superior",
+        "layerBottom": "Capa GND",
+        "schematic": "Esquemático"
+      }
+    },
+    "hardware": {
+      "title": "Hardware",
+      "rows": [
+        {
+          "k": "MCU",
+          "v": "ESP32-DevKitC V4, enchufable"
+        },
+        {
+          "k": "RF",
+          "v": "2 × RFM95W, LoRa 915 MHz, 2 × SMA"
+        },
+        {
+          "k": "GNSS",
+          "v": "Adafruit Ultimate GPS, enchufable, sincronía PPS"
+        },
+        {
+          "k": "Memoria",
+          "v": "Ranura microSD y header para un módulo externo"
+        },
+        {
+          "k": "Energía",
+          "v": "USB 5 V, 3.3 V desde la placa de desarrollo"
+        },
+        {
+          "k": "Indicadores",
+          "v": "3 × LEDs WS2812B, buzzer magnético"
+        },
+        {
+          "k": "Expansión",
+          "v": "Botón, header I2C, 9 test points"
+        },
+        {
+          "k": "Placa",
+          "v": "2 capas, 100 × 100 mm, 4 × M3"
+        }
+      ],
+      "decisionsTitle": "Hecha para repararse en campo",
+      "decisions": [
+        "La placa ESP32 y el GPS van en headers hembra, así que si uno falla se cambia sin soldar.",
+        "Comparte con IGNIS los footprints de RFM95W, SMA, microSD y LEDs, y el mismo paquete de telemetría.",
+        "Casi todos los componentes se consiguen en México.",
+        "El formato de dos capas y 100 × 100 mm mantiene barata la fabricación."
+      ]
+    },
+    "toIgnis": "IGNIS Flight Computer",
+    "toIgnitia": "Ignitia Rocket Lab"
   },
   "satellite": {
     "hero": {
@@ -969,6 +1066,7 @@
     "sustainability": "Sostenibilidad"
   },
   "seo": {
+    "magnis": "MAGNIS v1, la estación terrena LoRa de IGNIS: dos receptores con una antena omni y una Yagi, registro en microSD y telemetría en vivo. ESP32, 915 MHz.",
     "home": "Estudiante de Ingeniería en Electrónica y Semiconductores en el Tec de Monterrey. Diseñador principal de IGNIS, una computadora de vuelo de cohete de código abierto que voló en LASC 2026.",
     "ignis": "IGNIS, una computadora de vuelo de cohete de código abierto para Ignitia Rocket Lab: ESP32-S3, telemetría LoRa, GNSS, IMU y dos canales pirotécnicos. La v2.2 voló en LASC 2026. Historial de revisiones, análisis de fallas y datos de vuelo.",
     "satellite": "CanSat de Ignitia Rocket Lab para LASC 2026, derivado de IGNIS, con medición de vibraciones, telemetría LoRa y recuperación independiente con paracaídas. Emilio fue líder de misión.",
@@ -980,6 +1078,7 @@
     "notFound": "Esta página no existe."
   },
   "titles": {
+    "magnis": "Estación terrena MAGNIS v1 — Emilio Guadarrama",
     "home": "Emilio Guadarrama — Ingeniería en Electrónica y Semiconductores",
     "ignis": "IGNIS Flight Computer — Emilio Guadarrama",
     "satellite": "LASC 2026 CanSat — Emilio Guadarrama",

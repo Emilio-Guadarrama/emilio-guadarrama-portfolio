@@ -300,6 +300,18 @@ Altium Designer · ESP32-S3 · RFM95W LoRa · u-blox GNSS · C/C++ · Python · 
 
 ---
 
+### 6.3b MAGNIS v1 Ground Station `/projects/magnis`
+
+Source: github.com/Emilio-Guadarrama/MAGNIS-v1-GroundStation (README, schematic, layout).
+
+- Role: Lead designer, Ignitia Rocket Lab. Ground station for IGNIS and the CanSat.
+- Status: PCB fabricated (bare board photo); firmware preliminary, not tested on hardware.
+- Dual antenna: R1 (J1) 10 dBi omni tilted toward apogee; R2 (J3) 13 dBi Yagi-Uda aimed by hand. Same link profile; one copy per sequence number (best RSSI); counts which radio received it.
+- Hardware: ESP32-DevKitC V4, 2 x RFM95W 915 MHz, Adafruit Ultimate GPS, microSD, 3 x WS2812B, buzzer, I2C header, 2-layer 100 x 100 mm.
+- Media: cleaned board photo, 3D renders, copper layers, schematic (`public/photos/magnis/`).
+
+---
+
 ### 6.4 Ignitia Rocket Lab `/projects/ignitia`
 
 Divided into clear sections, with jump links under the hero.
