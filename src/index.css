@@ -892,6 +892,16 @@ section[id] { scroll-margin-top: 60px; }
 .ach-card { display: flex; align-items: center; gap: 20px; }
 .ach-card > :first-child { flex: 1; }
 .ach-logo { width: 56px; height: 56px; object-fit: contain; flex-shrink: 0; }
+
+/* Cards that lead to their section: the title link covers the whole card */
+.ach-card:has(.ach-link) { position: relative; transition: border-color 0.15s ease, background-color 0.15s ease; }
+.ach-card:has(.ach-link:hover) { border-color: var(--text-muted); }
+.ach-card:has(.ach-link:active) { background: #141414; }
+.ach-link { color: inherit; text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 4px; }
+.ach-link:hover { text-decoration-color: currentColor; }
+.ach-link::after { content: ''; position: absolute; inset: 0; }
+.ach-link:focus-visible { outline: none; }
+.ach-link:focus-visible::after { outline: 2px solid var(--accent-white); outline-offset: -2px; border-radius: var(--radius-sm); }
 @media (max-width: 480px) {
   .ach-logo { width: 44px; height: 44px; }
 }
