@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Personal source PDF with a student ID on page 1; keep local only
+brand_assets/photos/FRC/FRC.pdf
