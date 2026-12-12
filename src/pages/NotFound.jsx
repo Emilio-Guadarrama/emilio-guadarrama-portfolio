@@ -1,24 +1,61 @@
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { usePageTitle } from '../hooks/usePageTitle'
+import { ROUTES } from '../seo/routes'
+import { closestRoute } from '../seo/closestRoute'
+
+// A mistyped address can hold anything; show it readable, and never crash on it
+function readable(path) {
+  try { return decodeURIComponent(path) } catch { return path }
+}
 
 export default function NotFound() {
   const { t } = useTranslation()
+  const { pathname } = useLocation()
   usePageTitle(t('titles.notFound'))
 
+  const suggestion = closestRoute(pathname)
+  // Page titles read "Name — Emilio Guadarrama"; the list only needs the name
+  const nameOf = (route) => (route.path === '/' ? t('notFound.homeName') : t(`titles.${route.key}`).split(' — ')[0])
+
   return (
-    <section style={{ paddingTop: 60, minHeight: '70vh', display: 'flex', alignItems: 'center' }}>
-      <div style={{ maxWidth: 1100, margin: '0 auto', padding: '64px 24px', width: '100%' }}>
-        <div style={{ fontFamily: 'var(--font-mono)', fontSize: 13, color: 'var(--text-muted)', marginBottom: 16 }}>404</div>
-        <h1 style={{ fontSize: 'clamp(32px, 5vw, 52px)', fontWeight: 700, color: 'var(--text-primary)', letterSpacing: '-0.03em', lineHeight: 1.05, marginBottom: 16 }}>
-          {t('notFound.title')}
-        </h1>
-        <p style={{ fontSize: 16, color: 'var(--text-secondary)', lineHeight: 1.7, maxWidth: '52ch', marginBottom: 32 }}>
-          {t('notFound.desc')}
-        </p>
-        <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+    <section className="notfound">
+      <div className="notfound-grid">
+        <div>
+          <h1 className="section-heading title-bar notfound-title">{t('notFound.title')}</h1>
+          <p className="notfound-desc">{t('notFound.desc')}</p>
+          {suggestion && (
+            <p className="notfound-suggest">
+              {t('notFound.suggest')} <Link to={suggestion.path}>{nameOf(suggestion)}</Link>?
+            </p>
+          )}
           <Link to="/" className="ext-link">{t('notFound.home')}</Link>
-          <Link to="/projects/ignis" className="ext-link">{t('notFound.ignis')}</Link>
+        </div>
+
+        {/* Same window as the contact form */}
+        <div className="term">
+          <div className="term-bar">
+            <span className="term-dot" /><span className="term-dot" /><span className="term-dot" />
+            <span className="term-title">{t('notFound.terminalTitle')}</span>
+          </div>
+          <div className="term-body">
+            <p className="term-muted">$ open <span className="term-path">{readable(pathname)}</span></p>
+            <p>{t('notFound.error')}</p>
+            <p className="term-muted term-gap">$ ls ./pages</p>
+            <nav aria-label={t('notFound.listLabel')}>
+              <ul className="term-list">
+                {ROUTES.map((route) => (
+                  <li key={route.path}>
+                    <Link to={route.path} className={`term-row${suggestion?.path === route.path ? ' is-suggested' : ''}`}>
+                      <span className="term-row-path">{route.path}</span>
+                      <span className="term-row-name">{nameOf(route)}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <p className="term-muted" aria-hidden="true">$ <span className="term-cursor" /></p>
+          </div>
         </div>
       </div>
     </section>

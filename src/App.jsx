@@ -8,6 +8,7 @@ import ScrollManager from './components/ScrollManager'
 import SkipLink from './components/SkipLink'
 import RouteMeta from './components/RouteMeta'
 import RouteErrorBoundary from './components/RouteErrorBoundary'
+import PageLoading from './components/PageLoading'
 import Home from './pages/Home'
 // Subpages load on demand so the first visit only downloads Home
 const IGNIS     = lazy(() => import('./pages/IGNIS'))
@@ -53,7 +54,7 @@ export default function App() {
         <main id="main-content" tabIndex={-1} style={{ flex: 1 }}>
           {/* Keyed by path so a failed page clears when the visitor goes elsewhere */}
           <RouteErrorBoundary key={pathname}>
-          <Suspense fallback={<div style={{ minHeight: '100vh' }} />}>
+          <Suspense fallback={<PageLoading />}>
           <Routes>
             <Route path="/"                    element={<Home />} />
             <Route path="/projects/ignis"      element={<IGNIS />} />
