@@ -250,7 +250,7 @@ export default function Home() {
                     <div style={{ minWidth: 0 }}>
                       {ach.org && <div style={{ marginBottom: 12 }}><Tag amber={group === 'competition'}>{ach.org}</Tag></div>}
                       <h4 style={{ fontSize: 16, fontWeight: 600, color: '#f0f0f0', marginBottom: 6, lineHeight: 1.35 }}>
-                        {ach.title}
+                        {ach.to ? <Link to={ach.to} className="ach-link">{ach.title}</Link> : ach.title}
                       </h4>
                       <p style={{ fontSize: 14, color: '#c8c8c8', lineHeight: 1.6 }}>{ach.desc}</p>
                     </div>

@@ -30,7 +30,7 @@ export default function ScrollManager() {
     const id = decodeURIComponent(hash.slice(1))
     const timer = setInterval(() => {
       const el = document.getElementById(id)
-      if (el || ++tries > 20) {
+      if (el || ++tries > 100) {
         clearInterval(timer)
         // Jump (not smooth): arriving from another page, a smooth scroll gets
         // interrupted while the new page's images load
