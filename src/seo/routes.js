@@ -10,6 +10,7 @@ export const DEFAULT_IMAGE = '/og-image.png'
 export const ROUTES = [
   { path: '/',                      key: 'home', image: '/og-image.png' },
   { path: '/projects/ignis',        key: 'ignis', image: '/og/ignis.jpg' },
+  { path: '/projects/magnis',       key: 'magnis', image: '/og/magnis.jpg' },
   { path: '/projects/satellite',    key: 'satellite', image: '/og/satellite.jpg' },
   { path: '/projects/ignitia',      key: 'ignitia', image: '/og/ignitia.jpg' },
   { path: '/projects/frc',          key: 'frc', image: '/og/frc.jpg' },
