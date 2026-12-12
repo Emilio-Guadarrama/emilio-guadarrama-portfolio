@@ -3,6 +3,7 @@
  * phone) to scroll it by hand; click a photo to open it in the viewer.
  * With reduced motion it stays still and can still be dragged.
  * Keyboard focus pauses it and brings the focused photo to the centre.
+ * A button above the row stops and restarts it.
  * ─────────────────────────────────────────────────────────────────── */
 
 import { useState, useRef, useEffect } from 'react'
@@ -46,6 +47,7 @@ export default function PhotoStrip() {
   const items = PHOTOS.map((p) => ({ src: p.src, caption: t(p.caption) }))
 
   const [open, setOpen] = useState(null)
+  const [stopped, setStopped] = useState(false)
   const rail = useRef(null)
   const track = useRef(null)
   const x = useRef(0)
@@ -76,7 +78,7 @@ export default function PhotoStrip() {
     if (reduceMotion) return
     let raf, last = null
     const tick = (now) => {
-      if (dragging.current || paused.current || open !== null) {
+      if (dragging.current || paused.current || stopped || open !== null) {
         last = null
       } else {
         if (last !== null) place(wrap(x.current - SPEED * (now - last) / 1000, half.current))
@@ -86,7 +88,7 @@ export default function PhotoStrip() {
     }
     raf = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(raf)
-  }, [reduceMotion, open])
+  }, [reduceMotion, stopped, open])
 
   const onPointerDown = (e) => {
     if (e.button !== 0) return
@@ -148,6 +150,15 @@ export default function PhotoStrip() {
 
   return (
     <section className="photo-strip" aria-label={t('gallery.all')}>
+      {/* The strip moves on its own, so there is a way to stop it. With
+          reduced motion it never moves and the button is not needed. */}
+      {!reduceMotion && (
+        <div className="photo-strip-controls">
+          <button type="button" className="photo-strip-toggle" onClick={() => setStopped((s) => !s)}>
+            {stopped ? t('gallery.stripPlay') : t('gallery.stripPause')}
+          </button>
+        </div>
+      )}
       <div
         ref={rail}
         className="photo-strip-rail"
