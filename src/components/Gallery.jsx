@@ -18,6 +18,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import { X, ChevronLeft, ChevronRight, Play, Maximize2 } from 'lucide-react'
 import VideoPlayer from './VideoPlayer'
+import RetryImg from './RetryImg'
 import { thumb } from './thumb'
 
 export default function Gallery({ items, columns = 3, aspect = '4 / 3', variant = 'grid', stageAspect = '16 / 10', mobileAspect = '1 / 1' }) {
@@ -70,7 +71,7 @@ export default function Gallery({ items, columns = 3, aspect = '4 / 3', variant 
                 aria-label={`${t('gallery.open')}: ${item.caption}`}
                 style={{ aspectRatio: aspect }}
               >
-                <img
+                <RetryImg
                   src={thumb(item.video ? item.poster : item.src)}
                   alt=""
                   loading="lazy"
@@ -157,7 +158,7 @@ function Carousel({ items, stageAspect, mobileAspect, onOpen, registerTrigger })
                   onClick={() => onOpen(index)}
                   aria-label={`${t('gallery.open')}: ${item.caption}`}
                 >
-                  <img src={item.src} alt={item.caption} decoding="async" />
+                  <RetryImg src={item.src} alt={item.caption} decoding="async" />
                   <span className="carousel-expand" aria-hidden="true"><Maximize2 size={14} /></span>
                 </button>
               )}
@@ -198,7 +199,7 @@ function Carousel({ items, stageAspect, mobileAspect, onOpen, registerTrigger })
               onClick={() => setIndex(i)}
             >
               <span className="carousel-thumb-img">
-                <img
+                <RetryImg
                   src={thumb(it.video ? it.poster : it.src)}
                   alt=""
                   loading="eager"
@@ -282,7 +283,7 @@ export function Lightbox({ items, index, setIndex, onClose }) {
         {item.video ? (
           <VideoPlayer key={item.video} src={item.video} poster={item.poster} label={item.caption} autoPlay className="lightbox-media" />
         ) : (
-          <img key={item.src} src={item.src} alt={item.caption} className="lightbox-media" />
+          <RetryImg key={item.src} src={item.src} alt={item.caption} className="lightbox-media" />
         )}
         <figcaption className="lightbox-caption">{item.caption}</figcaption>
       </figure>
