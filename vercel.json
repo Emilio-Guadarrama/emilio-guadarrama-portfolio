@@ -4,6 +4,16 @@
       "source": "/projects/fc-2026",
       "destination": "/projects/ignis",
       "permanent": true
+    },
+    {
+      "source": "/brand_assets/Resume_English.pdf",
+      "destination": "/brand_assets/Emilio_Guadarrama_Electronics_Semiconductor_CV_EN.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/brand_assets/Resume_Spanish.pdf",
+      "destination": "/brand_assets/Emilio_Guadarrama_Electronics_Semiconductor_CV_ES.pdf",
+      "permanent": true
     }
   ],
   "rewrites": [
