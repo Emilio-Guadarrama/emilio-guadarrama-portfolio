@@ -38,7 +38,7 @@ export default function Ignitia() {
   const c = (k) => t(`captions.${k}`)
 
   const lascPhotos = [
-    { video: `${P}/lasc/ignition-launch.mp4`, poster: `${P}/lasc/ignition-launch-poster.jpg`, caption: c('lasc.ignition') },
+    { video: `${P}/lasc/ignition-launch-upright.mp4`, poster: `${P}/lasc/ignition-launch-poster.jpg`, caption: c('lasc.ignition') },
     { src: `${P}/lasc/avionics-bay.jpg`, caption: c('lasc.avionicsBay') },
     { src: `${P}/lasc/ignis1-on-rail.jpg`, caption: c('lasc.onRail') },
     { video: `${P}/lasc/remove-before-flight.mp4`, poster: `${P}/lasc/remove-before-flight-poster.jpg`, caption: c('lasc.rbf') },
