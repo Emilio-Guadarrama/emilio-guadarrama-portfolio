@@ -18,7 +18,7 @@ const CARDS = [
   { file: 'ignis', title: 'IGNIS', sub: 'Open-source rocket flight computer', tag: 'ESP32-S3 · LoRa · GNSS · IMU', amber: true, photo: 'photos/ignis/v2-transparent.png', fit: 'contain' },
   { file: 'satellite', title: 'LASC 2026 CanSat', sub: 'Ignitia Rocket Lab', tag: 'Mission Leader', amber: true, photo: 'photos/lasc/patch-cansat.png', fit: 'contain' },
   { file: 'ignitia', title: 'Ignitia Rocket Lab', sub: 'Student rocketry team, Tec de Monterrey', tag: 'Vice President & Electronics & Avionics Lead', amber: true, photo: 'photos/ignitia/launch-day-team.jpg', fit: 'cover' },
-  { file: 'frc', title: 'FIRST Robotics', sub: 'Team Daedalus 7102', tag: '2024 World Championship · Houston', amber: false, photo: 'photos/frc/2024-hermosillo-winners.jpg', fit: 'cover' },
+  { file: 'frc', title: 'FIRST Robotics', sub: 'Team Daedalus 7102', tag: 'Hermosillo Regional winners · 2024', amber: false, photo: 'photos/frc/2024-hermosillo-winners.jpg', fit: 'cover' },
   { file: 'wgs', title: 'Water Growth Solutions', sub: 'Automated vertical irrigation', tag: 'Arduino · sensors · pumps · solar power', amber: false, photo: null },
   { file: 'techo', title: 'TECHO México', sub: 'Emergency housing with families in Jalisco', tag: 'Volunteer, then crew leader', amber: false, photo: 'photos/techo/hero.jpg', fit: 'cover' },
   { file: 'fifa-wc', title: 'FIFA World Cup 2026', sub: 'Cast volunteer, pre-match ceremonies', tag: 'Guadalajara Stadium', amber: false, photo: 'photos/fifa/pre-match-ceremony.jpg', fit: 'cover' },
