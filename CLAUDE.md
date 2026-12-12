@@ -32,7 +32,7 @@
 
 ## Brand Assets
 - `brand_assets/colors.md` — design system (colors, fonts, rules) — always use these exact values
-- `brand_assets/Resume_English.pdf` — CV and source of truth for degree, experience, projects, skills and awards
+- `brand_assets/Emilio_Guadarrama_Electronics_Semiconductor_CV_EN.pdf` — CV and source of truth for degree, experience, projects, skills and awards
 - `brand_assets/photos/hero/photo.png` — Emilio's headshot (used in hero section)
 - `brand_assets/photos/fc2026/` — IGNIS flight computer: `V1/` renders, `V2 and 2V2/` board photos, renders, layers and notes, `V4/`, `V5/` BOM
 - `brand_assets/photos/LASC 2026/`, `ENMICE 2025/`, `Ignitia General/` — rocketry photos

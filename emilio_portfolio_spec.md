@@ -94,7 +94,7 @@ Technical font:   JetBrains Mono
 ## 6. Page Content
 
 > Source of truth for degree, experience, projects, skills and awards: Emilio's CV
-> (`brand_assets/Resume_English.pdf`). Hardware tables come from the public IGNIS repos.
+> (`brand_assets/Emilio_Guadarrama_Electronics_Semiconductor_CV_EN.pdf`). Hardware tables come from the public IGNIS repos.
 > Exception: LASC 2026 results were corrected by Emilio (Oct 2026), and the Rocket Challenge ranking again on 9 Dec 2026: 9th of 45 (the IGNIS-1 poster and the first correction said 25); Rocket Challenge 1 km: 9th of 45;
 > Satellite Challenge CanSat: 9th of 24 in the PocketQube/CanSat category (13th of 49 entries overall; source: official LASC 2026 Satellite scoreboard, mission 217). The CV still says 10th of 100 and is out of date on this point.
 
@@ -464,7 +464,7 @@ Originals live in `brand_assets/photos/`. The site serves resized copies from
 | `photos/FRC/1`, `2 championship`, `3` | FRC gallery — 2023, 2024, 2025 seasons |
 | `photos/volunteering/Techo/*` | TECHO gallery, one group per build |
 | `photos/volunteering/FIFA World Cup 2026/` | FIFA page |
-| `Resume_English.pdf`, `Resume_Spanish.pdf` | Download CV dropdown (served from `public/brand_assets/`) |
+| `Emilio_Guadarrama_Electronics_Semiconductor_CV_EN.pdf`, `Emilio_Guadarrama_Electronics_Semiconductor_CV_ES.pdf` | Download CV dropdown (served from `public/brand_assets/`) |
 
 ---
 

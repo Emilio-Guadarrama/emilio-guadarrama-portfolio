@@ -11,8 +11,8 @@ Source code for the personal portfolio of **Emilio Guadarrama**, Electronics and
 | | |
 |---|---|
 | Portfolio (live) | https://emilio-guadarrama-portfolio.vercel.app |
-| CV, English (PDF) | https://emilio-guadarrama-portfolio.vercel.app/brand_assets/Resume_English.pdf |
-| CV, Español (PDF) | https://emilio-guadarrama-portfolio.vercel.app/brand_assets/Resume_Spanish.pdf |
+| CV, English (PDF) | https://emilio-guadarrama-portfolio.vercel.app/brand_assets/Emilio_Guadarrama_Electronics_Semiconductor_CV_EN.pdf |
+| CV, Español (PDF) | https://emilio-guadarrama-portfolio.vercel.app/brand_assets/Emilio_Guadarrama_Electronics_Semiconductor_CV_ES.pdf |
 | GitHub profile | https://github.com/Emilio-Guadarrama |
 | LinkedIn | https://www.linkedin.com/in/emilioguadarrama/ |
 | Email | emilio.guadarrama@outlook.com |
