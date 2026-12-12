@@ -501,6 +501,10 @@
       "inspection2025": "Hablando con los árbitros en la cancha."
     },
     "ignitia": {
+      "teamAtrium": "Integrantes del equipo con los cohetes WATAKAME IA e IGNIS 1.",
+      "filStand": "Con WATAKAME IA en el stand del Tec de Monterrey, FIL Guadalajara 2026.",
+      "launchDayTower": "Montando un cohete en la torre de lanzamiento.",
+      "launchDayPrep": "Preparando el cohete antes de un lanzamiento.",
       "enmiceTeam": "Ignitia en el 4.º Encuentro Mexicano de Ingeniería en Cohetería Experimental (ENMICE 2025).",
       "enmiceBooth": "Nuestro stand en ENMICE 2025.",
       "enmiceElectronics": "Equipo de electrónica en ENMICE 2025.",
@@ -544,6 +548,11 @@
       "layerBottom": "Capa de cobre inferior."
     },
     "lasc": {
+      "boothTeam": "El equipo con IGNIS 1 en nuestro stand de LASC 2026.",
+      "boothHardware": "Partes de IGNIS 1 y su computadora de vuelo en exhibición en LASC 2026.",
+      "handheld": "Con IGNIS 1 en LASC 2026.",
+      "handling": "Cargando IGNIS 1 con sus etiquetas remove-before-flight puestas.",
+      "finSignatures": "Firmas del equipo en una de las aletas de IGNIS 1.",
       "ignition": "Presionando la ignición de IGNIS 1 en LASC 2026, y el lanzamiento.",
       "avionicsBay": "Integración final de la bahía de aviónica antes del vuelo.",
       "onRail": "IGNIS 1 en el riel en LASC 2026, Brasil, con IGNIS v2.2 como computadora de vuelo principal.",

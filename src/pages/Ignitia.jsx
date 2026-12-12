@@ -49,6 +49,11 @@ export default function Ignitia() {
     { src: `${P}/lasc/rail-team.jpg`, caption: c('lasc.railTeam') },
     { src: `${P}/lasc/integration.jpg`, caption: c('lasc.integration') },
     { src: `${P}/lasc/integration-check.jpg`, caption: c('lasc.integrationCheck') },
+    { src: `${P}/lasc/booth-team.jpg`, caption: c('lasc.boothTeam') },
+    { src: `${P}/lasc/booth-hardware.jpg`, caption: c('lasc.boothHardware'), focus: 'center 85%' },
+    { src: `${P}/lasc/ignis1-handheld.jpg`, caption: c('lasc.handheld'), focus: 'center 52%' },
+    { src: `${P}/lasc/ignis1-handling.jpg`, caption: c('lasc.handling') },
+    { src: `${P}/lasc/fin-signatures.jpg`, caption: c('lasc.finSignatures'), focus: 'center 42%' },
   ]
   const enmicePhotos = [
     { src: `${P}/ignitia/enmice-team.jpg`, caption: c('ignitia.enmiceTeam') },
@@ -63,6 +68,8 @@ export default function Ignitia() {
     { src: `${P}/ignitia/launch-day-electronics.jpg`, caption: c('ignitia.launchDayElectronics') },
     { src: `${P}/ignitia/wati-ii.jpg`, caption: c('ignitia.watiII') },
     { src: `${P}/ignitia/ignis1-after-test-flight.jpg`, caption: c('ignitia.ignis1Test') },
+    { src: `${P}/ignitia/launch-day-tower.jpg`, caption: c('ignitia.launchDayTower'), focus: 'center 65%' },
+    { src: `${P}/ignitia/launch-day-prep.jpg`, caption: c('ignitia.launchDayPrep'), focus: 'center 60%' },
   ]
   const vegaPhotos = [
     { src: `${P}/vega/avionics-bay.jpg`, caption: c('vega.bay') },
@@ -74,6 +81,7 @@ export default function Ignitia() {
     { video: `${P}/vega/lab-test.mp4`, poster: `${P}/vega/lab-test-poster.jpg`, caption: c('vega.labTest') },
   ]
   const filPhotos = [
+    { src: `${P}/ignitia/fil-stand.jpg`, caption: c('ignitia.filStand'), focus: 'center 60%' },
     { src: `${P}/ignitia/fil-talk-1.jpg`, caption: c('ignitia.filTalk1'), focus: 'center 55%' },
     { src: `${P}/ignitia/fil-talk-2.jpg`, caption: c('ignitia.filTalk2'), focus: 'center 45%' },
   ]
@@ -211,9 +219,7 @@ export default function Ignitia() {
         <div style={wrap}>
           <h2 className="title-bar" style={h2}>{t('ignitia.fil.title')}</h2>
           <p style={lead}>{t('ignitia.fil.lead')}</p>
-          <div style={{ maxWidth: 760 }}>
-            <Gallery items={filPhotos} columns={2} aspect="4 / 5" />
-          </div>
+          <Gallery items={filPhotos} columns={3} aspect="4 / 5" />
         </div>
       </section>
 
@@ -238,6 +244,9 @@ export default function Ignitia() {
         <div style={wrap}>
           <h2 className="title-bar" style={h2}>{t('ignitia.history.title')}</h2>
           <p style={lead}>{t('ignitia.history.lead')}</p>
+          <div style={{ maxWidth: 360, marginBottom: 40 }}>
+            <Gallery items={[{ src: `${P}/ignitia/team-atrium.jpg`, caption: c('ignitia.teamAtrium') }]} columns={1} aspect="3 / 4" />
+          </div>
           <ol style={{ listStyle: 'none', borderTop: '1px solid var(--border)' }}>
             {timeline.map((item, i) => (
               <li key={i} className="timeline-row" style={{ display: 'grid', gridTemplateColumns: '120px 1fr', gap: 24, padding: '18px 0', borderBottom: '1px solid var(--border)' }}>

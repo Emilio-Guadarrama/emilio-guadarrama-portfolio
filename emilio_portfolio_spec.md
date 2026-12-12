@@ -333,6 +333,11 @@ Divided into clear sections, with jump links under the hero.
 - Link: github.com/LuisFLara04/VEGA-V1.3-FlightComputer. The new members are not named (no-roster rule).
 - Gallery (carousel, added 11 Dec 2026, files in `public/photos/vega/`, originals in `brand_assets/photos/vega/`): fully assembled in the avionics bay · powered on the bench · bare board top · bare board bottom (cropped so the silkscreen names are not shown) · board in the soldering holder · reflow oven · 8 s lab video with the unit hoisted on a cord (caption is a neutral description; confirm what the test was).
 
+#### Photos added 12 Dec 2026
+- Chosen by Emilio. Served from `public/photos/lasc/` and `public/photos/ignitia/`; all are in the home photo strip.
+- LASC gallery: team at the stand, IGNIS 1 parts on display, holding IGNIS 1, carrying IGNIS 1, signed fin.
+- Test flights gallery: launch tower, field preparation. FIL section: WATAKAME IA at the Tec stand. Team history: team with WATAKAME IA and IGNIS 1.
+
 #### FIL Guadalajara 2026 — added Dec 2026
 - The whole team presented everything it did to get to LASC 2026 at the Tec de Monterrey stand. Emilio, as Vice President and Electronics & Avionics Lead, presented the electronics and avionics. Two photos of him speaking (`photos/Ignitia General/FIL 2026 talk 1/2.jpg`, served from `public/photos/ignitia/fil-talk-*.jpg`). The slides are not shown.
 

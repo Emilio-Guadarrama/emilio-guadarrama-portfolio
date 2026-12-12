@@ -16,12 +16,12 @@ import RetryImg from './RetryImg'
 
 // Captions come from captions.<key> in the translation files
 const PHOTOS = [
-  { src: '/photos/lasc/ignis1-on-rail.jpg',                caption: 'captions.lasc.onRail' },
-  { src: '/photos/vega/bench-powered.jpg',                 caption: 'captions.vega.bench' },
+  { src: '/photos/lasc/booth-team.jpg',                       caption: 'captions.lasc.boothTeam' },
+  { src: '/photos/lasc/ignis1-handheld.jpg',                  caption: 'captions.lasc.handheld', focus: 'center 52%' },
   { src: '/photos/ignis/v2-bench.jpg',                     caption: 'captions.ignis.bench' },
   { src: '/photos/frc/2024-robot.jpg',                     caption: 'captions.frc.robot2024' },
   { src: '/photos/frc/2024-hermosillo-winners.jpg',        caption: 'captions.frc.winners' },
-  { src: '/photos/ignis/v2-bare-board.jpg',                caption: 'captions.ignis.bareBoard' },
+  { src: '/photos/ignitia/team-atrium.jpg',                   caption: 'captions.ignitia.teamAtrium', focus: 'center 70%' },
   { src: '/photos/lasc/avionics-bay.jpg',                  caption: 'captions.lasc.avionicsBay' },
   { src: '/photos/techo/2026-handover.jpg',                caption: 'captions.techo.handover2026' },
   { src: '/photos/lasc/integration.jpg',                   caption: 'captions.lasc.integration' },
@@ -29,15 +29,15 @@ const PHOTOS = [
   { src: '/photos/ignis/v2-reflow.jpg',                    caption: 'captions.ignis.reflow' },
   { src: '/photos/vega/avionics-bay.jpg',                  caption: 'captions.vega.bay' },
   { src: '/photos/lasc/launch-team.jpg',                   caption: 'captions.lasc.launchTeam' },
-  { src: '/photos/frc/2024-pits.jpg',                      caption: 'captions.frc.pits2024' },
-  { src: '/photos/lasc/launch-control.jpg',                caption: 'captions.lasc.launchControl' },
-  { src: '/photos/ignitia/enmice-launch-rail.jpg',         caption: 'captions.ignitia.enmiceRail' },
-  { src: '/photos/fifa/pre-match-ceremony.jpg',            caption: 'captions.fifa.ceremony' },
-  { src: '/photos/vega/holder.jpg',                        caption: 'captions.vega.holder' },
+  { src: '/photos/lasc/booth-hardware.jpg',                   caption: 'captions.lasc.boothHardware', focus: 'center 85%' },
+  { src: '/photos/lasc/fin-signatures.jpg',                   caption: 'captions.lasc.finSignatures', focus: 'center 42%' },
+  { src: '/photos/ignitia/fil-stand.jpg',                     caption: 'captions.ignitia.filStand', focus: 'center 60%' },
+  { src: '/photos/ignitia/launch-day-tower.jpg',              caption: 'captions.ignitia.launchDayTower', focus: 'center 65%' },
+  { src: '/photos/ignitia/launch-day-team.jpg',               caption: 'captions.ignitia.launchDayTeam' },
   { src: '/photos/lasc/recovery.jpg',                      caption: 'captions.lasc.recovery' },
-  { src: '/photos/frc/2025-repair.jpg',                    caption: 'captions.frc.repair2025' },
-  { src: '/photos/techo/2025-oct-roof.jpg',                caption: 'captions.techo.roofOct2025' },
-  { src: '/photos/ignitia/launch-day-integration.jpg',     caption: 'captions.ignitia.launchDayIntegration' },
+  { src: '/photos/lasc/rail-team.jpg',                        caption: 'captions.lasc.railTeam', focus: 'center 65%' },
+  { src: '/photos/ignitia/launch-day-prep.jpg',               caption: 'captions.ignitia.launchDayPrep', focus: 'center 60%' },
+  { src: '/photos/lasc/ignis1-handling.jpg',                  caption: 'captions.lasc.handling' },
   { src: '/photos/ignitia/fil-talk-1.jpg',                 caption: 'captions.ignitia.filTalk1' },
 ]
 
@@ -54,7 +54,7 @@ function wrap(x, half) {
 export default function PhotoStrip() {
   const { t } = useTranslation()
   const reduceMotion = useReducedMotion()
-  const items = PHOTOS.map((p) => ({ src: p.src, caption: t(p.caption) }))
+  const items = PHOTOS.map((p) => ({ src: p.src, focus: p.focus, caption: t(p.caption) }))
 
   const [open, setOpen] = useState(null)
   const [stopped, setStopped] = useState(false)
@@ -195,7 +195,7 @@ export default function PhotoStrip() {
                 aria-label={copy ? undefined : `${t('gallery.open')}: ${item.caption}`}
                 onClick={() => openAt(idx)}
               >
-                <RetryImg src={thumb(item.src)} alt="" loading="lazy" decoding="async" draggable="false" />
+                <RetryImg src={thumb(item.src)} style={{ objectPosition: item.focus }} alt="" loading="lazy" decoding="async" draggable="false" />
               </button>
             )
           })}
