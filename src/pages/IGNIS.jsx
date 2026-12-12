@@ -93,6 +93,17 @@ export default function IGNIS() {
     { src: `${P}/ignis/v2-layer-bottom.jpg`, caption: c('ignis.layerBottom'), label: viewLabel('layerBottom') },
     { src: `${P}/ignis/v2-schematic.jpg`, caption: c('ignis.schematic'), label: viewLabel('schematic') },
   ]
+  const sheetLabel = (k) => t(`ignis.v5.sheetLabels.${k}`)
+  const v5Schematics = [
+    { src: `${P}/ignis/v5-sch-main.jpg`, caption: c('ignis.v5Main'), label: sheetLabel('main') },
+    { src: `${P}/ignis/v5-sch-power.jpg`, caption: c('ignis.v5Power'), label: sheetLabel('power') },
+    { src: `${P}/ignis/v5-sch-rf.jpg`, caption: c('ignis.v5Rf'), label: sheetLabel('rf') },
+    { src: `${P}/ignis/v5-sch-sensors.jpg`, caption: c('ignis.v5Sensors'), label: sheetLabel('sensors') },
+    { src: `${P}/ignis/v5-sch-storage.jpg`, caption: c('ignis.v5Storage'), label: sheetLabel('storage') },
+    { src: `${P}/ignis/v5-sch-indicators.jpg`, caption: c('ignis.v5Indicators'), label: sheetLabel('indicators') },
+    { src: `${P}/ignis/v5-sch-pyros.jpg`, caption: c('ignis.v5Pyros'), label: sheetLabel('pyros') },
+    { src: `${P}/ignis/magnis-v1-schematic.jpg`, caption: c('ignis.magnis'), label: sheetLabel('ground') },
+  ]
   const flightPhotos = [
     { video: `${P}/lasc/ignition-launch-upright.mp4`, poster: `${P}/lasc/ignition-launch-poster.jpg`, caption: c('lasc.ignition') },
     { src: `${P}/lasc/avionics-bay.jpg`, caption: c('lasc.avionicsBay') },
@@ -306,6 +317,9 @@ export default function IGNIS() {
               </li>
             </ul>
           </div>
+
+          <h3 style={{ ...h3, marginTop: 56 }}>{t('ignis.v5.schematicsTitle')}</h3>
+          <Gallery items={v5Schematics} variant="carousel" stageAspect="16 / 10" mobileAspect="4 / 3" />
         </div>
       </section>
 

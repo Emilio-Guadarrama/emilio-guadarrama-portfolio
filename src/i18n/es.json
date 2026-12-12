@@ -390,6 +390,8 @@
       ]
     },
     "v5": {
+      "schematicsTitle": "Esquemáticos de v5 y estación terrena",
+      "sheetLabels": {"main": "Principal", "power": "Potencia", "rf": "RF y GPS", "sensors": "Sensores", "storage": "Memoria", "indicators": "Indicadores", "pyros": "Pyro", "ground": "Estación terrena"},
       "hardwareRows": [
         ["MCU","ESP32-S3-WROOM-1-N16R8, flash de 16 MB / PSRAM de 8 MB"],
         ["Telemetría RF","RFM95W, LoRa 915 MHz, puerto de antena SMA"],
@@ -501,6 +503,10 @@
       "inspection2025": "Hablando con los árbitros en la cancha."
     },
     "ignitia": {
+      "teamAtrium": "Integrantes del equipo con los cohetes WATAKAME IA e IGNIS 1.",
+      "filStand": "Con WATAKAME IA en el stand del Tec de Monterrey, FIL Guadalajara 2026.",
+      "launchDayTower": "Montando un cohete en la torre de lanzamiento.",
+      "launchDayPrep": "Preparando el cohete antes de un lanzamiento.",
       "enmiceTeam": "Ignitia en el 4.º Encuentro Mexicano de Ingeniería en Cohetería Experimental (ENMICE 2025).",
       "enmiceBooth": "Nuestro stand en ENMICE 2025.",
       "enmiceElectronics": "Equipo de electrónica en ENMICE 2025.",
@@ -524,6 +530,14 @@
       "labTest": "Prueba en el laboratorio con la unidad izada con un cordón."
     },
     "ignis": {
+      "v5Main": "Esquemático de IGNIS v5: ESP32-S3 y conexiones jerárquicas.",
+      "v5Power": "Esquemático de IGNIS v5: regulación de voltaje, USB-C y monitoreo de batería.",
+      "v5Rf": "Esquemático de IGNIS v5: módulo GPS y transceptor LoRa.",
+      "v5Sensors": "Esquemático de IGNIS v5: IMU, barómetro y bus I2C.",
+      "v5Storage": "Esquemático de IGNIS v5: almacenamiento microSD.",
+      "v5Indicators": "Esquemático de IGNIS v5: LEDs RGB de estado y buzzer.",
+      "v5Pyros": "Esquemático de IGNIS v5: los dos canales pirotécnicos de despliegue.",
+      "magnis": "Esquemático de MAGNIS v1: la estación terrena de las computadoras de vuelo IGNIS.",
       "board": "IGNIS v2 con sus módulos de GPS e IMU montados.",
       "silkscreen": "Serigrafía de IGNIS v2: Ignitia Rocket Lab, Pasión con Impacto.",
       "v1": "v1 en Altium. Demasiado grande para el cohete, así que se rediseñó antes de ensamblarse.",
@@ -544,6 +558,11 @@
       "layerBottom": "Capa de cobre inferior."
     },
     "lasc": {
+      "boothTeam": "El equipo con IGNIS 1 en nuestro stand de LASC 2026.",
+      "boothHardware": "Partes de IGNIS 1 y su computadora de vuelo en exhibición en LASC 2026.",
+      "handheld": "Con IGNIS 1 en LASC 2026.",
+      "handling": "Cargando IGNIS 1 con sus etiquetas remove-before-flight puestas.",
+      "finSignatures": "Firmas del equipo en una de las aletas de IGNIS 1.",
       "ignition": "Presionando la ignición de IGNIS 1 en LASC 2026, y el lanzamiento.",
       "avionicsBay": "Integración final de la bahía de aviónica antes del vuelo.",
       "onRail": "IGNIS 1 en el riel en LASC 2026, Brasil, con IGNIS v2.2 como computadora de vuelo principal.",
