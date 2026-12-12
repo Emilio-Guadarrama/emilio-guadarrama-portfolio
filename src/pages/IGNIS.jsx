@@ -78,7 +78,7 @@ export default function IGNIS() {
     { src: `${P}/ignis/v2-reflow.jpg`, caption: c('ignis.reflow') },
     { src: `${P}/ignis/v2-bare-board.jpg`, caption: c('ignis.bareBoard') },
     { video: `${P}/ignis/v2-pyro-bench-test.mp4`, poster: `${P}/ignis/v2-pyro-bench-test-poster.jpg`, caption: c('ignis.pyroBench') },
-    { video: `${P}/ignis/v2-pyro-command-test.mp4`, poster: `${P}/ignis/v2-pyro-command-test-poster.jpg`, caption: c('ignis.pyroCommand') },
+    { video: `${P}/ignis/v2-pyro-command-test-upright.mp4`, poster: `${P}/ignis/v2-pyro-command-test-poster.jpg`, caption: c('ignis.pyroCommand') },
     { src: `${P}/ignis/v2-assembled.jpg`, caption: c('ignis.assembled') },
     { src: `${P}/ignis/v2-silkscreen.jpg`, caption: c('ignis.silkscreen') },
   ]
@@ -94,7 +94,7 @@ export default function IGNIS() {
     { src: `${P}/ignis/v2-schematic.jpg`, caption: c('ignis.schematic'), label: viewLabel('schematic') },
   ]
   const flightPhotos = [
-    { video: `${P}/lasc/ignition-launch.mp4`, poster: `${P}/lasc/ignition-launch-poster.jpg`, caption: c('lasc.ignition') },
+    { video: `${P}/lasc/ignition-launch-upright.mp4`, poster: `${P}/lasc/ignition-launch-poster.jpg`, caption: c('lasc.ignition') },
     { src: `${P}/lasc/avionics-bay.jpg`, caption: c('lasc.avionicsBay') },
     { src: `${P}/lasc/ignis1-on-rail.jpg`, caption: c('lasc.onRail') },
     { video: `${P}/lasc/remove-before-flight.mp4`, poster: `${P}/lasc/remove-before-flight-poster.jpg`, caption: c('lasc.rbf') },
