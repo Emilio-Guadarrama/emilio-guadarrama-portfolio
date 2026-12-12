@@ -51,7 +51,39 @@
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <!-- Shown only while the app's script is still downloading: React replaces
+         everything in #root when it starts. Invisible for the first 600 ms; after
+         10 s it says the load is slow and offers a reload. Styles are inline so it
+         does not depend on any other file. -->
+    <div id="root">
+      <style>
+        body { margin: 0; background: #070707; }
+        .boot-load { padding: 132px 24px; max-width: 1052px; margin: 0 auto; font: 14px/1.7 'JetBrains Mono', ui-monospace, monospace; color: #8a8a8a; opacity: 0; animation: boot-in 0s 0.6s forwards; }
+        .boot-slow { margin-top: 20px; max-width: 48ch; color: #c8c8c8; visibility: hidden; animation: boot-show 0s 10s forwards; }
+        .boot-slow a { display: inline-block; margin-top: 16px; padding: 8px 16px; border: 1px solid #242424; border-radius: 4px; color: #f0f0f0; text-decoration: none; }
+        .boot-slow a:hover { border-color: #8a8a8a; }
+        .boot-slow a:focus-visible { outline: 2px solid #d8d8d8; outline-offset: 2px; }
+        .boot-slow a:active { background: #111111; }
+        @keyframes boot-in { to { opacity: 1; } }
+        @keyframes boot-show { to { visibility: visible; } }
+      </style>
+      <div class="boot-load" role="status">
+        <div id="boot-label">loading…</div>
+        <div class="boot-slow">
+          <span id="boot-slow-text">This is taking longer than usual. Your connection may be slow.</span><br />
+          <a href="" id="boot-reload">Reload page</a>
+        </div>
+      </div>
+      <script>
+        try {
+          if (localStorage.getItem('lang') === 'es') {
+            document.getElementById('boot-label').textContent = 'cargando…'
+            document.getElementById('boot-slow-text').textContent = 'Está tardando más de lo normal. Puede que tu conexión sea lenta.'
+            document.getElementById('boot-reload').textContent = 'Recargar página'
+          }
+        } catch (e) { /* storage blocked: stay in English */ }
+      </script>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
