@@ -12,6 +12,7 @@ import { AnimatePresence, useReducedMotion } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import { Lightbox } from './Gallery'
 import { thumb } from './thumb'
+import RetryImg from './RetryImg'
 
 // Captions come from captions.<key> in the translation files
 const PHOTOS = [
@@ -185,7 +186,7 @@ export default function PhotoStrip() {
                 aria-label={copy ? undefined : `${t('gallery.open')}: ${item.caption}`}
                 onClick={() => openAt(idx)}
               >
-                <img src={thumb(item.src)} alt="" loading="lazy" decoding="async" draggable="false" />
+                <RetryImg src={thumb(item.src)} alt="" loading="lazy" decoding="async" draggable="false" />
               </button>
             )
           })}
