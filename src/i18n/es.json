@@ -458,6 +458,8 @@
     "video": "Video",
     "all": "Todas las fotos",
     "play": "Reproducir video",
+    "videoFailed": "Este video no cargó.",
+    "retry": "Intentar de nuevo",
     "stripPause": "Pausar fotos",
     "stripPlay": "Reanudar fotos"
   },

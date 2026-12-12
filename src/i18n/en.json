@@ -458,6 +458,8 @@
     "video": "Video",
     "all": "All photos",
     "play": "Play video",
+    "videoFailed": "This video didn't load.",
+    "retry": "Try again",
     "stripPause": "Pause photos",
     "stripPlay": "Play photos"
   },
