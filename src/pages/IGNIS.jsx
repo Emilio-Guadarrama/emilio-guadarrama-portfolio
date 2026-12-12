@@ -250,6 +250,10 @@ export default function IGNIS() {
             ))}
           </div>
 
+          <div style={{ marginBottom: 32 }}>
+            <Link to="/projects/magnis" className="text-link">{t('ignis.flight.toMagnis')}</Link>
+          </div>
+
           <Gallery items={flightPhotos} variant="carousel" />
         </div>
       </section>
