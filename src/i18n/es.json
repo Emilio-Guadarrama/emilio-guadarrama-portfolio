@@ -390,6 +390,8 @@
       ]
     },
     "v5": {
+      "schematicsTitle": "Esquemáticos de v5 y estación terrena",
+      "sheetLabels": {"main": "Principal", "power": "Potencia", "rf": "RF y GPS", "sensors": "Sensores", "storage": "Memoria", "indicators": "Indicadores", "pyros": "Pyro", "ground": "Estación terrena"},
       "hardwareRows": [
         ["MCU","ESP32-S3-WROOM-1-N16R8, flash de 16 MB / PSRAM de 8 MB"],
         ["Telemetría RF","RFM95W, LoRa 915 MHz, puerto de antena SMA"],
@@ -528,6 +530,14 @@
       "labTest": "Prueba en el laboratorio con la unidad izada con un cordón."
     },
     "ignis": {
+      "v5Main": "Esquemático de IGNIS v5: ESP32-S3 y conexiones jerárquicas.",
+      "v5Power": "Esquemático de IGNIS v5: regulación de voltaje, USB-C y monitoreo de batería.",
+      "v5Rf": "Esquemático de IGNIS v5: módulo GPS y transceptor LoRa.",
+      "v5Sensors": "Esquemático de IGNIS v5: IMU, barómetro y bus I2C.",
+      "v5Storage": "Esquemático de IGNIS v5: almacenamiento microSD.",
+      "v5Indicators": "Esquemático de IGNIS v5: LEDs RGB de estado y buzzer.",
+      "v5Pyros": "Esquemático de IGNIS v5: los dos canales pirotécnicos de despliegue.",
+      "magnis": "Esquemático de MAGNIS v1: la estación terrena de las computadoras de vuelo IGNIS.",
       "board": "IGNIS v2 con sus módulos de GPS e IMU montados.",
       "silkscreen": "Serigrafía de IGNIS v2: Ignitia Rocket Lab, Pasión con Impacto.",
       "v1": "v1 en Altium. Demasiado grande para el cohete, así que se rediseñó antes de ensamblarse.",
