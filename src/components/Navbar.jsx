@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { motion, AnimatePresence } from 'framer-motion'
 import { focusTarget } from '../utils/focusTarget'
 import {
-  Cpu, Radio, Flame, Bot, Droplets, Home, Trophy,
+  Cpu, Radio, Rocket, Bot, Droplets, Home, Trophy,
   ChevronDown,
 } from 'lucide-react'
 
@@ -33,7 +33,7 @@ const projectLinks = [
     descKey: 'nav.desc.ignitia',
     link: '/projects/ignitia',
     amber: true,
-    Icon: Flame,
+    Icon: Rocket,
   },
   {
     name: 'FIRST Robotics, Team Daedalus',
