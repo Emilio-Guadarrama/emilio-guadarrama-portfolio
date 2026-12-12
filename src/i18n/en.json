@@ -967,7 +967,13 @@
     "wgs": "Water Growth Solutions — Emilio Guadarrama",
     "techo": "TECHO México — Emilio Guadarrama",
     "fifawc": "FIFA World Cup 2026 — Emilio Guadarrama",
-    "notFound": "Page not found — Emilio Guadarrama"
+    "notFound": "Page not found — Emilio Guadarrama",
+    "error": "Page did not load — Emilio Guadarrama"
+  },
+  "routeError": {
+    "title": "This page didn't load",
+    "desc": "Something interrupted it. That can happen when the site was updated while you had it open. Reload to try again.",
+    "reload": "Reload page"
   },
   "notFound": {
     "title": "This page doesn't exist",
