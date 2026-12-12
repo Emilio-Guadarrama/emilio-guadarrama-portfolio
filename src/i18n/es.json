@@ -457,7 +457,9 @@
     "next": "Foto siguiente",
     "video": "Video",
     "all": "Todas las fotos",
-    "play": "Reproducir video"
+    "play": "Reproducir video",
+    "stripPause": "Pausar fotos",
+    "stripPlay": "Reanudar fotos"
   },
   "captions": {
     "fifa": {
