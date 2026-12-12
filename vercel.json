@@ -11,8 +11,13 @@
       "permanent": true
     },
     {
+      "source": "/brand_assets/Emilio_Guadarrama_Electronics_Semiconductor_CV_ES.pdf",
+      "destination": "/brand_assets/Emilio_Guadarrama_Electronica_Semiconductores_CV_ES.pdf",
+      "permanent": true
+    },
+    {
       "source": "/brand_assets/Resume_Spanish.pdf",
-      "destination": "/brand_assets/Emilio_Guadarrama_Electronics_Semiconductor_CV_ES.pdf",
+      "destination": "/brand_assets/Emilio_Guadarrama_Electronica_Semiconductores_CV_ES.pdf",
       "permanent": true
     }
   ],
