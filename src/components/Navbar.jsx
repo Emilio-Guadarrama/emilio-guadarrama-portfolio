@@ -592,7 +592,7 @@ export default function Navbar() {
                   >
                     {[
                       { label: 'English', file: 'Emilio_Guadarrama_Electronics_Semiconductor_CV_EN.pdf' },
-                      { label: 'Español', file: 'Emilio_Guadarrama_Electronics_Semiconductor_CV_ES.pdf' },
+                      { label: 'Español', file: 'Emilio_Guadarrama_Electronica_Semiconductores_CV_ES.pdf' },
                     ].map(({ label, file }, i) => (
                       <a
                         key={file}
@@ -745,7 +745,7 @@ export default function Navbar() {
             CV EN <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 9, color: '#8a8a8a' }}>PDF ↗</span>
           </a>
           <a
-            href="/brand_assets/Emilio_Guadarrama_Electronics_Semiconductor_CV_ES.pdf"
+            href="/brand_assets/Emilio_Guadarrama_Electronica_Semiconductores_CV_ES.pdf"
             target="_blank" rel="noopener noreferrer"
             style={{
               flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6,
