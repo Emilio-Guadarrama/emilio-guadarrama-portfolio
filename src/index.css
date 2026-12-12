@@ -1105,13 +1105,22 @@ a:focus-visible .card-cta { color: var(--text-primary); }
 
 
 /* ── Home — project card thumbnails ────────────────────────────────── */
+/* Image beside the text on wide cards, above it on narrow ones. The query
+   reads the card's own width, so it holds in one and two column grids. */
+.project-card-slot { container-type: inline-size; }
+.project-card-body { display: flex; gap: 24px; align-items: flex-start; }
+.project-card-text { flex: 1; min-width: 0; }
 .project-thumb {
-  width: 64px; height: 64px; flex-shrink: 0;
+  width: 176px; height: 176px; flex-shrink: 0;
   object-fit: cover;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
 }
 .project-thumb.is-contain { object-fit: contain; border: 0; }
+@container (max-width: 479px) {
+  .project-card-body { flex-direction: column-reverse; align-items: stretch; gap: 20px; }
+  .project-thumb { width: 100%; height: auto; aspect-ratio: 4 / 3; }
+}
 
 /* ── MobileCollapse ────────────────────────────────────────────────── */
 .m-collapse > summary {
