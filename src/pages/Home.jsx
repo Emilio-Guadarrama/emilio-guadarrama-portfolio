@@ -206,7 +206,7 @@ export default function Home() {
         <div style={{ maxWidth: 1100, margin: '0 auto', padding: '0 24px' }}>
           <SectionHeading animate>{t('experience.title')}</SectionHeading>
           <Experience items={expItems} />
-          <a href={i18n.language === 'es' ? '/brand_assets/Emilio_Guadarrama_Electronics_Semiconductor_CV_ES.pdf' : '/brand_assets/Emilio_Guadarrama_Electronics_Semiconductor_CV_EN.pdf'}
+          <a href={i18n.language === 'es' ? '/brand_assets/Emilio_Guadarrama_Electronica_Semiconductores_CV_ES.pdf' : '/brand_assets/Emilio_Guadarrama_Electronics_Semiconductor_CV_EN.pdf'}
             target="_blank" rel="noopener noreferrer" className="text-link" style={{ marginTop: 24 }}>
             {t('experience.cvLink')}
           </a>
@@ -462,7 +462,7 @@ function CVDropdown({ label }) {
           >
             {[
               { label: 'English', file: 'Emilio_Guadarrama_Electronics_Semiconductor_CV_EN.pdf' },
-              { label: 'Español', file: 'Emilio_Guadarrama_Electronics_Semiconductor_CV_ES.pdf' },
+              { label: 'Español', file: 'Emilio_Guadarrama_Electronica_Semiconductores_CV_ES.pdf' },
             ].map(({ label: lang, file }, i) => (
               <a
                 key={file}
