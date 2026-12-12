@@ -70,7 +70,7 @@ export default function FRC() {
 
       {/* ── SEASONS ── */}
       {seasons.map((s, i) => (
-        <section key={s.year} style={{ padding: '72px 0', borderBottom: i < seasons.length - 1 ? '1px solid var(--divider)' : 'none' }}>
+        <section key={s.year} id={`season-${s.year}`} style={{ padding: '72px 0', borderBottom: i < seasons.length - 1 ? '1px solid var(--divider)' : 'none' }}>
           <div style={wrap}>
             <div className="season-head">
               <div style={{ ...mono, fontSize: 'clamp(40px, 6vw, 64px)', fontWeight: 600, color: s.featured ? 'var(--text-primary)' : 'var(--text-secondary)', letterSpacing: '-0.03em', lineHeight: 1 }}>
