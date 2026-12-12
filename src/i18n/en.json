@@ -8,9 +8,10 @@
     "downloadCV": "Download CV",
     "menu": "Menu",
     "home": "Emilio Guadarrama, home", "skip": "Skip to main content",
-    "activeProjects": "// 5 active projects",
+    "activeProjects": "// 6 active projects",
     "volunteerPrograms": "// 2 volunteering programs",
     "desc": {
+      "magnis": "Dual-antenna LoRa ground station for IGNIS",
       "ignis": "Open-source avionics, flown at LASC 2026",
       "satellite": "Mission Leader, 9th of 24 in the CanSat category",
       "ignitia": "Student rocketry team at Tec de Monterrey",
@@ -153,6 +154,7 @@
     "moreTitle": "More projects",
     "items": [
       { "key": "ignis", "name": "IGNIS Flight Computer", "tags": ["LASC 2026", "Flown"], "desc": "Open-source rocket flight computer, v1 to v5. ESP32-S3, LoRa telemetry, GNSS, IMU, barometer and two opto-isolated pyro channels. v2.2 flew at LASC 2026 as the primary flight computer.", "link": "/projects/ignis", "amber": true },
+      {"key": "magnis", "image": "/photos/magnis/3d-top.jpg", "name": "MAGNIS v1 Ground Station", "tags": ["Ground station", "LoRa"], "desc": "Ground station for IGNIS. Two LoRa receivers, one on an omni antenna and one on a hand-aimed Yagi, with microSD logging and live telemetry.", "link": "/projects/magnis", "amber": false},
       { "key": "satellite", "image": "/photos/lasc/patch-cansat.png", "imageFit": "contain", "name": "LASC 2026 CanSat", "tags": ["LASC 2026", "9th of 24"], "desc": "Mission Leader. IGNIS-derived CanSat with vibration sensing, LoRa telemetry and independent parachute recovery.", "link": "/projects/satellite", "amber": true },
       { "key": "ignitia", "image": "/photos/ignis/v2-silkscreen.jpg", "name": "Ignitia Rocket Lab", "tags": ["Rocketry"], "desc": "Tec de Monterrey student rocketry team. Vice President and lead of the 9-member electronics area.", "link": "/projects/ignitia", "amber": false },
       { "key": "frc", "image": "/photos/frc/2024-robot.jpg", "name": "FIRST Robotics, Team Daedalus", "tags": ["Robotics"], "desc": "3-year journey from technician to Mechanical Lead. Won Regional Hermosillo 2024, qualified World Championship.", "link": "/projects/frc", "amber": false },
@@ -375,6 +377,7 @@
         "colVel": "Velocity (m/s)"
       },
       "latency": "Barometric apogee-detection latency, measured on an IGNIS test flight",
+      "toMagnis": "MAGNIS v1: the dual-antenna ground station",
       "loss": "Telemetry packet loss, traced; it led to a dual-antenna ground station"
     },
     "failures": {
@@ -466,6 +469,7 @@
     "stripPlay": "Play photos"
   },
   "captions": {
+    "magnis": {"board": "Fabricated MAGNIS v1 boards, before assembly: top side and bottom silkscreen", "top3d": "Top side, 3D render from Altium Designer", "bottom3d": "Bottom side with the Ignitia silkscreen, 3D render", "layerTop": "Top layer: signals and power", "layerBottom": "Bottom layer: ground plane", "schematic": "Schematic, one sheet with a frame around each block"},
     "fifa": {
       "stadium": "At Guadalajara Stadium.",
       "ceremony": "Pre-match ceremony at Guadalajara Stadium.",
@@ -575,6 +579,99 @@
       "launchTeam": "Launch team with the rocket.",
       "railTeam": "At the launch rail."
     }
+  },
+  "magnis": {
+    "hero": {
+      "back": "← Back to Projects",
+      "title": "MAGNIS v1 Ground Station",
+      "role": "Lead designer, Ignitia Rocket Lab",
+      "intro": "The ground station for the IGNIS avionics family. It receives LoRa telemetry from the flight computer and the team CanSat on two radios at once, logs every packet to microSD and shows it live on a laptop over USB and on a phone over its own Wi-Fi.",
+      "status": "Status: PCB fabricated. Firmware is preliminary and not yet tested on hardware."
+    },
+    "antennas": {
+      "title": "Why two antennas",
+      "lead": "At LASC 2026 the logs showed 40.2% telemetry packet loss. No single antenna gives both wide coverage and long reach: gain comes from narrowing the beam. MAGNIS uses two radios and two antennas, so each one covers what the other gives up.",
+      "items": [
+        {
+          "port": "Radio 1 · J1",
+          "name": "10 dBi omnidirectional",
+          "does": "Hears the rocket in every direction around the station, with nobody aiming it. It is tilted toward the expected apogee.",
+          "cost": "It trades reach for coverage, so a weak signal far away is harder to decode."
+        },
+        {
+          "port": "Radio 2 · J3",
+          "name": "13 dBi Yagi-Uda",
+          "does": "Concentrates its gain in one direction for more reach. An operator aims it by hand using the azimuth and elevation on the dashboard.",
+          "cost": "It only helps while it points at the rocket."
+        }
+      ],
+      "stepsTitle": "What happens to each packet",
+      "steps": [
+        "Both radios listen on the same frequency and settings, so a packet usually arrives twice.",
+        "The firmware keeps one copy per sequence number, the one with the stronger signal (RSSI).",
+        "It records whether both radios, only the omni or only the Yagi received it. That count shows how much the second antenna really adds.",
+        "With a GPS fix on the rocket and the station, it computes range, azimuth and elevation to aim the Yagi.",
+        "If one radio fails at boot, the station keeps working with the other."
+      ]
+    },
+    "design": {
+      "title": "Schematic and layout",
+      "lead": "A two-layer 100 × 100 mm board drawn in Altium Designer. Signals and power run on top; the bottom layer is a ground plane with short jumpers. Each RF feed is a 50 Ω grounded coplanar line with a via fence on both sides.",
+      "repo": "MAGNIS v1 on GitHub",
+      "labels": {
+        "top3d": "3D top",
+        "bottom3d": "3D bottom",
+        "layerTop": "Top layer",
+        "layerBottom": "GND layer",
+        "schematic": "Schematic"
+      }
+    },
+    "hardware": {
+      "title": "Hardware",
+      "rows": [
+        {
+          "k": "MCU",
+          "v": "ESP32-DevKitC V4, plug-in"
+        },
+        {
+          "k": "RF",
+          "v": "2 × RFM95W, 915 MHz LoRa, 2 × SMA"
+        },
+        {
+          "k": "GNSS",
+          "v": "Adafruit Ultimate GPS, plug-in, PPS time sync"
+        },
+        {
+          "k": "Storage",
+          "v": "MicroSD socket, plus header for an external module"
+        },
+        {
+          "k": "Power",
+          "v": "USB 5 V, 3.3 V from the dev board"
+        },
+        {
+          "k": "Indicators",
+          "v": "3 × WS2812B LEDs, magnetic buzzer"
+        },
+        {
+          "k": "Expansion",
+          "v": "Push button, I2C header, 9 test points"
+        },
+        {
+          "k": "Board",
+          "v": "2 layers, 100 × 100 mm, 4 × M3"
+        }
+      ],
+      "decisionsTitle": "Built to be fixed in the field",
+      "decisions": [
+        "The ESP32 board and the GPS sit on female headers, so a failed one is replaced without soldering.",
+        "It shares the RFM95W, SMA, microSD and LED footprints and the telemetry packet with IGNIS.",
+        "Almost every part can be bought in Mexico.",
+        "The 100 × 100 mm, two-layer format keeps fabrication cheap."
+      ]
+    },
+    "toIgnis": "IGNIS Flight Computer",
+    "toIgnitia": "Ignitia Rocket Lab"
   },
   "satellite": {
     "hero": {
@@ -969,6 +1066,7 @@
     "sustainability": "Sustainability"
   },
   "seo": {
+    "magnis": "MAGNIS v1, the LoRa ground station for IGNIS: two receivers with an omni and a Yagi antenna, microSD logging and live telemetry. ESP32, 915 MHz.",
     "home": "Electronics and Semiconductor Engineering student at Tec de Monterrey. Lead designer of IGNIS, an open-source rocket flight computer flown at LASC 2026.",
     "ignis": "IGNIS, an open-source rocket flight computer for Ignitia Rocket Lab: ESP32-S3, LoRa telemetry, GNSS, IMU and two pyro channels. v2.2 flew at LASC 2026. Revision history, failure analysis and flight data.",
     "satellite": "LASC 2026 CanSat from Ignitia Rocket Lab, derived from IGNIS, with vibration sensing, LoRa telemetry and independent parachute recovery. Emilio was Mission Leader.",
@@ -980,6 +1078,7 @@
     "notFound": "This page does not exist."
   },
   "titles": {
+    "magnis": "MAGNIS v1 Ground Station — Emilio Guadarrama",
     "home": "Emilio Guadarrama — Electronics and Semiconductor Engineering",
     "ignis": "IGNIS Flight Computer — Emilio Guadarrama",
     "satellite": "LASC 2026 CanSat — Emilio Guadarrama",

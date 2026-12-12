@@ -16,6 +16,7 @@ mkdirSync(outDir, { recursive: true })
 // sits in its panel.
 const CARDS = [
   { file: 'ignis', title: 'IGNIS', sub: 'Open-source rocket flight computer', tag: 'ESP32-S3 · LoRa · GNSS · IMU', amber: true, photo: 'photos/ignis/v2-transparent.png', fit: 'contain' },
+  { file: 'magnis', title: 'MAGNIS v1', sub: 'LoRa ground station for IGNIS', tag: 'Omni + Yagi · 915 MHz · ESP32', amber: false, photo: 'photos/magnis/3d-top.jpg', fit: 'cover' },
   { file: 'satellite', title: 'LASC 2026 CanSat', sub: 'Ignitia Rocket Lab', tag: 'Mission Leader', amber: true, photo: 'photos/lasc/patch-cansat.png', fit: 'contain' },
   { file: 'ignitia', title: 'Ignitia Rocket Lab', sub: 'Student rocketry team, Tec de Monterrey', tag: 'Vice President & Electronics & Avionics Lead', amber: true, photo: 'photos/ignitia/launch-day-team.jpg', fit: 'cover' },
   { file: 'frc', title: 'FIRST Robotics', sub: 'Team Daedalus 7102', tag: 'Hermosillo Regional winners · 2024', amber: false, photo: 'photos/frc/2024-hermosillo-winners.jpg', fit: 'cover' },
