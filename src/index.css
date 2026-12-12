@@ -122,7 +122,7 @@ button {
 /* ── Global form styles ────────────────────────────────────────────── */
 input::placeholder,
 textarea::placeholder {
-  color: #6e6e6e;
+  color: var(--text-muted);
   font-family: var(--font-mono);
 }
 
@@ -476,6 +476,20 @@ textarea::placeholder {
 
 /* Moving photo strip on the home page (PhotoStrip.jsx) */
 .photo-strip { padding: 40px 0; border-bottom: 1px solid var(--divider); overflow: clip; }
+.photo-strip-controls { max-width: 1100px; margin: 0 auto 16px; padding: 0 24px; display: flex; justify-content: flex-end; }
+.photo-strip-toggle {
+  padding: 6px 12px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  cursor: pointer;
+}
+.photo-strip-toggle:hover { border-color: var(--text-muted); color: var(--text-primary); }
+.photo-strip-toggle:focus-visible { outline: 2px solid var(--accent-white); outline-offset: 2px; }
+.photo-strip-toggle:active { background: var(--card); border-color: var(--text-secondary); }
 .photo-strip-rail { cursor: grab; user-select: none; touch-action: pan-y; }
 .photo-strip-rail.is-dragging { cursor: grabbing; }
 .photo-strip-track { display: flex; gap: 8px; width: max-content; will-change: transform; }
