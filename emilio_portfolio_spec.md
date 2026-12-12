@@ -335,6 +335,8 @@ Divided into clear sections, with jump links under the hero.
 
 #### Photos added 12 Dec 2026
 - Chosen by Emilio. Served from `public/photos/lasc/` and `public/photos/ignitia/`; all are in the home photo strip.
+- Home strip: `lasc/integration` removed; added the v2.2 main, v5 power, v5 pyro and MAGNIS v1 schematics.
+- IGNIS page, v5 section: all seven v5 schematic sheets plus the MAGNIS v1 ground station sheet (rendered from the `IGNIS-v5-FlightComputer` and `MAGNIS-v1-GroundStation` repos).
 - LASC gallery: team at the stand, IGNIS 1 parts on display, holding IGNIS 1, carrying IGNIS 1, signed fin.
 - Test flights gallery: launch tower, field preparation. FIL section: WATAKAME IA at the Tec stand. Team history: team with WATAKAME IA and IGNIS 1.
 

@@ -390,6 +390,8 @@
       ]
     },
     "v5": {
+      "schematicsTitle": "v5 and ground station schematics",
+      "sheetLabels": {"main": "Main", "power": "Power", "rf": "RF and GPS", "sensors": "Sensors", "storage": "Storage", "indicators": "Indicators", "pyros": "Pyro", "ground": "Ground station"},
       "hardwareRows": [
         ["MCU","ESP32-S3-WROOM-1-N16R8, 16 MB flash / 8 MB PSRAM"],
         ["RF telemetry","RFM95W, 915 MHz LoRa, SMA antenna port"],
@@ -528,6 +530,14 @@
       "labTest": "Lab test with the unit hoisted on a cord."
     },
     "ignis": {
+      "v5Main": "IGNIS v5 schematic: ESP32-S3 and hierarchical connections.",
+      "v5Power": "IGNIS v5 schematic: power regulation, USB-C and battery monitoring.",
+      "v5Rf": "IGNIS v5 schematic: GPS module and LoRa transceiver.",
+      "v5Sensors": "IGNIS v5 schematic: IMU, barometer and I2C bus.",
+      "v5Storage": "IGNIS v5 schematic: microSD storage.",
+      "v5Indicators": "IGNIS v5 schematic: RGB status LEDs and buzzer.",
+      "v5Pyros": "IGNIS v5 schematic: the two pyrotechnic deployment channels.",
+      "magnis": "MAGNIS v1 schematic: the ground station for the IGNIS flight computers.",
       "board": "IGNIS v2 with its GPS and IMU modules mounted.",
       "silkscreen": "IGNIS v2 silkscreen: Ignitia Rocket Lab, Pasión con Impacto.",
       "v1": "v1 in Altium. Too large for the rocket, so it was redesigned before assembly.",
