@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ROUTES, SITE_URL } from '../seo/routes'
+import { ROUTES, SITE_URL, DEFAULT_IMAGE } from '../seo/routes'
 
 function setContent(selector, value) {
   document.head.querySelector(selector)?.setAttribute('content', value)
@@ -30,7 +30,7 @@ function setCanonical(href) {
 }
 
 /* Keeps the head in step with the current route and language: description,
- * canonical URL, Open Graph and Twitter text. The title itself is set by each
+ * canonical URL, Open Graph and Twitter text and share image. The title itself is set by each
  * page through usePageTitle. Unknown URLs are marked noindex and lose their
  * canonical so they never point search engines at the homepage. */
 export default function RouteMeta() {
@@ -53,6 +53,10 @@ export default function RouteMeta() {
     setContent('meta[name="twitter:title"]', title)
     setContent('meta[name="twitter:description"]', description)
     if (url) setContent('meta[property="og:url"]', url)
+    const image = SITE_URL + (route ? route.image : DEFAULT_IMAGE)
+    setContent('meta[property="og:image"]', image)
+    setContent('meta[name="twitter:image"]', image)
+    setContent('meta[property="og:image:alt"]', route ? title : 'Emilio Guadarrama')
   }, [pathname, t, i18n.language])
 
   return null
