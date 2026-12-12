@@ -372,21 +372,23 @@ function ProjectCard({ project, cta, layout }) {
     )
   }
   return (
-    <motion.div variants={staggerItem}>
+    <motion.div variants={staggerItem} className="project-card-slot">
       <Link to={project.link} className="project-card">
-        <div style={{ display: 'flex', gap: 12, justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 14, minHeight: 64 }}>
-          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-            {project.tags?.map((tag) => <Tag key={tag} amber={project.amber}>{tag}</Tag>)}
+        <div className="project-card-body">
+          <div className="project-card-text">
+            <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 20 }}>
+              {project.tags?.map((tag) => <Tag key={tag} amber={project.amber}>{tag}</Tag>)}
+            </div>
+            <h3 style={{ fontSize: 17, fontWeight: 600, color: '#f0f0f0', marginBottom: 10, letterSpacing: '-0.01em', lineHeight: 1.3 }}>
+              {project.name}
+            </h3>
+            <p style={{ fontSize: 14, color: '#c8c8c8', lineHeight: 1.65, marginBottom: 16 }}>{project.desc}</p>
+            <div className="card-cta">{cta}</div>
           </div>
           {project.image && (
             <img src={thumb(project.image)} alt="" loading="lazy" className={`project-thumb${project.imageFit === 'contain' ? ' is-contain' : ''}`} />
           )}
         </div>
-        <h3 style={{ fontSize: 17, fontWeight: 600, color: '#f0f0f0', marginBottom: 10, letterSpacing: '-0.01em', lineHeight: 1.3 }}>
-          {project.name}
-        </h3>
-        <p style={{ fontSize: 14, color: '#c8c8c8', lineHeight: 1.65, marginBottom: 16 }}>{project.desc}</p>
-        <div className="card-cta">{cta}</div>
       </Link>
     </motion.div>
   )
