@@ -979,8 +979,16 @@
   },
   "notFound": {
     "title": "Esta página no existe",
-    "desc": "El enlace puede ser antiguo o tener un error. Regresa al inicio o ve directo a la computadora de vuelo IGNIS.",
+    "desc": "El enlace puede ser antiguo o tener un error. Aquí están todas las páginas del sitio.",
+    "suggest": "¿Quisiste decir",
     "home": "← Inicio",
-    "ignis": "IGNIS Flight Computer"
+    "homeName": "Inicio",
+    "terminalTitle": "// BÚSQUEDA DE PÁGINA — SIN RESULTADO",
+    "error": "404: página no encontrada",
+    "listLabel": "Todas las páginas"
+  },
+  "loading": {
+    "label": "cargando",
+    "slow": "Está tardando más de lo normal. Puede que tu conexión sea lenta. Puedes esperar o recargar la página."
   }
 }

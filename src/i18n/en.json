@@ -979,8 +979,16 @@
   },
   "notFound": {
     "title": "This page doesn't exist",
-    "desc": "The link may be old or mistyped. Head back to the home page, or go straight to the IGNIS flight computer.",
+    "desc": "The link may be old or mistyped. Every page on this site is listed here.",
+    "suggest": "Did you mean",
     "home": "← Home",
-    "ignis": "IGNIS Flight Computer"
+    "homeName": "Home",
+    "terminalTitle": "// PAGE LOOKUP — NO MATCH",
+    "error": "404: page not found",
+    "listLabel": "All pages"
+  },
+  "loading": {
+    "label": "loading",
+    "slow": "This is taking longer than usual. Your connection may be slow. You can keep waiting or reload the page."
   }
 }
