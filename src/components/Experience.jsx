@@ -42,7 +42,7 @@ export default function Experience({ items }) {
         <motion.article key={org.org} variants={staggerItem} className="exp-org">
           <header className="exp-org-head">
             {org.logo ? (
-              <img src={org.logo} alt="" className="exp-logo" />
+              <img src={org.logo} alt="" loading="lazy" className="exp-logo" />
             ) : (
               <span className="exp-logo exp-logo-text" aria-hidden="true">{org.mark}</span>
             )}
