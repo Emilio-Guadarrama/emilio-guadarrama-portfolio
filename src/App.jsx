@@ -16,6 +16,7 @@ const MAGNIS    = lazy(() => import('./pages/MAGNIS'))
 const Satellite = lazy(() => import('./pages/Satellite'))
 const Ignitia   = lazy(() => import('./pages/Ignitia'))
 const FRC       = lazy(() => import('./pages/FRC'))
+const Radar     = lazy(() => import('./pages/Radar'))
 const WGS       = lazy(() => import('./pages/WGS'))
 const TECHO     = lazy(() => import('./pages/TECHO'))
 const FIFAWC    = lazy(() => import('./pages/FIFAWC'))
@@ -64,6 +65,7 @@ export default function App() {
             <Route path="/projects/satellite"  element={<Satellite />} />
             <Route path="/projects/ignitia"    element={<Ignitia />} />
             <Route path="/projects/frc"        element={<FRC />} />
+            <Route path="/projects/radar"       element={<Radar />} />
             <Route path="/projects/wgs"        element={<WGS />} />
             <Route path="/volunteering/techo"    element={<TECHO />} />
             <Route path="/volunteering/fifa-wc"  element={<FIFAWC />} />

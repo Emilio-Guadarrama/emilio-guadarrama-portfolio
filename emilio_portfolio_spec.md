@@ -312,6 +312,18 @@ Source: github.com/Emilio-Guadarrama/MAGNIS-v1-GroundStation (README, schematic,
 
 ---
 
+### 6.3c SPECULA-1 FMCW Radar `/projects/radar`
+
+Source: github.com/Emilio-Guadarrama/fmcw-radar-5g8 (README, charter, decisions, requirements, simulation).
+
+- Listed on Home and in the menu directly above Water Growth Solutions.
+- Learning project, in design: no hardware built; every number is a target or a simulation result. Gate 0 pending approval.
+- 5.8 GHz FMCW: ADF4159 PLL + VCO, ESP32-S3 capture, Python range processing. Radiated design case 5.730-5.845 GHz.
+- Nothing is transmitted; first tests use cables and a dummy load.
+- Media (`public/photos/radar/`): two screenshots of the live display (simulated data) and the three Gate 0 simulation plots, re-drawn in the site colors from the same code and seed.
+
+---
+
 ### 6.4 Ignitia Rocket Lab `/projects/ignitia`
 
 Divided into clear sections, with jump links under the hero.
