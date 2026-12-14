@@ -1,6 +1,11 @@
 {
   "redirects": [
     {
+      "source": "/in",
+      "destination": "https://www.linkedin.com/in/emilioguadarrama/",
+      "permanent": false
+    },
+    {
       "source": "/cv",
       "destination": "/brand_assets/Emilio_Guadarrama_Electronics_Semiconductor_CV_EN.pdf",
       "permanent": false
