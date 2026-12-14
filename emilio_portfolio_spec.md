@@ -367,6 +367,10 @@ Divided into clear sections, with jump links under the hero.
 - LASC gallery: team at the stand, IGNIS 1 parts on display, holding IGNIS 1, carrying IGNIS 1, signed fin.
 - Test flights gallery: launch tower, field preparation. FIL section: WATAKAME IA at the Tec stand. Team history: team with WATAKAME IA and IGNIS 1.
 
+#### Photos from the team's GitHub, added 14 Dec 2026
+- Source: `Ignitia-Rocket-Lab/.github` → `profile/assets/`. Originals copied to `brand_assets/photos/Ignitia General/GitHub org/`. Not in the home photo strip.
+- LASC: rocket on the launch rail. ENMICE: team in the field, WIRIKUTA test bench. Test flights: WATI II on the rail. FIL: team members at the stand. Team history: 2022, 2023 and 2024 team photos, captioned by year only (the event of each is not confirmed).
+
 #### FIL Guadalajara 2026 — added Dec 2026
 - The whole team presented everything it did to get to LASC 2026 at the Tec de Monterrey stand. Emilio, as Vice President and Electronics & Avionics Lead, presented the electronics and avionics. Two photos of him speaking (`photos/Ignitia General/FIL 2026 talk 1/2.jpg`, served from `public/photos/ignitia/fil-talk-*.jpg`). The slides are not shown.
 
