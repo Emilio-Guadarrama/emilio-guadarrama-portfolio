@@ -227,6 +227,17 @@ export default function Navbar() {
 
   const isHome = location.pathname === '/'
 
+  // The home hero has its own Download CV button, so the header one stays
+  // hidden while that button is on screen.
+  const [heroCvVisible, setHeroCvVisible] = useState(true)
+  useEffect(() => {
+    const el = isHome && document.getElementById('hero-cv')
+    if (!el) return
+    const io = new IntersectionObserver(([e]) => setHeroCvVisible(e.isIntersecting), { rootMargin: '-60px 0px 0px 0px' })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [isHome])
+
   // While the mobile menu is open: lock scrolling, make the page behind it
   // inert (the header stays usable), start focus on the first item and close
   // on Escape. On close, focus returns to the menu button.
@@ -522,27 +533,9 @@ export default function Navbar() {
             className="navbar-desktop"
             style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}
           >
-            <button
-              onClick={toggleLang}
-              style={{
-                background: 'none',
-                border: '1px solid #242424',
-                padding: '5px 10px',
-                fontFamily: "'JetBrains Mono', monospace",
-                fontSize: 11, fontWeight: 500, letterSpacing: '0.08em',
-                color: '#8a8a8a', cursor: 'pointer',
-                transition: 'border-color 0.15s ease, color 0.15s ease',
-                borderRadius: 'var(--radius-sm)',
-              }}
-              onMouseEnter={(e) => { e.currentTarget.style.borderColor = '#3a3a3a'; e.currentTarget.style.color = '#c8c8c8' }}
-              onMouseLeave={(e) => { e.currentTarget.style.borderColor = '#242424'; e.currentTarget.style.color = '#8a8a8a' }}
-            >
-              {i18n.language === 'en' ? 'EN' : 'ES'}
-            </button>
-
             {/* CV dropdown */}
             <div
-              style={{ position: 'relative' }}
+              style={{ position: 'relative', visibility: isHome && heroCvVisible ? 'hidden' : 'visible' }}
               onMouseEnter={openCvDrop}
               onMouseLeave={closeCvDrop}
               {...kbdMenu(setCvDropOpen)}
@@ -631,6 +624,24 @@ export default function Navbar() {
                 )}
               </AnimatePresence>
             </div>
+
+            <button
+              onClick={toggleLang}
+              style={{
+                background: 'none',
+                border: '1px solid #242424',
+                padding: '5px 10px',
+                fontFamily: "'JetBrains Mono', monospace",
+                fontSize: 11, fontWeight: 500, letterSpacing: '0.08em',
+                color: '#8a8a8a', cursor: 'pointer',
+                transition: 'border-color 0.15s ease, color 0.15s ease',
+                borderRadius: 'var(--radius-sm)',
+              }}
+              onMouseEnter={(e) => { e.currentTarget.style.borderColor = '#3a3a3a'; e.currentTarget.style.color = '#c8c8c8' }}
+              onMouseLeave={(e) => { e.currentTarget.style.borderColor = '#242424'; e.currentTarget.style.color = '#8a8a8a' }}
+            >
+              {i18n.language === 'en' ? 'EN' : 'ES'}
+            </button>
           </div>
 
           {/* ── Mobile hamburger */}

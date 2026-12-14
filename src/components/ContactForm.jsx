@@ -111,7 +111,7 @@ export default function ContactForm() {
 
         {/* Header */}
         <Reveal y={10}>
-          <h2 className="section-heading title-bar" style={{ marginBottom: 48 }}>
+          <h2 className="section-heading" style={{ marginBottom: 48 }}>
             {t('contact.getInTouch')}
           </h2>
         </Reveal>
@@ -343,15 +343,8 @@ function ContactInfoRow({ Icon, label, href, isLast }) {
       padding: '20px 0',
       borderBottom: isLast ? 'none' : '1px solid #1a1a1a',
     }}>
-      <div style={{
-        width: 36, height: 36, flexShrink: 0,
-        display: 'flex', alignItems: 'center', justifyContent: 'center',
-        border: `1px solid ${hovered ? '#2a2a2a' : '#242424'}`,
-        background: '#111111',
-        transition: 'border-color 0.15s ease',
-        borderRadius: 'var(--radius-sm)',
-      }}>
-        <Icon size={15} color={hovered ? '#c8c8c8' : '#8a8a8a'} strokeWidth={1.75} />
+      <div style={{ width: 16, flexShrink: 0, display: 'flex', justifyContent: 'center' }}>
+        <Icon size={16} color={hovered ? '#c8c8c8' : '#8a8a8a'} strokeWidth={1.75} />
       </div>
       <span style={{
         fontFamily: "'JetBrains Mono', monospace",
