@@ -819,14 +819,37 @@ textarea::placeholder {
 .ext-link:hover { color: var(--text-primary); border-color: var(--text-muted); }
 .ext-link:active { border-color: var(--text-secondary); }
 
-/* Ignitia: phones keep only the website at the top; the social links wait
-   at the end of the page */
-.ign-social-top { display: contents; }
-.ign-social-end { display: none; }
-@media (max-width: 760px) {
-  .ign-social-top { display: none; }
-  .ign-social-end { display: flex; flex-wrap: wrap; gap: 12px; padding: 32px 24px 40px; }
+/* Ignitia: the website plus the social accounts as icons, on one line */
+.ign-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.ign-links .ext-link { min-height: 44px; }
+.ign-links .ign-icon-link { width: 44px; justify-content: center; padding: 0; }
+.ign-links .ext-link:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 2px; }
+
+/* ── Section bar (Ignitia): one line under the navbar ──────────────── */
+.section-nav {
+  position: sticky; top: 60px; z-index: 90;
+  background: var(--bg); border-bottom: 1px solid var(--divider);
 }
+.section-nav ul {
+  position: relative; display: flex; gap: 28px; list-style: none;
+  max-width: 1100px; margin: 0 auto; padding: 0 24px;
+  overflow-x: auto; scrollbar-width: none;
+}
+.section-nav ul::-webkit-scrollbar { display: none; }
+.section-nav li { flex-shrink: 0; }
+.section-nav a {
+  display: flex; align-items: center; height: 44px;
+  font-family: var(--font-mono); font-size: 12px; white-space: nowrap;
+  color: var(--text-muted);
+  border-bottom: 1px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.section-nav a:hover { color: var(--text-primary); }
+.section-nav a:focus-visible { outline: 2px solid var(--text-primary); outline-offset: -2px; }
+.section-nav a:active { color: var(--text-secondary); }
+.section-nav a[aria-current] { color: var(--text-primary); border-bottom-color: var(--text-primary); }
+/* Jumps land below both the navbar and the section bar */
+.ign-page section[id] { scroll-margin-top: 105px; }
 
 /* ── Satellite ─────────────────────────────────────────────────────── */
 .sat-result { display: flex; align-items: flex-end; gap: 24px; flex-wrap: wrap; padding-top: 32px; border-top: 1px solid var(--border); }

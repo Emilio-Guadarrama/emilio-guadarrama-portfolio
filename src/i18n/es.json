@@ -942,6 +942,15 @@
     "roleLabel": "Mi rol",
     "role": "Vicepresidente y Líder de Electrónica y Aviónica de un equipo de 30 integrantes. Lidero el área de electrónica y aviónica de 9 integrantes y capacito a los nuevos integrantes en diseño y ensamble de computadoras de vuelo.",
     "sectionsLabel": "Secciones",
+    "nav": {
+      "lasc": "LASC 2026",
+      "enmice": "ENMICE 2025",
+      "flights": "Vuelos de prueba",
+      "newgen": "Nueva generación",
+      "fil": "FIL 2026",
+      "other": "Otras",
+      "history": "Historia"
+    },
     "lasc": {
       "title": "LASC 2026, Brasil",
       "lead": "En el Latin American Space Challenge 2026 el equipo voló IGNIS 1 en la categoría de 1 km del Rocket Challenge, con IGNIS v2.2 como computadora de vuelo principal, y participó con un CanSat en el Satellite Challenge.",
