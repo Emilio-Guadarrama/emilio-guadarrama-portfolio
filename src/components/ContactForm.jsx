@@ -65,6 +65,7 @@ export default function ContactForm() {
   const [form,   setForm]   = useState({ name: '', email: '', message: '' })
   const [status, setStatus] = useState('idle') // idle | sending | sent | error
   const [focused, setFocused] = useState(null)
+  const [open, setOpen] = useState(false) // phones only: the form starts closed
   const refocusName = useRef(false) // set by "New message"
 
   const handleChange = (e) => {
@@ -127,7 +128,19 @@ export default function ContactForm() {
           className="contact-form-grid"
         >
 
+          {/* Phones: the contact links show at once, the form opens on request */}
+          <button
+            type="button"
+            className="hero-btn hero-btn-secondary contact-toggle"
+            aria-expanded={open}
+            aria-controls="contact-panel"
+            onClick={() => setOpen((o) => !o)}
+          >
+            {t(open ? 'contact.closeForm' : 'contact.openForm')}
+          </button>
+
           {/* ── Left: Terminal form panel */}
+          <div id="contact-panel" className={`contact-panel${open ? ' is-open' : ''}`}>
           <Reveal>
             <div style={{
               border: '1px solid #242424',
@@ -311,6 +324,7 @@ export default function ContactForm() {
               </AnimatePresence>
             </div>
           </Reveal>
+          </div>
 
           {/* ── Right: Contact info */}
           <Reveal delay={0.12}>

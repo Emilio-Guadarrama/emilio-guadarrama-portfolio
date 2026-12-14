@@ -321,7 +321,7 @@ export default function Home() {
                     {Array.isArray(languages) && languages.map((lang, i) => (
                       <div key={i} className="lang-row">
                         {/* Row: code+name | level */}
-                        <div style={{
+                        <div className="lang-head" style={{
                           display: 'flex',
                           justifyContent: 'space-between',
                           alignItems: 'baseline',
@@ -335,8 +335,8 @@ export default function Home() {
                           </span>
                         </div>
 
-                        {/* Progress bar */}
-                        <div style={{
+                        {/* Progress bar (not on phones) */}
+                        <div className="lang-bar" style={{
                           height: 2,
                           background: '#1a1a1a',
                           position: 'relative',

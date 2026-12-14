@@ -150,7 +150,7 @@ Technical font:   JetBrains Mono
 > Each role may show one photo (desktop only). Phones show each role's last two bullets. TECMUN was removed (not relevant to engineering).
 > Technical Skills is a compact list: one row per group with the skills as chips.
 > Home order: hero, stats, IGNIS, Technical Skills, More projects, Experience (changed Dec 2026 so phones reach the skills sooner).
-> Phones: More projects entries are a small photo beside the name; Certifications and academics starts collapsed.
+> Phones: More projects entries are a small photo beside the name; Certifications and academics starts collapsed. Languages have no level bars. The contact form opens from a "Send a message" button, with the contact links showing.
 
 #### Featured Projects Grid
 | Project | Tag | Link |
