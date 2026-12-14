@@ -85,7 +85,7 @@ export default function Home() {
 
             <motion.ul initial="hidden" animate="visible" variants={fadeUp} custom={6} className="hero-links">
               <li>
-                <a href="mailto:emilio.guadarrama@outlook.com" className="hero-link">
+                <a href="mailto:emilio@emilioguadarrama.com" className="hero-link">
                   <EmailIcon /> {t('hero.email')}
                 </a>
               </li>

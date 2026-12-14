@@ -22,8 +22,8 @@ const ENDPOINT     = `https://formspree.io/f/${FORMSPREE_ID}`
 const contactInfo = [
   {
     Icon: Mail,
-    label: 'emilio.guadarrama@outlook.com',
-    href: 'mailto:emilio.guadarrama@outlook.com',
+    label: 'emilio@emilioguadarrama.com',
+    href: 'mailto:emilio@emilioguadarrama.com',
   },
   {
     Icon: LinkedInIcon,
@@ -178,7 +178,7 @@ export default function ContactForm() {
                     }}>
                       <div style={{ color: '#8a8a8a' }}>$ transmit --status</div>
                       <div>{t('contact.terminal.received')}</div>
-                      <div>{t('contact.terminal.routing', { email: 'emilio.guadarrama@outlook.com' })}</div>
+                      <div>{t('contact.terminal.routing', { email: 'emilio@emilioguadarrama.com' })}</div>
                       <div style={{ marginTop: 16, color: '#d8d8d8' }}>
                         {t('contact.terminal.sent')} <Cursor />
                       </div>

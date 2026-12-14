@@ -50,7 +50,7 @@ export default function Footer() {
         {/* Center: social links */}
         <div className="footer-icons" style={{ display: 'flex', gap: 4, alignItems: 'center', margin: '0 -12px' }}>
           <a
-            href="mailto:emilio.guadarrama@outlook.com"
+            href="mailto:emilio@emilioguadarrama.com"
             aria-label={t('footer.email')}
             style={{
               display: 'flex',
