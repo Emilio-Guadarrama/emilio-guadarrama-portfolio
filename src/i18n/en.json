@@ -168,8 +168,7 @@
         "desc": "A 5.8 GHz radar that measures distance, built to learn how radar works. In design: simulation and a live display, no hardware yet.",
         "link": "/projects/radar",
         "amber": false
-      },
-      { "key": "wgs", "name": "Water Growth Solutions", "desc": "Automated vertical irrigation with Arduino, sensors, pumps and solar power. Electronics, firmware and web interface.", "link": "/projects/wgs", "amber": false }
+      }
     ]
   },
   "featured": {
