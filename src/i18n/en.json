@@ -8,9 +8,10 @@
     "downloadCV": "Download CV",
     "menu": "Menu",
     "home": "Emilio Guadarrama, home", "skip": "Skip to main content",
-    "activeProjects": "// 6 active projects",
+    "activeProjects": "// 7 active projects",
     "volunteerPrograms": "// 2 volunteering programs",
     "desc": {
+      "radar": "5.8 GHz FMCW radar, in design",
       "magnis": "Dual-antenna LoRa ground station for IGNIS",
       "ignis": "Open-source avionics, flown at LASC 2026",
       "satellite": "Mission Leader, 9th of 24 in the CanSat category",
@@ -159,8 +160,15 @@
       {"key": "magnis", "image": "/photos/magnis/3d-top.jpg", "name": "MAGNIS v1 Ground Station", "desc": "Ground station for IGNIS. Two LoRa receivers, one on an omni antenna and one on a hand-aimed Yagi, with microSD logging and live telemetry.", "link": "/projects/magnis", "amber": false},
       { "key": "satellite", "image": "/photos/lasc/patch-cansat.png", "imageFit": "contain", "name": "LASC 2026 CanSat", "desc": "Mission Leader, 9th of 24 in the CanSat category at LASC 2026. IGNIS-derived CanSat with vibration sensing, LoRa telemetry and independent parachute recovery.", "link": "/projects/satellite", "amber": true },
       { "key": "vega", "image": "/photos/vega/avionics-bay.jpg", "name": "VEGA v1.3", "desc": "Simplified flight computer designed by Ignitia's new members, with me as their mentor. The design is theirs.", "link": "/projects/ignitia#newgen", "amber": false },
-      { "key": "ignitia", "image": "/photos/ignitia/launch-day-team.jpg", "name": "Ignitia Rocket Lab", "desc": "Tec de Monterrey student rocketry team. Vice President and lead of the 9-member electronics & avionics area.", "link": "/projects/ignitia", "amber": false },
+      { "key": "ignitia", "image": "/photos/ignitia/team-atrium-card.jpg", "name": "Ignitia Rocket Lab", "desc": "Tec de Monterrey student rocketry team. Vice President and lead of the 9-member electronics & avionics area.", "link": "/projects/ignitia", "amber": false },
       { "key": "frc", "image": "/photos/frc/2024-hermosillo-winners.jpg", "name": "FIRST Robotics, Team Daedalus", "desc": "Three seasons, from technician to Mechanical Lead. Won the 2024 Hermosillo Regional and qualified for the World Championship.", "link": "/projects/frc", "amber": false },
+      {
+        "key": "radar",
+        "name": "SPECULA-1 FMCW Radar",
+        "desc": "A 5.8 GHz radar that measures distance, built to learn how radar works. In design: simulation and a live display, no hardware yet.",
+        "link": "/projects/radar",
+        "amber": false
+      },
       { "key": "wgs", "name": "Water Growth Solutions", "desc": "Automated vertical irrigation with Arduino, sensors, pumps and solar power. Electronics, firmware and web interface.", "link": "/projects/wgs", "amber": false }
     ]
   },
@@ -470,7 +478,198 @@
     "stripPause": "Pause photos",
     "stripPlay": "Play photos"
   },
+  "radar": {
+    "hero": {
+      "back": "← Back to Projects",
+      "title": "SPECULA-1 FMCW Radar",
+      "role": "Project lead, with Sofia Pacheco · a learning project",
+      "intro": "A small, low-cost 5.8 GHz radar that measures how far away things are. We are building it to learn how radar works, and documenting it so others can learn too.",
+      "status": "Status: simulation and display software. No hardware is built, and every number here is a target or a simulation result."
+    },
+    "labels": {
+      "radarView": "Radar",
+      "graphsView": "Graphs",
+      "chirp": "Chirp",
+      "fft": "Range",
+      "twoTargets": "Two targets"
+    },
+    "chain": {
+      "title": "How it measures distance",
+      "lead": "The radar transmits all the time while its frequency rises in a straight line, one chirp per millisecond. By the time an echo returns, the transmitter is already higher in frequency. That difference, the beat, grows with distance: about 23 kHz at 30 m, slow enough for a small microcontroller to record.",
+      "stages": [
+        {
+          "name": "Make the chirp",
+          "blocks": [
+            {
+              "part": "PLL ADF4159",
+              "does": "Keeps the frequency ramp straight"
+            },
+            {
+              "part": "VCO HMC431",
+              "does": "Generates the 5.8 GHz wave"
+            },
+            {
+              "part": "Splitter",
+              "does": "Feeds the antenna and keeps a copy"
+            },
+            {
+              "part": "TX antenna",
+              "does": "Sends the wave"
+            }
+          ]
+        },
+        {
+          "name": "Catch the echo",
+          "blocks": [
+            {
+              "part": "RX antenna",
+              "does": "Picks up the reflection"
+            },
+            {
+              "part": "LNA HMC717",
+              "does": "Amplifies it with little added noise"
+            },
+            {
+              "part": "Mixer HMC219",
+              "does": "Subtracts it from the copy: the beat"
+            },
+            {
+              "part": "Baseband amp",
+              "does": "Raises the beat and filters it"
+            }
+          ]
+        },
+        {
+          "name": "Calculate the range",
+          "blocks": [
+            {
+              "part": "ADC",
+              "does": "Samples the beat signal"
+            },
+            {
+              "part": "ESP32-S3",
+              "does": "Sends the samples over USB"
+            },
+            {
+              "part": "Python FFT",
+              "does": "Turns frequency into distance"
+            },
+            {
+              "part": "Live display",
+              "does": "Shows the targets"
+            }
+          ]
+        }
+      ]
+    },
+    "sim": {
+      "title": "Simulation results",
+      "lead": "These come from the project’s baseband model with an ideal chirp. They show what the math allows, not what the board will do: leakage, clutter and antennas are not modelled."
+    },
+    "targets": {
+      "title": "Design targets",
+      "lead": "What the finished radar has to do. None of these has been shown on hardware yet.",
+      "goalsTitle": "Targets",
+      "goals": [
+        {
+          "k": "Sweep",
+          "v": "5.730–5.845 GHz (115 MHz)"
+        },
+        {
+          "k": "Range",
+          "v": "3 m to about 30 m"
+        },
+        {
+          "k": "Accuracy",
+          "v": "0.20 m or better in 95 % of trials, at 20 dB SNR or more"
+        },
+        {
+          "k": "Two targets",
+          "v": "Shown separately at 2.5 m spacing or less"
+        },
+        {
+          "k": "Update rate",
+          "v": "10 Hz or more, latency 200 ms or less"
+        },
+        {
+          "k": "Parts cost",
+          "v": "About US$134 per board (estimate)"
+        }
+      ],
+      "partsTitle": "Planned parts",
+      "parts": [
+        {
+          "k": "PLL",
+          "v": "ADF4159"
+        },
+        {
+          "k": "VCO",
+          "v": "HMC431LP4E (candidate)"
+        },
+        {
+          "k": "LNA",
+          "v": "HMC717ALP3E"
+        },
+        {
+          "k": "Mixer",
+          "v": "HMC219BMS8GE"
+        },
+        {
+          "k": "ADC",
+          "v": "ADS8860, 16-bit"
+        },
+        {
+          "k": "MCU",
+          "v": "ESP32-S3"
+        }
+      ]
+    },
+    "gates": {
+      "title": "Where it stands",
+      "lead": "The work moves through seven approval gates. Each one is reviewed before the next starts.",
+      "items": [
+        {
+          "name": "Specification and requirements",
+          "state": "In review"
+        },
+        {
+          "name": "Simulation proves the chirp and processing",
+          "state": ""
+        },
+        {
+          "name": "Architecture, parts list and design tool",
+          "state": ""
+        },
+        {
+          "name": "Schematic review",
+          "state": ""
+        },
+        {
+          "name": "Layout review",
+          "state": ""
+        },
+        {
+          "name": "Bring-up: chirp, receiver, then antennas",
+          "state": ""
+        },
+        {
+          "name": "Measured demo",
+          "state": ""
+        }
+      ],
+      "transmit": "Nothing is transmitted yet. Whether Mexico’s spectrum rules allow this radar is still unconfirmed, so first tests go through cables and a dummy load."
+    },
+    "repo": "Radar on GitHub",
+    "guide": "Interactive learning guide"
+  },
   "captions": {
+    "radar": {
+      "radarView": "Live display, radar view. Simulated data: no radar hardware is connected.",
+      "graphsView": "Live display, graph view: range spectrum, history and raw beat signal. Simulated data.",
+      "chirp": "The 115 MHz sweep over 1 ms, and the beat signal from a target at 30 m.",
+      "fft": "An FFT turns the beat signal into distance. The peak sits at the 30 m target, even with noise as strong as the echo.",
+      "twoTargets": "How far apart two equal targets must be to show as two. At 115 MHz with a rectangular window, 2.0 m near a range of 20 m."
+    },
     "magnis": {"board": "Fabricated MAGNIS v1 boards, before assembly: top side and bottom silkscreen", "top3d": "Top side, 3D render from Altium Designer", "bottom3d": "Bottom side with the Ignitia silkscreen, 3D render", "layerTop": "Top layer: signals and power", "layerBottom": "Bottom layer: ground plane", "schematic": "Schematic, one sheet with a frame around each block"},
     "fifa": {
       "stadium": "At Guadalajara Stadium.",
@@ -1063,6 +1262,7 @@
     "skip": "CLICK TO SKIP"
   },
   "seo": {
+    "radar": "SPECULA-1, a low-cost 5.8 GHz FMCW radar in design: chirp generator, ESP32-S3 capture and Python range processing. Simulation results and a live display.",
     "magnis": "MAGNIS v1, the LoRa ground station for IGNIS: two receivers with an omni and a Yagi antenna, microSD logging and live telemetry. ESP32, 915 MHz.",
     "home": "Electronics and Semiconductor Engineering student at Tec de Monterrey. Lead designer of IGNIS, an open-source rocket flight computer flown at LASC 2026.",
     "ignis": "IGNIS, an open-source rocket flight computer for Ignitia Rocket Lab: ESP32-S3, LoRa telemetry, GNSS, IMU and two pyro channels. v2.2 flew at LASC 2026. Revision history, failure analysis and flight data.",
@@ -1075,6 +1275,7 @@
     "notFound": "This page does not exist."
   },
   "titles": {
+    "radar": "SPECULA-1 FMCW Radar — Emilio Guadarrama",
     "magnis": "MAGNIS v1 Ground Station — Emilio Guadarrama",
     "home": "Emilio Guadarrama — Electronics and Semiconductor Engineering",
     "ignis": "IGNIS Flight Computer — Emilio Guadarrama",
