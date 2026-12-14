@@ -52,7 +52,7 @@ export default function Home() {
           <div>
             {/* Phones: small photo next to the name (the photo column is hidden below 768px) */}
             <div className="hero-id">
-            <img src="/photos/hero.jpg" alt="Emilio Guadarrama" className="hero-avatar" width={72} height={72} />
+            <img src="/photos/hero-studio.jpg" alt="Emilio Guadarrama" className="hero-avatar" width={72} height={72} />
             <motion.h1 initial="hidden" animate="visible" variants={fadeUp} custom={0} className="hero-name"
               style={{ fontSize: 'clamp(42px, 6.4vw, 76px)', fontWeight: 700, color: '#f0f0f0',
                 letterSpacing: '-0.04em', lineHeight: 1, marginBottom: 20 }}>
@@ -106,7 +106,7 @@ export default function Home() {
             transition={{ duration: 0.6, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
             className="hero-photo-wrap" style={{ flexShrink: 0 }}>
             <div style={{ width: 240, height: 300, border: '1px solid #242424', overflow: 'hidden', borderRadius: 'var(--radius-md)' }}>
-              <img src="/photos/hero.jpg" alt="Emilio Guadarrama" width={240} height={300} fetchPriority="high"
+              <img src="/photos/hero-studio.jpg" alt="Emilio Guadarrama" width={240} height={300} fetchPriority="high"
                 style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top', display: 'block' }} />
             </div>
           </motion.div>
