@@ -27,7 +27,11 @@ No gradients, glow, blur or background texture.
 ## Shape and space
 - 1px borders, radius 4px (8px for the terminal and menus).
 - 1100px column, 24px gutters, 64 to 88px between sections.
-- Lists (projects, awards, education, volunteering) sit open, separated by top rules. Frames are for media, tables and the form.
+- Lists (awards, education) sit open, separated by top rules. Frames are for media, tables, the form and the failure log.
+- Projects and volunteering lead with a wide real photo. A project without one is a full-width text row.
+- Awards sit on a `--card` band so the page reads in blocks.
+- Experience is one raised panel (`--divider` surface), roles on a timeline under each organization's logo, photos beside the text (under it on phones).
+- The home failure analysis is a plain three-row table. No mock window or dashboard chrome around it.
 - No vertical accent bars beside headings or the intro.
 
 ## Signature elements (do not swap without asking)

@@ -118,6 +118,8 @@
       {
         "org": "FIRST Robotics Competition",
         "sub": "Team Daedalus 7102",
+        "image": "/photos/frc/2025-field-work.jpg",
+        "imageAlt": "El equipo trabajando en el robot en la cancha",
         "logo": "/logos/first.png",
         "period": "Ene 2023 – May 2025",
         "location": "Zapopan, Jalisco",
@@ -156,8 +158,9 @@
       { "key": "ignis", "name": "IGNIS Flight Computer", "desc": "Computadora de vuelo de código abierto para cohetes, de v1 a v5. ESP32-S3, telemetría LoRa, GNSS, IMU, barómetro y dos canales pirotécnicos optoaislados. La v2.2 voló en LASC 2026 como computadora de vuelo principal.", "link": "/projects/ignis", "amber": true },
       {"key": "magnis", "image": "/photos/magnis/3d-top.jpg", "name": "Estación terrena MAGNIS v1", "desc": "Estación terrena de IGNIS. Dos receptores LoRa, uno con antena omni y otro con una Yagi apuntada a mano, con registro en microSD y telemetría en vivo.", "link": "/projects/magnis", "amber": false},
       { "key": "satellite", "image": "/photos/lasc/patch-cansat.png", "imageFit": "contain", "name": "LASC 2026 CanSat", "desc": "Líder de misión, 9.º de 24 en la categoría CanSat de LASC 2026. CanSat derivado de IGNIS con medición de vibraciones, telemetría LoRa y recuperación independiente con paracaídas.", "link": "/projects/satellite", "amber": true },
-      { "key": "ignitia", "image": "/photos/ignis/v2-silkscreen.jpg", "name": "Ignitia Rocket Lab", "desc": "Equipo de cohetería estudiantil del Tec de Monterrey. Vicepresidente y líder del área de electrónica y aviónica de 9 integrantes.", "link": "/projects/ignitia", "amber": false },
-      { "key": "frc", "image": "/photos/frc/2024-robot.jpg", "name": "FIRST Robotics, Team Daedalus", "desc": "Tres temporadas, de técnico a Líder Mecánico. Ganamos el Regional Hermosillo 2024 y clasificamos al Campeonato Mundial.", "link": "/projects/frc", "amber": false },
+      { "key": "vega", "image": "/photos/vega/avionics-bay.jpg", "name": "VEGA v1.3", "desc": "Computadora de vuelo simplificada que diseñaron los nuevos integrantes de Ignitia, conmigo como mentor. El diseño es suyo.", "link": "/projects/ignitia#newgen", "amber": false },
+      { "key": "ignitia", "image": "/photos/ignitia/launch-day-team.jpg", "name": "Ignitia Rocket Lab", "desc": "Equipo de cohetería estudiantil del Tec de Monterrey. Vicepresidente y líder del área de electrónica y aviónica de 9 integrantes.", "link": "/projects/ignitia", "amber": false },
+      { "key": "frc", "image": "/photos/frc/2024-hermosillo-winners.jpg", "name": "FIRST Robotics, Team Daedalus", "desc": "Tres temporadas, de técnico a Líder Mecánico. Ganamos el Regional Hermosillo 2024 y clasificamos al Campeonato Mundial.", "link": "/projects/frc", "amber": false },
       { "key": "wgs", "name": "Water Growth Solutions", "desc": "Riego vertical automatizado con Arduino, sensores, bombas y energía solar. Electrónica, firmware e interfaz web.", "link": "/projects/wgs", "amber": false }
     ]
   },
@@ -500,6 +503,7 @@
       "robot2024": "El robot de 2024.",
       "pits2024": "Trabajo en pits como Líder Mecánico.",
       "houston": "FIRST World Championship en Houston, 2024.",
+      "carry2025": "Cargando el robot en la cancha.",
       "field2025": "Llevando el robot a la cancha, 2025.",
       "pits2025": "Trabajando en pits, 2025.",
       "repair2025": "Reparaciones entre partidos.",
