@@ -367,6 +367,13 @@ Divided into clear sections, with jump links under the hero.
 - LASC gallery: team at the stand, IGNIS 1 parts on display, holding IGNIS 1, carrying IGNIS 1, signed fin.
 - Test flights gallery: launch tower, field preparation. FIL section: WATAKAME IA at the Tec stand. Team history: team with WATAKAME IA and IGNIS 1.
 
+#### Emilio's phone photos and videos, added 14 Dec 2026
+- Photo originals in `brand_assets/photos/Ignitia General/Dec 2026 uploads/`; videos re-encoded to H.264 without metadata (the two bench/prep clips have no audio). Not in the home photo strip.
+- Ignitia: LASC (team with flag, exhibition hall, remove-before-flight nose, prep-area video), ENMICE 2025 (WATI I on the platform, exhibition, static test video), test flights (tent assembly, field bench, three flight videos, static test on grass), FIL (three more photos; now a carousel).
+- IGNIS page, v2 section: five v2.2 boards, v2 held on the bench, v2 powered (video), v2.2 next to v4, ground station antenna.
+- Left out: repeated or near-repeated shots, a second shot of the silver rocket on the ground, an altimeter close-up, a second reflow-oven photo, a weak WATI I close-up, an Instagram story screenshot.
+- Pending: a 152.78 mm board render and unrouted Altium layout; revision not confirmed.
+
 #### Photos from the team's GitHub, added 14 Dec 2026
 - Source: `Ignitia-Rocket-Lab/.github` → `profile/assets/`. Originals copied to `brand_assets/photos/Ignitia General/GitHub org/`. Not in the home photo strip.
 - LASC: rocket on the launch rail. ENMICE: team in the field, WIRIKUTA test bench. Test flights: WATI II on the rail. FIL: team members at the stand. Team history: 2022, 2023 and 2024 team photos, captioned by year only (the event of each is not confirmed).

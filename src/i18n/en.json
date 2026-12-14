@@ -710,6 +710,19 @@
       "inspection2025": "Talking with the referees on the field."
     },
     "ignitia": {
+      "enmicePlatform": "WATI I on the launch platform at ENMICE 2025.",
+      "enmiceShirt": "At the ENMICE 2025 exhibition.",
+      "enmiceThumbsUp": "Between sessions at ENMICE 2025.",
+      "enmiceStatic": "Static motor test on the test bench.",
+      "fieldBench": "Working on the electronics from a car trunk at the launch site.",
+      "tentAssembly": "Assembling a rocket under the team tent.",
+      "liftoffFollow": "Liftoff, followed up into the sky.",
+      "parachute": "A flight and its descent under parachute.",
+      "liftoffFar": "Liftoff seen from across the field.",
+      "staticGrass": "Static motor test on a grass field.",
+      "filTalkWati": "Presenting WATI I and WATI II at the FIL Guadalajara stand.",
+      "filPanel": "Team members on stage with the budget and funding slide.",
+      "filStage": "Going through the launches at the Tec de Monterrey stand.",
       "history2024": "The team in 2024.",
       "history2023": "The team in 2023.",
       "history2022": "The team in 2022.",
@@ -744,6 +757,11 @@
       "labTest": "Lab test with the unit hoisted on a cord."
     },
     "ignis": {
+      "fiveBoards": "Five v2.2 boards, numbered after assembly.",
+      "vise": "v2 held on the bench with its GPS, IMU and antenna.",
+      "v22v4": "v2.2 (left) and v4 side by side on the bench.",
+      "powered": "v2 powered on the bench.",
+      "groundAntenna": "A ground station antenna on its tripod in the team lab.",
       "v5Main": "IGNIS v5 schematic: ESP32-S3 and hierarchical connections.",
       "v5Power": "IGNIS v5 schematic: power regulation, USB-C and battery monitoring.",
       "v5Rf": "IGNIS v5 schematic: GPS module and LoRa transceiver.",
@@ -772,6 +790,10 @@
       "layerBottom": "Bottom copper layer."
     },
     "lasc": {
+      "flagTeam": "The team with IGNIS 1 and the Mexican flag, LASC 2026.",
+      "boothHall": "At our stand in the LASC 2026 exhibition hall.",
+      "rbfNose": "IGNIS 1 on the rail with its remove-before-flight tag.",
+      "prepArea": "The preparation area at the launch site, LASC 2026.",
       "launchRail": "Rocket mounted on the launch rail at LASC 2026.",
       "boothTeam": "The team with IGNIS 1 at our LASC 2026 stand.",
       "boothHardware": "IGNIS 1 parts and its flight computer on display at LASC 2026.",
