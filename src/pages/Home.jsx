@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Reveal, Stagger } from '../components/Reveal'
 import { staggerItem } from '../components/variants'
-import { Tag, SectionHeading } from '../components/ui'
+import { SectionHeading } from '../components/ui'
 import { GitHubIcon, LinkedInIcon, EmailIcon } from '../components/icons'
 import ContactForm from '../components/ContactForm'
 import PhotoStrip from '../components/PhotoStrip'
@@ -142,12 +142,7 @@ export default function Home() {
       <section id="projects" className="feature-section">
         <div style={{ maxWidth: 1100, margin: '0 auto', padding: '0 24px' }}>
           <Reveal>
-            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 16 }}>
-              <Tag amber>IGNIS</Tag>
-              <Tag amber>LASC 2026</Tag>
-              <Tag>{t('featured.openSource')}</Tag>
-            </div>
-            <SectionHeading mb={16}>{t('featured.title')}</SectionHeading>
+            <h2 className="feature-title">{t('featured.title')}</h2>
             <p className="feature-lead">{t('featured.lead')}</p>
           </Reveal>
 
@@ -174,9 +169,9 @@ export default function Home() {
           {failure && (
             <Reveal>
               <div className="feature-failure">
-                <h3 className="subheading" style={{ marginBottom: 4 }}>{t('featured.failureLabel')}</h3>
-                <p style={{ fontSize: 15, color: '#c8c8c8', marginBottom: 16 }}>{failure.title}</p>
-                <dl className="feature-failure-grid">
+                <h3 className="subheading">{t('featured.failureLabel')}</h3>
+                <p className="failure-title">{failure.title}</p>
+                <dl className="failure-table">
                   <div><dt>{t('ignis.failures.symptom')}</dt><dd>{failure.symptom}</dd></div>
                   <div><dt>{t('ignis.failures.cause')}</dt><dd>{failure.cause}</dd></div>
                   <div><dt>{t('ignis.failures.fix')}</dt><dd>{failure.fix}</dd></div>
@@ -185,7 +180,7 @@ export default function Home() {
             </Reveal>
           )}
 
-          <Link to="/projects/ignis" className="hero-btn hero-btn-secondary">
+          <Link to="/projects/ignis" className="hero-btn hero-btn-primary">
             {t('hero.ignis')}
           </Link>
         </div>
@@ -195,21 +190,37 @@ export default function Home() {
       <section id="more-projects" style={{ padding: '72px 0', borderBottom: '1px solid #1a1a1a' }}>
         <div style={{ maxWidth: 1100, margin: '0 auto', padding: '0 24px' }}>
           <SectionHeading animate>{t('projects.moreTitle')}</SectionHeading>
-          <Stagger className="cgrid projects-grid" stagger={0.07}>
-            {otherProjects.map((project) => <ProjectCard key={project.key} project={project} cta={t('projects.viewProject')} />)}
+          <Stagger stagger={0.07}>
+            {otherProjects.filter((p) => p.key === 'magnis').map((project) => (
+              <ProjectEntry key={project.key} project={project} cta={t('projects.viewProject')} feature />
+            ))}
+          </Stagger>
+          <Stagger className="entry-media-grid" stagger={0.07}>
+            {otherProjects.filter((p) => p.key !== 'magnis' && p.image).map((project) => (
+              <ProjectEntry key={project.key} project={project} cta={t('projects.viewProject')} media />
+            ))}
+          </Stagger>
+          <Stagger stagger={0.07}>
+            {otherProjects.filter((p) => !p.image).map((project) => (
+              <ProjectEntry key={project.key} project={project} cta={t('projects.viewProject')} row />
+            ))}
           </Stagger>
         </div>
       </section>
 
       {/* ── EXPERIENCE ───────────────────────────────────────────────── */}
-      <section id="experience" style={{ padding: '80px 0 64px', borderBottom: '1px solid #1a1a1a' }}>
-        <div style={{ maxWidth: 1100, margin: '0 auto', padding: '0 24px' }}>
-          <SectionHeading animate>{t('experience.title')}</SectionHeading>
-          <Experience items={expItems} />
-          <a href={i18n.language === 'es' ? '/brand_assets/Emilio_Guadarrama_Electronica_Semiconductores_CV_ES.pdf' : '/brand_assets/Emilio_Guadarrama_Electronics_Semiconductor_CV_EN.pdf'}
-            target="_blank" rel="noopener noreferrer" className="text-link" style={{ marginTop: 24 }}>
-            {t('experience.cvLink')}
-          </a>
+      <section id="experience" style={{ padding: '80px 0', borderBottom: '1px solid #1a1a1a' }}>
+        <div className="exp-wrap">
+          <div className="exp-panel">
+            <SectionHeading animate mb={24}>{t('experience.title')}</SectionHeading>
+            <Experience items={expItems} />
+            <div className="exp-foot">
+              <a href={i18n.language === 'es' ? '/brand_assets/Emilio_Guadarrama_Electronica_Semiconductores_CV_ES.pdf' : '/brand_assets/Emilio_Guadarrama_Electronics_Semiconductor_CV_EN.pdf'}
+                target="_blank" rel="noopener noreferrer" className="text-link">
+                {t('experience.cvLink')}
+              </a>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -222,8 +233,8 @@ export default function Home() {
               {Array.isArray(skillGroups) && skillGroups.map((group) => (
                 <div key={group.name} className="skills-row">
                   <dt className="skills-name">{group.name}</dt>
-                  <dd className="skills-chips">
-                    {group.items.map((item) => <span key={item} className="skill-chip">{item}</span>)}
+                  <dd className="skills-items">
+                    {group.items.join(' · ')}
                   </dd>
                 </div>
               ))}
@@ -238,7 +249,7 @@ export default function Home() {
       {/* ── AWARDS AND CERTIFICATIONS ──────────────────────────────────
           One static grid, grouped so every row is full: four competition
           results (2 × 2), then three certifications and academics (3 across). */}
-      <section id="achievements" style={{ padding: '80px 0', borderBottom: '1px solid #1a1a1a' }}>
+      <section id="achievements" className="band" style={{ padding: '80px 0', borderBottom: '1px solid #1a1a1a' }}>
         <div style={{ maxWidth: 1100, margin: '0 auto', padding: '0 24px' }}>
           <SectionHeading animate>{t('achievements.title')}</SectionHeading>
           {['competition', 'academic'].map((group) => (
@@ -248,7 +259,6 @@ export default function Home() {
                 {Array.isArray(achievements) && achievements.filter((a) => a.group === group).map((ach) => (
                   <motion.div key={ach.title} variants={staggerItem} className="ach-card">
                     <div style={{ minWidth: 0 }}>
-                      {ach.org && <div style={{ marginBottom: 12 }}><Tag amber={group === 'competition'}>{ach.org}</Tag></div>}
                       <h4 style={{ fontSize: 16, fontWeight: 600, color: '#f0f0f0', marginBottom: 6, lineHeight: 1.35 }}>
                         {ach.to ? <Link to={ach.to} className="ach-link">{ach.title}</Link> : ach.title}
                       </h4>
@@ -285,15 +295,9 @@ export default function Home() {
                   <h3 className="subheading">{t('about.languagesLabel')}</h3>
 
                   {/* Language bars */}
-                  <div style={{ border: '1px solid #242424', background: '#111111', borderRadius: 'var(--radius-sm)', overflow: 'hidden' }}>
+                  <div className="lang-list">
                     {Array.isArray(languages) && languages.map((lang, i) => (
-                      <div
-                        key={i}
-                        style={{
-                          padding: '14px 16px',
-                          borderBottom: i < languages.length - 1 ? '1px solid #1a1a1a' : 'none',
-                        }}
-                      >
+                      <div key={i} className="lang-row">
                         {/* Row: code+name | level */}
                         <div style={{
                           display: 'flex',
@@ -337,11 +341,11 @@ export default function Home() {
       </section>
 
       {/* ── VOLUNTEERING ─────────────────────────────────────────────── */}
-      <section id="volunteering" style={{ padding: '72px 0', borderBottom: '1px solid #1a1a1a' }}>
+      <section id="volunteering" style={{ padding: '48px 0', borderBottom: '1px solid #1a1a1a' }}>
         <div style={{ maxWidth: 1100, margin: '0 auto', padding: '0 24px' }}>
-          <SectionHeading animate>{t('volunteering.title')}</SectionHeading>
-          <Stagger className="cgrid projects-grid" stagger={0.07}>
-            {Array.isArray(volunteering) && volunteering.map((item) => <ProjectCard key={item.key} project={item} cta={t('volunteering.cta')} layout="row" />)}
+          <SectionHeading animate mb={16}>{t('volunteering.title')}</SectionHeading>
+          <Stagger className="entry-grid" stagger={0.07}>
+            {Array.isArray(volunteering) && volunteering.map((item) => <ProjectEntry key={item.key} project={item} cta={t('volunteering.cta')} compact />)}
           </Stagger>
         </div>
       </section>
@@ -352,43 +356,26 @@ export default function Home() {
   )
 }
 
-/* ── Project / volunteering card ───────────────────────────────────── */
-function ProjectCard({ project, cta, layout }) {
-  // layout="row": photo on the left, text on the right (cards without tags)
-  if (layout === 'row') {
-    return (
-      <motion.div variants={staggerItem}>
-        <Link to={project.link} className="project-card project-card-row">
-          {project.image && <img src={thumb(project.image)} alt="" loading="lazy" className="project-card-photo" />}
-          <div style={{ minWidth: 0 }}>
-            <h3 style={{ fontSize: 17, fontWeight: 600, color: '#f0f0f0', marginBottom: 8, letterSpacing: '-0.01em', lineHeight: 1.3 }}>
-              {project.name}
-            </h3>
-            <p style={{ fontSize: 14, color: '#c8c8c8', lineHeight: 1.65, marginBottom: 14 }}>{project.desc}</p>
-            <div className="card-cta">{cta}</div>
-          </div>
-        </Link>
-      </motion.div>
-    )
-  }
+/* ── Project / volunteering entry ──────────────────────────────────
+   `feature` gives the photo its own column, large enough to read a board
+   render. `media` puts a wide photo above the text, `compact` a small
+   thumbnail before it. `row` is a text row under a rule, for no photo. */
+function ProjectEntry({ project, cta, feature, media, row, compact }) {
   return (
-    <motion.div variants={staggerItem} className="project-card-slot">
-      <Link to={project.link} className="project-card">
-        <div className="project-card-body">
-          <div className="project-card-tags">
-            {project.tags?.map((tag) => <Tag key={tag} amber={project.amber}>{tag}</Tag>)}
-          </div>
-          {project.image && (
-            <img src={thumb(project.image)} alt="" loading="lazy" className={`project-thumb${project.imageFit === 'contain' ? ' is-contain' : ''}`} />
-          )}
-          <div className="project-card-text">
-            <h3 style={{ fontSize: 17, fontWeight: 600, color: '#f0f0f0', marginBottom: 10, letterSpacing: '-0.01em', lineHeight: 1.3 }}>
-              {project.name}
-            </h3>
-            <p style={{ fontSize: 14, color: '#c8c8c8', lineHeight: 1.65, marginBottom: 16 }}>{project.desc}</p>
-            <div className="card-cta">{cta}</div>
-          </div>
+    <motion.div variants={staggerItem}>
+      <Link to={project.link} className={`entry${feature ? ' entry-feature' : ''}${media ? ' entry-media' : ''}${row ? ' entry-row' : ''}${compact ? ' entry-compact' : ''}`}>
+        <div className="entry-text">
+          <h3>{project.name}</h3>
+          <p>{project.desc}</p>
+          <span className="card-cta">{cta}</span>
         </div>
+        {project.image && (
+          <img src={feature ? project.image : thumb(project.image)} alt="" loading="lazy" decoding="async"
+            srcSet={media && thumb(project.image) !== project.image ? `${thumb(project.image)} 480w, ${project.image} 1280w` : undefined}
+            sizes={media ? '(max-width: 760px) 100vw, 250px' : undefined}
+            width={feature ? 1216 : 480} height={feature ? 1320 : 360}
+            className={`entry-img${project.imageFit === 'contain' ? ' is-contain' : ''}`} />
+        )}
       </Link>
     </motion.div>
   )
@@ -419,6 +406,7 @@ function CVDropdown({ label }) {
 
   return (
     <div
+      id="hero-cv"
       ref={wrapRef}
       style={{ position: 'relative', display: 'inline-flex' }}
       onBlur={(e) => { if (!wrapRef.current?.contains(e.relatedTarget)) setOpen(false) }}

@@ -22,7 +22,7 @@ export default function NotFound() {
     <section className="notfound">
       <div className="notfound-grid">
         <div>
-          <h1 className="section-heading title-bar notfound-title">{t('notFound.title')}</h1>
+          <h1 className="section-heading notfound-title">{t('notFound.title')}</h1>
           <p className="notfound-desc">{t('notFound.desc')}</p>
           {suggestion && (
             <p className="notfound-suggest">

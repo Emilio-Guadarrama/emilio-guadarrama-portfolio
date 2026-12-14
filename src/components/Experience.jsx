@@ -1,9 +1,9 @@
 /* ── Experience: LinkedIn-style groups ───────────────────────────────
  * One block per organization, with its roles (newest first) on a
- * vertical line. Each role can carry a photo, shown on desktop only.
+ * vertical line. Each role can carry a photo, beside its text (under it on phones).
  * Data: experience.items in i18n →
- *   { org, sub, period, location, logo, roles: [{ title, period, bullets, image, imageAlt }] }
- *   compact: true → one summary line and the roles as single rows (no bullets or photos)
+ *   { org, sub, period, location, logo, image, imageAlt, roles: [{ title, period, bullets, image, imageAlt }] }
+ *   compact: true → one summary line and the roles as title and dates; an org `image` sits beside them
  *   bullets may mark resume keywords with **double asterisks** (rendered bold)
  *   links: [{ label, to }] on a role (or on a compact org) → related project pages
  * ─────────────────────────────────────────────────────────────────── */
@@ -37,7 +37,7 @@ function ProjectLinks({ links }) {
 export default function Experience({ items }) {
   if (!Array.isArray(items)) return null
   return (
-    <Stagger style={{ display: 'flex', flexDirection: 'column', gap: 16 }} stagger={0.1}>
+    <Stagger stagger={0.1}>
       {items.map((org) => (
         <motion.article key={org.org} variants={staggerItem} className="exp-org">
           <header className="exp-org-head">
@@ -55,42 +55,40 @@ export default function Experience({ items }) {
             </div>
           </header>
 
-          {org.compact ? (
-            <div className="exp-compact">
-              {org.summary && <p style={{ fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.65, maxWidth: '72ch', marginBottom: 12 }}>{org.summary}</p>}
-              <ul style={{ listStyle: 'none', display: 'flex', flexWrap: 'wrap', gap: '6px 24px' }}>
+          <div className={`exp-org-body${org.compact && org.image ? ' has-image' : ''}`}>
+            <div style={{ minWidth: 0 }}>
+              {org.compact && org.summary && <p className="exp-summary">{org.summary}</p>}
+
+              <ol className="exp-roles">
                 {org.roles.map((r) => (
-                  <li key={r.title} style={{ fontSize: 14, color: 'var(--text-primary)' }}>
-                    <span style={{ ...mono, fontSize: 11, color: 'var(--text-secondary)', marginRight: 8 }}>{r.period}</span>
-                    {r.title}
+                  <li key={r.title + r.period} className={`exp-role${!org.compact && r.image ? ' has-image' : ''}`}>
+                    <span className="exp-dot" aria-hidden="true" />
+                    <div style={{ minWidth: 0 }}>
+                      <h4 style={{ fontSize: 16, fontWeight: 600, color: 'var(--text-primary)', lineHeight: 1.35 }}>{r.title}</h4>
+                      <div style={{ ...mono, fontSize: 11, color: 'var(--text-secondary)', marginTop: 6 }}>{r.period}</div>
+                      {!org.compact && (
+                        <>
+                          <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 8, marginTop: 12 }}>
+                            {r.bullets.map((b, i) => (
+                              <li key={i} style={{ display: 'grid', gridTemplateColumns: '16px 1fr', fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.65, maxWidth: '72ch' }}>
+                                <span aria-hidden="true" style={{ color: 'var(--text-muted)' }}>–</span>
+                                <span><Rich text={b} /></span>
+                              </li>
+                            ))}
+                          </ul>
+                          <ProjectLinks links={r.links} />
+                        </>
+                      )}
+                    </div>
+                    {!org.compact && r.image && <img src={thumb(r.image)} alt={r.imageAlt || ''} loading="lazy" decoding="async" width={260} height={195} className="exp-role-img" />}
                   </li>
                 ))}
-              </ul>
-              <ProjectLinks links={org.links} />
+              </ol>
+
+              {org.compact && <div className="exp-org-links"><ProjectLinks links={org.links} /></div>}
             </div>
-          ) : (
-          <ol className="exp-roles">
-            {org.roles.map((r) => (
-              <li key={r.title + r.period} className={`exp-role${r.image ? ' has-image' : ''}`}>
-                <span className="exp-dot" aria-hidden="true" />
-                <div style={{ minWidth: 0 }}>
-                  <h4 style={{ fontSize: 16, fontWeight: 600, color: 'var(--text-primary)', lineHeight: 1.35 }}>{r.title}</h4>
-                  <div style={{ ...mono, fontSize: 11, color: 'var(--text-secondary)', margin: '6px 0 12px' }}>{r.period}</div>
-                  <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 8 }}>
-                    {r.bullets.map((b, i) => (
-                      <li key={i} style={{ display: 'grid', gridTemplateColumns: '16px 1fr', fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.65, maxWidth: '68ch' }}>
-                        <span aria-hidden="true" style={{ color: 'var(--text-muted)' }}>–</span>
-                        <span><Rich text={b} /></span>
-                      </li>
-                    ))}
-                  </ul>
-                  <ProjectLinks links={r.links} />
-                </div>
-                {r.image && <img src={thumb(r.image)} alt={r.imageAlt || ''} loading="lazy" className="exp-role-img" />}
-              </li>
-            ))}
-          </ol>
-          )}
+            {org.compact && org.image && <img src={thumb(org.image)} alt={org.imageAlt || ''} loading="lazy" decoding="async" width={260} height={195} className="exp-role-img" />}
+          </div>
         </motion.article>
       ))}
     </Stagger>
