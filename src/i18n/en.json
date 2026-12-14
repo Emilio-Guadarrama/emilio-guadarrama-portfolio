@@ -238,6 +238,8 @@
     "title": "Contact",
     "location": "Monterrey, Nuevo León, Mexico",
     "getInTouch": "Get in touch",
+    "openForm": "Send a message",
+    "closeForm": "Hide the form",
     "terminal": {
       "eyebrow": "// Open Channel",
       "title": "// MESSAGE TERMINAL — OPEN",

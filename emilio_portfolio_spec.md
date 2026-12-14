@@ -133,7 +133,7 @@ Technical font:   JetBrains Mono
 | Assembly & Manufacturing | DFM for turnkey SMT (JLCPCB/LCSC) · Stencil printing · Reflow oven · Soldering & hot-air rework |
 | Software & Tools | KiCad · LTspice · NI Multisim · Verilog · Python (pandas, PySide6) · Git / GitHub |
 
-#### Experience (shown before Technical Skills; grouped by organization, LinkedIn-style)
+#### Experience (grouped by organization, LinkedIn-style)
 **Ignitia Rocket Lab** · Tecnológico de Monterrey · Aug 2025 – Feb 2027 (Emilio leaves the team in Feb 2027) · Zapopan, Jalisco
 | Period | Role |
 |---|---|
@@ -147,8 +147,10 @@ Technical font:   JetBrains Mono
 | 2024 | Mechanical Lead |
 | 2023 | Robotics Technician |
 
-> Each role may show one photo (desktop only). TECMUN was removed (not relevant to engineering).
+> Each role may show one photo (desktop only). Phones show each role's last two bullets. TECMUN was removed (not relevant to engineering).
 > Technical Skills is a compact list: one row per group with the skills as chips.
+> Home order: hero, stats, IGNIS, Technical Skills, More projects, Experience (changed Dec 2026 so phones reach the skills sooner).
+> Phones: More projects entries are a small photo beside the name; Certifications and academics starts collapsed. Languages have no level bars. The contact form opens from a "Send a message" button, with the contact links showing. The photo strip's pause button is a small see-through icon, with no box, in its bottom-right corner.
 
 #### Featured Projects Grid
 | Project | Tag | Link |
