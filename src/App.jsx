@@ -28,8 +28,10 @@ export default function App() {
   // Boot screen: only on the IGNIS page, once per session, and never for
   // visitors who ask the system to reduce motion
   const [seen, setSeen] = useState(() =>
-    !!sessionStorage.getItem('booted') ||
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    typeof window !== 'undefined' && (
+      !!sessionStorage.getItem('booted') ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    )
   )
   const booted = seen || pathname !== '/projects/ignis'
 
