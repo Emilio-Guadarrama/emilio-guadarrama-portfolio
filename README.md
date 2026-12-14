@@ -6,15 +6,15 @@
 
 Source code for the personal portfolio of **Emilio Guadarrama**, Electronics and Semiconductor Engineering student at Tecnológico de Monterrey, Vice President and Electronics & Avionics Lead of Ignitia Rocket Lab, and lead hardware designer of **IGNIS**, an open-source rocket flight computer flown at LASC 2026. The site covers embedded hardware, PCB design, rocketry, FIRST Robotics and volunteering, in English and Spanish.
 
-**Live site:** https://emilio-guadarrama-portfolio.vercel.app
+**Live site:** https://emilioguadarrama.com
 
 | | |
 |---|---|
-| Portfolio (live) | https://emilio-guadarrama-portfolio.vercel.app |
-| CV, English (PDF) | https://emilio-guadarrama-portfolio.vercel.app/brand_assets/Emilio_Guadarrama_Electronics_Semiconductor_CV_EN.pdf |
-| CV, Español (PDF) | https://emilio-guadarrama-portfolio.vercel.app/brand_assets/Emilio_Guadarrama_Electronica_Semiconductores_CV_ES.pdf |
-| CV ATS, English (PDF, plain text for applicant tracking systems) | https://emilio-guadarrama-portfolio.vercel.app/brand_assets/Emilio_Guadarrama_Electronics_Semiconductor_CV_ATS_EN.pdf |
-| CV ATS, Español (PDF, texto plano para sistemas de seguimiento de candidatos) | https://emilio-guadarrama-portfolio.vercel.app/brand_assets/Emilio_Guadarrama_Electronica_Semiconductores_CV_ATS_ES.pdf |
+| Portfolio (live) | https://emilioguadarrama.com |
+| CV, English (PDF) | https://emilioguadarrama.com/brand_assets/Emilio_Guadarrama_Electronics_Semiconductor_CV_EN.pdf |
+| CV, Español (PDF) | https://emilioguadarrama.com/brand_assets/Emilio_Guadarrama_Electronica_Semiconductores_CV_ES.pdf |
+| CV ATS, English (PDF, plain text for applicant tracking systems) | https://emilioguadarrama.com/brand_assets/Emilio_Guadarrama_Electronics_Semiconductor_CV_ATS_EN.pdf |
+| CV ATS, Español (PDF, texto plano para sistemas de seguimiento de candidatos) | https://emilioguadarrama.com/brand_assets/Emilio_Guadarrama_Electronica_Semiconductores_CV_ATS_ES.pdf |
 | GitHub profile | https://github.com/Emilio-Guadarrama |
 | LinkedIn | https://www.linkedin.com/in/emilioguadarrama/ |
 | Email | emilio.guadarrama@outlook.com |
