@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Tag } from '../components/ui'
 import Gallery from '../components/Gallery'
 import FlightChart from '../components/FlightChart'
 import MobileCollapse from '../components/MobileCollapse'
@@ -16,7 +15,7 @@ const mono = { fontFamily: 'var(--font-mono)' }
 const wrap = { maxWidth: 1100, margin: '0 auto', padding: '0 24px' }
 const section = { padding: '80px 0', borderBottom: '1px solid var(--divider)' }
 const h2 = { fontSize: 'clamp(24px, 3vw, 32px)', fontWeight: 600, color: 'var(--text-primary)', letterSpacing: '-0.02em', lineHeight: 1.2, marginBottom: 16 }
-const lead = { fontSize: 16, color: 'var(--text-secondary)', lineHeight: 1.75, maxWidth: '68ch', marginBottom: 40 }
+const lead = { fontSize: 16, color: 'var(--text-secondary)', lineHeight: 1.75, maxWidth: '62ch', marginBottom: 40 }
 const h3 = { fontSize: 15, fontWeight: 600, color: 'var(--text-primary)', marginBottom: 16 }
 
 function HardwareTable({ rows }) {
@@ -63,7 +62,6 @@ export default function IGNIS() {
   // Hardware tables come from the IGNIS v2 and v5 repository READMEs
   const v2Hardware = list('ignis.v2.hardwareRows')
   const v5Hardware = list('ignis.v5.hardwareRows')
-  const heroTags = list('ignis.hero.tags')
   const viewLabel = (k) => t(`ignis.v2.designLabels.${k}`)
 
   const boardPhotos = [
@@ -123,11 +121,6 @@ export default function IGNIS() {
 
           <div className="ignis-hero-grid">
             <div>
-              <div style={{ display: 'flex', gap: 8, marginBottom: 20, flexWrap: 'wrap' }}>
-                <Tag amber>IGNIS</Tag>
-                <Tag amber>LASC 2026</Tag>
-                {heroTags.map((tag) => <Tag key={tag}>{tag}</Tag>)}
-              </div>
               <h1 style={{ fontSize: 'clamp(36px, 6vw, 64px)', fontWeight: 700, color: 'var(--text-primary)', letterSpacing: '-0.035em', lineHeight: 1.02, marginBottom: 12 }}>
                 {t('ignis.hero.title')}
               </h1>
@@ -143,9 +136,9 @@ export default function IGNIS() {
                 <div style={{ fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.6 }}>{t('ignis.hero.partner')}</div>
               </div>
 
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10, border: '1px solid var(--amber-border)', background: 'var(--amber-bg)', padding: '8px 14px', borderRadius: 'var(--radius-sm)' }}>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
                 <span style={{ width: 6, height: 6, borderRadius: '50%', background: 'var(--amber)', flexShrink: 0 }} />
-                <span style={{ ...mono, fontSize: 11, color: 'var(--amber)', letterSpacing: '0.04em' }}>{t('ignis.hero.status')}</span>
+                <span style={{ fontSize: 14, color: 'var(--amber)' }}>{t('ignis.hero.status')}</span>
               </div>
             </div>
 
@@ -166,7 +159,7 @@ export default function IGNIS() {
       {/* ── REVISIONS ── */}
       <section id="revisions" style={section}>
         <div style={wrap}>
-          <h2 className="title-bar" style={{ ...h2, marginBottom: 24 }}>{t('ignis.revisions.title')}</h2>
+          <h2 style={{ ...h2, marginBottom: 24 }}>{t('ignis.revisions.title')}</h2>
           <ol className="rev-track" style={{ listStyle: 'none' }}>
             {revisions.map((r) => {
               const anchor = revAnchor[r.rev]
@@ -174,7 +167,6 @@ export default function IGNIS() {
                 <li key={r.rev} className={`rev-cell${anchor ? ' is-main' : ''}`}>
                   <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 8, marginBottom: 10 }}>
                     <span style={{ ...mono, fontSize: 20, fontWeight: 600, color: anchor ? 'var(--text-primary)' : 'var(--text-secondary)' }}>{r.rev}</span>
-                    {r.rev === 'v2.2' && <Tag amber>LASC 2026</Tag>}
                   </div>
                   <p style={{ fontSize: 13, color: 'var(--text-secondary)', lineHeight: 1.55 }}>{r.text}</p>
                   {anchor && (
@@ -190,7 +182,7 @@ export default function IGNIS() {
       {/* ── v2 / v2.2 ── */}
       <section id="v2" style={section}>
         <div style={wrap}>
-          <h2 className="title-bar" style={h2}>{t('ignis.v2.title')}</h2>
+          <h2 style={h2}>{t('ignis.v2.title')}</h2>
           <p style={{ ...lead, marginBottom: 16 }}>{t('ignis.v2.lead')}</p>
           <p style={lead}>{t('ignis.v2.buildLead')}</p>
 
@@ -212,7 +204,7 @@ export default function IGNIS() {
                   </li>
                 ))}
               </ul>
-              <p style={{ fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.65, borderLeft: '1px solid var(--border)', paddingLeft: 16 }}>
+              <p style={{ fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.65, borderTop: '1px solid var(--border)', paddingTop: 16 }}>
                 {t('ignis.v2.changesNote')}
               </p>
             </div>
@@ -229,8 +221,7 @@ export default function IGNIS() {
       {/* ── FLIGHT AT LASC ── */}
       <section id="flight" style={section}>
         <div style={wrap}>
-          <div style={{ display: 'flex', gap: 8, marginBottom: 16 }}><Tag amber>LASC 2026</Tag></div>
-          <h2 className="title-bar" style={h2}>{t('ignis.flight.title')}</h2>
+          <h2 style={h2}>{t('ignis.flight.title')}</h2>
           <p style={{ ...lead, marginBottom: 20 }}>{t('ignis.flight.lead')}</p>
           <div style={{ marginBottom: 40 }}>
             <ExternalLink href="https://www.lasc.space/">{t('ignis.docs.lasc')} ↗</ExternalLink>
@@ -243,7 +234,7 @@ export default function IGNIS() {
               { value: '188 ms', label: t('ignis.flight.latency') },
               { value: '40.2%', label: t('ignis.flight.loss') },
             ].map((s) => (
-              <div key={s.value} style={{ border: '1px solid var(--border)', background: 'var(--card)', padding: '28px 24px', borderRadius: 'var(--radius-sm)' }}>
+              <div key={s.value} style={{ borderTop: '1px solid var(--border)', padding: '24px 0 0' }}>
                 <div style={{ ...mono, fontSize: 'clamp(36px, 5vw, 52px)', fontWeight: 600, color: 'var(--text-primary)', letterSpacing: '-0.03em', lineHeight: 1, marginBottom: 12 }}>{s.value}</div>
                 <div style={{ fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.5, maxWidth: '40ch' }}>{s.label}</div>
               </div>
@@ -261,24 +252,24 @@ export default function IGNIS() {
       {/* ── FAILURE ANALYSIS ── */}
       <section id="failures" style={section}>
         <div style={wrap}>
-          <h2 className="title-bar" style={h2}>{t('ignis.failures.title')}</h2>
+          <h2 style={h2}>{t('ignis.failures.title')}</h2>
           <p style={lead}>{t('ignis.failures.lead')}</p>
           <div className="failure-grid">
             {failures.map((f) => (
-              <article key={f.title} style={{ border: '1px solid var(--border)', background: 'var(--card)', borderRadius: 'var(--radius-sm)' }}>
+              <article key={f.title} style={{ borderTop: '1px solid var(--border)' }}>
                 <MobileCollapse
                   className="failure-collapse"
                   summary={f.title}
-                  summaryStyle={{ fontSize: 15, fontWeight: 600, color: 'var(--text-primary)', padding: '18px 20px' }}
+                  summaryStyle={{ fontSize: 15, fontWeight: 600, color: 'var(--text-primary)', padding: '18px 0' }}
                 >
-                <dl style={{ padding: '4px 20px 18px', borderTop: '1px solid var(--border)' }}>
+                <dl style={{ paddingBottom: 18 }}>
                   {[
                     [t('ignis.failures.symptom'), f.symptom],
                     [t('ignis.failures.cause'), f.cause],
                     [t('ignis.failures.fix'), f.fix],
                   ].map(([k, v]) => (
                     <div key={k} style={{ paddingTop: 14 }}>
-                      <dt style={{ ...mono, fontSize: 10, letterSpacing: '0.08em', color: 'var(--text-secondary)', marginBottom: 4 }}>{k}</dt>
+                      <dt style={{ ...mono, fontSize: 11, letterSpacing: '0.04em', color: 'var(--text-secondary)', marginBottom: 4 }}>{k}</dt>
                       <dd style={{ fontSize: 14, color: k === t('ignis.failures.fix') ? 'var(--text-primary)' : 'var(--text-secondary)', lineHeight: 1.6 }}>{v}</dd>
                     </div>
                   ))}
@@ -293,7 +284,7 @@ export default function IGNIS() {
       {/* ── v5 ── */}
       <section id="v5" style={section}>
         <div style={wrap}>
-          <h2 className="title-bar" style={h2}>{t('ignis.v5.title')}</h2>
+          <h2 style={h2}>{t('ignis.v5.title')}</h2>
           <p style={lead}>{t('ignis.v5.lead')}</p>
 
           <div className="v5-stats" style={{ marginBottom: 48 }}>
@@ -330,7 +321,7 @@ export default function IGNIS() {
       {/* ── PLATFORM + FIRMWARE ── */}
       <section id="platform" style={section}>
         <div style={wrap}>
-          <h2 className="title-bar" style={{ ...h2, marginBottom: 40 }}>{t('ignis.platform.title')}</h2>
+          <h2 style={{ ...h2, marginBottom: 40 }}>{t('ignis.platform.title')}</h2>
           <div className="split-2" style={{ marginBottom: 64 }}>
             {[
               [t('ignis.platform.hardwareTitle'), platformHw],
@@ -351,7 +342,7 @@ export default function IGNIS() {
           <div style={{ border: '1px solid var(--border)', background: 'var(--card)', borderRadius: 'var(--radius-sm)' }}>
             <div className="decisions-row" style={{ display: 'grid', gridTemplateColumns: '280px 1fr', borderBottom: '1px solid var(--border)' }}>
               {decisionHeaders.map((h, i) => (
-                <div key={h} style={{ padding: '10px 20px', ...mono, fontSize: 10, letterSpacing: '0.1em', color: 'var(--text-secondary)', borderLeft: i ? '1px solid var(--border)' : 'none' }}>{h}</div>
+                <div key={h} style={{ padding: '10px 20px', ...mono, fontSize: 11, letterSpacing: '0.1em', color: 'var(--text-secondary)', borderLeft: i ? '1px solid var(--border)' : 'none' }}>{h}</div>
               ))}
             </div>
             {designDecisions.map((row, i) => (
@@ -367,7 +358,7 @@ export default function IGNIS() {
       {/* ── EARLIER REVISIONS ── */}
       <section style={section}>
         <div style={wrap}>
-          <h2 className="title-bar" style={{ ...h2, fontSize: 'clamp(22px, 2.6vw, 26px)' }}>{t('ignis.revisions.earlier')}</h2>
+          <h2 style={{ ...h2, fontSize: 'clamp(22px, 2.6vw, 26px)' }}>{t('ignis.revisions.earlier')}</h2>
           <p style={lead}>{t('ignis.revisions.earlierLead')}</p>
           <div style={{ maxWidth: 720 }}>
             <Gallery items={earlierRevs} columns={2} />
@@ -378,12 +369,10 @@ export default function IGNIS() {
       {/* ── TOOLS ── */}
       <section style={{ padding: '64px 0' }}>
         <div style={wrap}>
-          <h2 className="title-bar" style={{ ...h2, marginBottom: 20 }}>{t('ignis.docs.title')}</h2>
-          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-            {['Altium Designer', 'ESP32-S3', 'RFM95W LoRa', 'u-blox GNSS', 'C/C++', 'Python', 'JLCPCB / LCSC'].map((tool) => (
-              <Tag key={tool}>{tool}</Tag>
-            ))}
-          </div>
+          <h2 style={{ ...h2, marginBottom: 20 }}>{t('ignis.docs.title')}</h2>
+          <p style={{ fontSize: 15, color: 'var(--text-secondary)', lineHeight: 1.7 }}>
+            Altium Designer · ESP32-S3 · RFM95W LoRa · u-blox GNSS · C/C++ · Python · JLCPCB / LCSC
+          </p>
         </div>
       </section>
     </div>

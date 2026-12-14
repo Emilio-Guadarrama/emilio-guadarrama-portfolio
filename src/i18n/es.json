@@ -24,7 +24,7 @@
   "hero": {
     "headline": "Diseño, construyo y lanzo computadoras de vuelo para cohetes.",
     "who": "Estudiante de Ingeniería en Electrónica y Semiconductores en el Tec de Monterrey. Vicepresidente y Líder de Electrónica y Aviónica en Ignitia Rocket Lab.",
-    "description": "Diseñador principal de IGNIS, una computadora de vuelo de código abierto para cohetes que voló en LASC 2026, con experiencia práctica en captura de esquemáticos, layout multicapa, puesta en marcha, análisis de datos de vuelo y diseño para manufactura.",
+    "description": "Diseñador principal de IGNIS, una computadora de vuelo de código abierto para cohetes que voló en LASC 2026. Trabajo en captura de esquemáticos, layout multicapa, puesta en marcha, análisis de datos de vuelo y diseño para manufactura.",
     "openTo": "Abierto a prácticas en hardware embebido y diseño de PCB",
     "ignis": "Ver el caso de estudio de IGNIS",
     "downloadCV": "Descargar CV",
@@ -38,7 +38,7 @@
   ],
   "about": {
     "title": "Sobre mí",
-    "bio": "Soy estudiante de Ingeniería en Electrónica y Semiconductores en el Tecnológico de Monterrey. Diseño, construyo y vuelo computadoras de vuelo para cohetes, desde el diseño de PCB multicapa hasta la puesta en marcha en laboratorio, las pruebas de vuelo y el análisis de fallas. Antes de la universidad pasé tres temporadas en FIRST Robotics, de técnico a Líder Mecánico.",
+    "bio": "Soy estudiante de Ingeniería en Electrónica y Semiconductores en el Tecnológico de Monterrey. Diseño, construyo y lanzo computadoras de vuelo para cohetes, desde el diseño de PCB multicapa hasta la puesta en marcha en laboratorio, las pruebas de vuelo y el análisis de fallas. Antes de la universidad pasé tres temporadas en FIRST Robotics, de técnico a Líder Mecánico.",
     "educationLabel": "Educación",
     "degree": "Ing. en Electrónica y Semiconductores",
     "institution": "Tecnológico de Monterrey, Campus Guadalajara",
@@ -79,7 +79,7 @@
               "Diseñador principal de hardware de IGNIS de la v1 a la v5; cada revisión corrigió problemas encontrados en puesta en marcha, banco y vuelo, como pines de sensores flotantes y reinicios por watchdog.",
               "Analicé en Python los registros de vuelo de pruebas y de competencia; medí una latencia de 188 ms en la detección barométrica de apogeo en un vuelo de prueba.",
               "Definí los requisitos del firmware y los validé en banco y en vuelo: máquina de estados de 8 estados, bloqueos de seguridad, telemetría LoRa y registro en SD.",
-              "Vicepresidente de un equipo de 30 integrantes; lidero el área de aviónica de 9 personas y enseñé Altium Designer a los nuevos integrantes hasta que diseñaron por su cuenta VEGA v1.3."
+              "Vicepresidente de un equipo de 30 integrantes; lidero el área de electrónica y aviónica de 9 integrantes y enseñé Altium Designer a los nuevos integrantes hasta que diseñaron por su cuenta VEGA v1.3."
             ],
             "image": "/photos/lasc/avionics-bay.jpg",
             "imageAlt": "Integración final de la bahía de aviónica en LASC 2026",
@@ -118,6 +118,8 @@
       {
         "org": "FIRST Robotics Competition",
         "sub": "Team Daedalus 7102",
+        "image": "/photos/frc/2025-field-work.jpg",
+        "imageAlt": "El equipo trabajando en el robot en la cancha",
         "logo": "/logos/first.png",
         "period": "Ene 2023 – May 2025",
         "location": "Zapopan, Jalisco",
@@ -153,17 +155,17 @@
     "viewProject": "Ver proyecto",
     "moreTitle": "Más proyectos",
     "items": [
-      { "key": "ignis", "name": "IGNIS Flight Computer", "tags": ["LASC 2026", "Volado"], "desc": "Computadora de vuelo de código abierto para cohetes, de v1 a v5. ESP32-S3, telemetría LoRa, GNSS, IMU, barómetro y dos canales pirotécnicos optoaislados. La v2.2 voló en LASC 2026 como computadora de vuelo principal.", "link": "/projects/ignis", "amber": true },
-      {"key": "magnis", "image": "/photos/magnis/3d-top.jpg", "name": "Estación terrena MAGNIS v1", "tags": ["Ground station", "LoRa"], "desc": "Estación terrena de IGNIS. Dos receptores LoRa, uno con antena omni y otro con una Yagi apuntada a mano, con registro en microSD y telemetría en vivo.", "link": "/projects/magnis", "amber": false},
-      { "key": "satellite", "image": "/photos/lasc/patch-cansat.png", "imageFit": "contain", "name": "LASC 2026 CanSat", "tags": ["LASC 2026", "9.º de 24"], "desc": "Líder de misión. CanSat derivado de IGNIS con medición de vibraciones, telemetría LoRa y recuperación independiente con paracaídas.", "link": "/projects/satellite", "amber": true },
-      { "key": "ignitia", "image": "/photos/ignis/v2-silkscreen.jpg", "name": "Ignitia Rocket Lab", "tags": ["Cohetería"], "desc": "Equipo de cohetería estudiantil del Tec de Monterrey. Vicepresidente y líder del área de electrónica de 9 personas.", "link": "/projects/ignitia", "amber": false },
-      { "key": "frc", "image": "/photos/frc/2024-robot.jpg", "name": "FIRST Robotics, Team Daedalus", "tags": ["Robótica"], "desc": "3 años de trayectoria como técnico y Líder Mecánico. Ganó Regional Hermosillo 2024, clasificó al Campeonato Mundial.", "link": "/projects/frc", "amber": false },
-      { "key": "wgs", "name": "Water Growth Solutions", "tags": ["IoT", "Sostenibilidad"], "desc": "Riego vertical automatizado con Arduino, sensores, bombas y energía solar. Electrónica, firmware e interfaz web.", "link": "/projects/wgs", "amber": false }
+      { "key": "ignis", "name": "IGNIS Flight Computer", "desc": "Computadora de vuelo de código abierto para cohetes, de v1 a v5. ESP32-S3, telemetría LoRa, GNSS, IMU, barómetro y dos canales pirotécnicos optoaislados. La v2.2 voló en LASC 2026 como computadora de vuelo principal.", "link": "/projects/ignis", "amber": true },
+      {"key": "magnis", "image": "/photos/magnis/3d-top.jpg", "name": "Estación terrena MAGNIS v1", "desc": "Estación terrena de IGNIS. Dos receptores LoRa, uno con antena omni y otro con una Yagi apuntada a mano, con registro en microSD y telemetría en vivo.", "link": "/projects/magnis", "amber": false},
+      { "key": "satellite", "image": "/photos/lasc/patch-cansat.png", "imageFit": "contain", "name": "LASC 2026 CanSat", "desc": "Líder de misión, 9.º de 24 en la categoría CanSat de LASC 2026. CanSat derivado de IGNIS con medición de vibraciones, telemetría LoRa y recuperación independiente con paracaídas.", "link": "/projects/satellite", "amber": true },
+      { "key": "vega", "image": "/photos/vega/avionics-bay.jpg", "name": "VEGA v1.3", "desc": "Computadora de vuelo simplificada que diseñaron los nuevos integrantes de Ignitia, conmigo como mentor. El diseño es suyo.", "link": "/projects/ignitia#newgen", "amber": false },
+      { "key": "ignitia", "image": "/photos/ignitia/launch-day-team.jpg", "name": "Ignitia Rocket Lab", "desc": "Equipo de cohetería estudiantil del Tec de Monterrey. Vicepresidente y líder del área de electrónica y aviónica de 9 integrantes.", "link": "/projects/ignitia", "amber": false },
+      { "key": "frc", "image": "/photos/frc/2024-hermosillo-winners.jpg", "name": "FIRST Robotics, Team Daedalus", "desc": "Tres temporadas, de técnico a Líder Mecánico. Ganamos el Regional Hermosillo 2024 y clasificamos al Campeonato Mundial.", "link": "/projects/frc", "amber": false },
+      { "key": "wgs", "name": "Water Growth Solutions", "desc": "Riego vertical automatizado con Arduino, sensores, bombas y energía solar. Electrónica, firmware e interfaz web.", "link": "/projects/wgs", "amber": false }
     ]
   },
   "featured": {
     "title": "Computadora de vuelo IGNIS",
-    "openSource": "Código abierto",
     "lead": "Una computadora de vuelo de código abierto para cohetes que diseñé desde cero: ESP32-S3, telemetría LoRa, GNSS, IMU, barómetro y dos canales pirotécnicos optoaislados.",
     "facts": [
       {
@@ -191,7 +193,7 @@
         "key": "techo",
         "image": "/photos/techo/2026-handover.jpg",
         "name": "TECHO México",
-        "desc": "Construcción de viviendas de emergencia en Jalisco. Empezó como voluntario, luego fue co-líder y líder de cuadrilla, y hoy es Monitor de Zona.",
+        "desc": "Construcción de viviendas de emergencia en Jalisco. Empecé como voluntario, después fui co-líder y líder de cuadrilla, y hoy soy Monitor de Zona.",
         "link": "/volunteering/techo",
         "amber": false
       },
@@ -287,7 +289,7 @@
       "roleLabel": "Rol",
       "role": "Diseñador principal de hardware: arquitectura, esquemáticos, layout de PCB de 4 capas en Altium Designer, diseño de RF y potencia, abastecimiento, puesta en marcha y depuración en laboratorio.",
       "partnerLabel": "Circuito pirotécnico",
-      "tags": ["Aviónica","Código abierto"],
+     
       "partner": "Javier Aristóteles Prieto Flores"
     },
     "revisions": {
@@ -302,7 +304,7 @@
       ],
       "jump": "Ver detalles",
       "earlier": "Revisiones anteriores",
-      "earlierLead": "La v1 y la v4 nunca volaron. Ambas se detuvieron por problemas encontrados antes del vuelo, y lo que enseñaron dio forma a la v2 y la v5."
+      "earlierLead": "La v1 y la v4 nunca volaron. Las detuvieron problemas encontrados antes del vuelo, y lo aprendido pasó a la v2 y la v5."
     },
     "v2": {
       "title": "Hardware de vuelo v2 y v2.2",
@@ -315,7 +317,7 @@
         "Corregimos el footprint de los LEDs RGB direccionables, que no coincidía con el componente real.",
         "Agregamos LEDs de continuidad por hardware en ambos canales de recuperación, para revisar la continuidad en la propia tarjeta sin el firmware."
       ],
-      "changesNote": "Ninguno de estos cambios tocó la arquitectura. Todos aparecieron hasta que la tarjeta estuvo en el banco de pruebas.",
+      "changesNote": "Ninguno de estos cambios tocó la arquitectura.",
       "buildTitle": "Ensamble y pruebas en banco",
       "buildLead": "La ensamblamos en casa con esténcil cortado con láser, horno de reflujo y retrabajo con aire caliente, y la probamos en banco antes de volar.",
       "designTitle": "Visor de PCB",
@@ -501,6 +503,7 @@
       "robot2024": "El robot de 2024.",
       "pits2024": "Trabajo en pits como Líder Mecánico.",
       "houston": "FIRST World Championship en Houston, 2024.",
+      "carry2025": "Cargando el robot en la cancha.",
       "field2025": "Llevando el robot a la cancha, 2025.",
       "pits2025": "Trabajando en pits, 2025.",
       "repair2025": "Reparaciones entre partidos.",
@@ -521,7 +524,7 @@
       "launchDayElectronics": "Equipo de electrónica en un día de lanzamiento.",
       "watiII": "Con un cohete pequeño de prueba en un día de lanzamiento.",
       "ignis1Test": "IGNIS 1 después de un vuelo de prueba con recuperación fallida.",
-      "filTalk1": "Emilio presentando la electrónica y la aviónica en el stand de la FIL Guadalajara.",
+      "filTalk1": "Presentando la electrónica y la aviónica en el stand de la FIL Guadalajara.",
       "filTalk2": "El público en el stand del Tec de Monterrey durante la plática."
     },
     "vega": {
@@ -706,8 +709,8 @@
       "tagline": "Pasión con Impacto",
       "back": "← Inicio"
     },
-    "roleLabel": "Rol de Emilio",
-    "role": "Vicepresidente y Líder de Electrónica y Aviónica de un equipo de 30 integrantes. Lidera el área de electrónica de 9 personas y capacita a los nuevos integrantes en diseño y ensamble de computadoras de vuelo.",
+    "roleLabel": "Mi rol",
+    "role": "Vicepresidente y Líder de Electrónica y Aviónica de un equipo de 30 integrantes. Lidero el área de electrónica y aviónica de 9 integrantes y capacito a los nuevos integrantes en diseño y ensamble de computadoras de vuelo.",
     "sectionsLabel": "Secciones",
     "lasc": {
       "title": "LASC 2026, Brasil",
@@ -755,7 +758,7 @@
     },
     "newgen": {
       "title": "Formación de la nueva generación",
-      "lead": "Para los aspirantes de la tercera generación de Ignitia, Emilio enseñó el diseño de computadoras de vuelo con una serie de retos en Altium Designer, cada uno un paso que los nuevos integrantes podían resolver por su cuenta. Después diseñaron VEGA v1.3, una computadora de vuelo simplificada, con los esquemáticos de IGNIS como referencia y sus consejos, pero el diseño es suyo.",
+      "lead": "Para los aspirantes de la tercera generación de Ignitia, enseñé diseño de computadoras de vuelo con una serie de retos en Altium Designer, cada uno un paso que podían resolver por su cuenta. Después diseñaron VEGA v1.3, una computadora de vuelo simplificada, con los esquemáticos de IGNIS como referencia y mis consejos. El diseño es suyo.",
       "items": [
         { "label": "Método", "text": "Retos en Altium Designer que avanzan desde ejercicios pequeños hasta una placa completa." },
         { "label": "Hardware", "text": "ESP32-DevKitC-32E, RFM95W LoRa 915 MHz, BMP180, MPU-6050, microSD y dos canales pirotécnicos optoaislados con detección de continuidad." },
@@ -767,7 +770,7 @@
     },
     "fil": {
       "title": "FIL Guadalajara 2026",
-      "lead": "Todo el equipo presentó lo que hicimos para llegar a LASC 2026 en el stand del Tecnológico de Monterrey en la Feria Internacional del Libro de Guadalajara. Emilio, como Vicepresidente y Líder de Electrónica y Aviónica, presentó la electrónica y la aviónica."
+      "lead": "Todo el equipo presentó lo que hicimos para llegar a LASC 2026 en el stand del Tecnológico de Monterrey en la Feria Internacional del Libro de Guadalajara. Como Vicepresidente y Líder de Electrónica y Aviónica, presenté la electrónica y la aviónica."
     },
     "other": {
       "title": "Otras actividades",
@@ -786,7 +789,7 @@
     },
     "history": {
       "title": "Historia del equipo",
-      "lead": "Misiones y resultados desde la fundación del equipo, incluidos los de antes de que Emilio se uniera en agosto de 2025."
+      "lead": "Misiones y resultados desde la fundación del equipo, incluidos los de antes de que me uniera en agosto de 2025."
     },
     "timeline": {
       "items": [
@@ -839,7 +842,7 @@
         {
           "year": "Oct–Dic 2026",
           "event": "Reto de reclutamiento de la tercera generación",
-          "detail": "Emilio capacitó a los nuevos integrantes de electrónica, que diseñaron por su cuenta la computadora de vuelo VEGA v1.3"
+          "detail": "Capacité a los nuevos integrantes de electrónica, que diseñaron por su cuenta la computadora de vuelo VEGA v1.3"
         },
         {
           "year": "10 Dic 2026",
@@ -849,7 +852,7 @@
         {
           "year": "Dic 2026",
           "event": "FIL Guadalajara 2026",
-          "detail": "Todo el equipo presentó el camino hacia LASC 2026 en el stand del Tec de Monterrey; Emilio presentó la electrónica y la aviónica"
+          "detail": "Todo el equipo presentó el camino hacia LASC 2026 en el stand del Tec de Monterrey; yo presenté la electrónica y la aviónica"
         }
       ]
     }
@@ -903,7 +906,7 @@
     "techs": ["Arduino","Sensores","Bluetooth / Wi-Fi","Interfaz web","Energía solar"],
     "whatLabel": "Qué es",
     "what": "Sistema de riego vertical automatizado con Arduino, sensores, bombas y energía solar. Atiende seis Objetivos de Desarrollo Sostenible de la ONU.",
-    "roleLabel": "Rol de Emilio"
+    "roleLabel": "Mi rol"
   },
   "techo": {
     "hero": {
@@ -916,7 +919,7 @@
       "locationLabel": "Ubicación",
       "back": "← Inicio"
     },
-    "description": "Construyendo viviendas de emergencia junto con familias en comunidades vulnerables de Jalisco, primero como voluntario y después liderando cuadrillas y monitoreando las cuadrillas de toda una zona.",
+    "description": "Construyo viviendas de emergencia junto con familias en comunidades vulnerables de Jalisco. Empecé como voluntario, después lideré cuadrillas y hoy monitoreo las cuadrillas de toda una zona.",
     "photosSoon": "Fotos próximamente.",
     "builds": [
       {
@@ -987,7 +990,7 @@
         "category": "Competencia",
         "highlight": "9.º",
         "highlightLabel": "de 45 equipos",
-        "title": "Rocket Challenge — categoría 1 km",
+        "title": "Rocket Challenge, categoría 1 km",
         "detail": "9.º de 45 en la categoría de 1 km del Latin American Space Challenge 2026 en Brasil, volando con IGNIS v2.2."
       },
       "lasc26-cansat": {
@@ -995,7 +998,7 @@
         "category": "Competencia",
         "highlight": "9.º",
         "highlightLabel": "de 24 participaciones",
-        "title": "Satellite Challenge — Líder de misión CanSat",
+        "title": "Satellite Challenge, líder de misión CanSat",
         "detail": "9.º de 24 en la categoría PocketQube/CanSat del Latin American Space Challenge 2026 en Brasil, con un CanSat derivado de IGNIS."
       },
       "frc24": {
@@ -1004,14 +1007,14 @@
         "highlight": "WC",
         "highlightLabel": "Clasificado",
         "title": "World Championship Houston 2024",
-        "detail": "Clasificación al FIRST World Championship en Houston, TX, al ganar el Regional Hermosillo — Team Daedalus."
+        "detail": "Clasificación al FIRST World Championship en Houston, TX, al ganar el Regional Hermosillo con Team Daedalus."
       },
       "enmice25-2nd": {
         "source": "ENMICE 2025",
         "category": "Competencia",
         "highlight": "2.º",
         "highlightLabel": "Lugar",
-        "title": "Presentación de proyecto — WIRIKUTA 1.1",
+        "title": "Presentación de proyecto: WIRIKUTA 1.1",
         "detail": "Banco de pruebas para cohetería experimental. 2.º lugar en presentación de proyecto en ENMICE 2025."
       },
       "enmice25-conduct": {
@@ -1027,15 +1030,15 @@
         "category": "Competencia",
         "highlight": "1.er",
         "highlightLabel": "Lugar",
-        "title": "Engineering Expo — Prototipo Físico",
-        "detail": "1.er lugar en la categoría Prototipo Físico de la Engineering Expo 2025 — Ignitia Rocket Lab."
+        "title": "Engineering Expo, Prototipo Físico",
+        "detail": "1.er lugar en la categoría Prototipo Físico de la Engineering Expo 2025 con Ignitia Rocket Lab."
       },
       "toefl": {
         "source": "ETS",
         "category": "Certificación",
         "highlight": "99",
         "highlightLabel": "TOEFL iBT",
-        "title": "C1 CEFR — Inglés académico",
+        "title": "C1 CEFR, inglés académico",
         "detail": "Puntaje de 99 sobre 120. Nivel C1 CEFR. Presentado en abril de 2025."
       },
       "robotics-course": {
@@ -1051,7 +1054,7 @@
         "category": "Académico",
         "highlight": "96",
         "highlightLabel": "Promedio / 100",
-        "title": "Mención Honorífica — Prepa Bicultural",
+        "title": "Mención Honorífica, Prepa Bicultural",
         "detail": "Promedio 96/100. Mención honorífica otorgada al graduarse de la Prepa Bicultural — mayo de 2025."
       }
     }
@@ -1059,18 +1062,12 @@
   "boot": {
     "skip": "CLIC PARA OMITIR"
   },
-  "tags": {
-    "rocketry": "Cohetería",
-    "robotics": "Robótica",
-    "volunteering": "Voluntariado",
-    "sustainability": "Sostenibilidad"
-  },
   "seo": {
     "magnis": "MAGNIS v1, la estación terrena LoRa de IGNIS: dos receptores con una antena omni y una Yagi, registro en microSD y telemetría en vivo. ESP32, 915 MHz.",
     "home": "Estudiante de Ingeniería en Electrónica y Semiconductores en el Tec de Monterrey. Diseñador principal de IGNIS, una computadora de vuelo de cohete de código abierto que voló en LASC 2026.",
     "ignis": "IGNIS, una computadora de vuelo de cohete de código abierto para Ignitia Rocket Lab: ESP32-S3, telemetría LoRa, GNSS, IMU y dos canales pirotécnicos. La v2.2 voló en LASC 2026. Historial de revisiones, análisis de fallas y datos de vuelo.",
     "satellite": "CanSat de Ignitia Rocket Lab para LASC 2026, derivado de IGNIS, con medición de vibraciones, telemetría LoRa y recuperación independiente con paracaídas. Emilio fue líder de misión.",
-    "ignitia": "Ignitia Rocket Lab, equipo de cohetería estudiantil de 30 integrantes del Tec de Monterrey. Emilio es Vicepresidente y Líder de Electrónica y Aviónica, y lidera el área de electrónica de 9 personas.",
+    "ignitia": "Ignitia Rocket Lab, equipo de cohetería estudiantil de 30 integrantes del Tec de Monterrey. Emilio es Vicepresidente y Líder de Electrónica y Aviónica, y lidera el área de electrónica y aviónica de 9 integrantes.",
     "frc": "Tres temporadas con el equipo Daedalus 7102 de FIRST Robotics Competition, incluido el Campeonato Mundial 2024 en Houston, al que clasificó ganando el Regional Hermosillo.",
     "wgs": "Water Growth Solutions: riego vertical automatizado con Arduino, sensores, bombas y energía solar. Emilio desarrolló el código de Arduino, el sistema electrónico de control y la interfaz web.",
     "techo": "Construcción de vivienda de emergencia junto a familias de comunidades vulnerables de Jalisco con TECHO México, primero como voluntario y después liderando cuadrillas.",

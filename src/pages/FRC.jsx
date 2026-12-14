@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Tag } from '../components/ui'
 import Gallery from '../components/Gallery'
 import { usePageTitle } from '../hooks/usePageTitle'
 
@@ -39,9 +38,6 @@ export default function FRC() {
       <section style={{ padding: '64px 0 48px', borderBottom: '1px solid var(--divider)' }}>
         <div style={wrap}>
           <Link to="/" className="back-link">{t('frc.hero.back')}</Link>
-          <div style={{ display: 'flex', gap: 8, marginBottom: 20, flexWrap: 'wrap' }}>
-            {[t('tags.robotics'), 'FIRST', 'Team Daedalus 7102'].map((tag) => <Tag key={tag}>{tag}</Tag>)}
-          </div>
           <h1 style={{ fontSize: 'clamp(32px, 5vw, 52px)', fontWeight: 700, color: 'var(--text-primary)', letterSpacing: '-0.03em', lineHeight: 1.05, marginBottom: 24 }}>
             {t('frc.hero.title')}
           </h1>
@@ -58,8 +54,7 @@ export default function FRC() {
             ))}
           </dl>
 
-          <div style={{ display: 'flex', gap: 16, alignItems: 'center', border: '1px solid var(--border)', background: 'var(--card)', padding: '20px 24px', borderRadius: 'var(--radius-sm)', maxWidth: 760 }}>
-            <div style={{ width: 3, alignSelf: 'stretch', background: 'var(--accent-white)', flexShrink: 0 }} />
+          <div style={{ borderTop: '1px solid var(--border)', paddingTop: 20, maxWidth: 760 }}>
             <div>
               <div style={{ ...mono, fontSize: 11, color: 'var(--text-secondary)', marginBottom: 6 }}>{t('frc.achievementLabel')}</div>
               <div style={{ fontSize: 16, color: 'var(--text-primary)', fontWeight: 500, lineHeight: 1.5 }}>{t('frc.achievement')}</div>
@@ -81,8 +76,8 @@ export default function FRC() {
                 <h2 style={{ fontSize: 22, fontWeight: 600, color: 'var(--text-primary)', letterSpacing: '-0.01em', marginBottom: 10 }}>{s.role}</h2>
                 <p style={{ fontSize: 15, color: 'var(--text-secondary)', lineHeight: 1.7, maxWidth: '64ch' }}>{s.highlights}</p>
                 {s.featured && (
-                  <div style={{ marginTop: 14, display: 'inline-flex', border: '1px solid var(--border)', padding: '4px 10px', ...mono, fontSize: 11, color: 'var(--accent-white)', borderRadius: 'var(--radius-sm)' }}>
-                    ★ {t('frc.qualifier')}
+                  <div style={{ marginTop: 14, fontSize: 14, fontWeight: 600, color: 'var(--accent-white)' }}>
+                    {t('frc.qualifier')}
                   </div>
                 )}
               </div>

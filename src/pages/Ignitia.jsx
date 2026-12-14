@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Tag } from '../components/ui'
+import { Award } from 'lucide-react'
 import Gallery from '../components/Gallery'
 import { usePageTitle } from '../hooks/usePageTitle'
 
@@ -9,7 +9,7 @@ const wrap = { maxWidth: 1100, margin: '0 auto', padding: '0 24px' }
 const mono = { fontFamily: 'var(--font-mono)' }
 const section = { padding: '80px 0', borderBottom: '1px solid var(--divider)' }
 const h2 = { fontSize: 'clamp(26px, 3.5vw, 36px)', fontWeight: 600, color: 'var(--text-primary)', letterSpacing: '-0.02em', lineHeight: 1.15, marginBottom: 16 }
-const lead = { fontSize: 16, color: 'var(--text-secondary)', lineHeight: 1.75, maxWidth: '66ch', marginBottom: 40 }
+const lead = { fontSize: 16, color: 'var(--text-secondary)', lineHeight: 1.75, maxWidth: '62ch', marginBottom: 40 }
 
 const LINKS = {
   website: 'https://ignitia.space',
@@ -22,8 +22,10 @@ function ResultBoxes({ items }) {
   return (
     <div className="cgrid result-grid" style={{ marginBottom: 48 }}>
       {items.map((r) => (
-        <div key={r.label} style={{ border: '1px solid var(--border)', background: 'var(--card)', padding: '24px', borderRadius: 'var(--radius-sm)' }}>
-          <div style={{ ...mono, fontSize: 'clamp(28px, 4vw, 40px)', fontWeight: 600, color: 'var(--text-primary)', letterSpacing: '-0.03em', lineHeight: 1, marginBottom: 10 }}>{r.value}</div>
+        <div key={r.label} style={{ borderTop: '1px solid var(--border)', paddingTop: 20 }}>
+          <div style={{ ...mono, fontSize: 'clamp(28px, 4vw, 40px)', fontWeight: 600, color: 'var(--text-primary)', letterSpacing: '-0.03em', lineHeight: 1, marginBottom: 10 }}>
+            {r.value === '★' ? <Award size="1em" strokeWidth={1.75} role="img" aria-label={r.label} /> : r.value}
+          </div>
           <div style={{ fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.5 }}>{r.label}</div>
         </div>
       ))}
@@ -99,18 +101,13 @@ export default function Ignitia() {
           <Link to="/" className="back-link">{t('ignitia.hero.back')}</Link>
           <div className="techo-hero">
           <div>
-          <div style={{ display: 'flex', gap: 8, marginBottom: 20, flexWrap: 'wrap' }}>
-            <Tag amber>LASC 2026</Tag>
-            <Tag>{t('tags.rocketry')}</Tag>
-            <Tag>Tec de Monterrey</Tag>
-          </div>
           <h1 style={{ fontSize: 'clamp(36px, 6vw, 60px)', fontWeight: 700, color: 'var(--text-primary)', letterSpacing: '-0.035em', lineHeight: 1.02, marginBottom: 12 }}>
             {t('ignitia.hero.title')}
           </h1>
           <div style={{ fontSize: 15, color: 'var(--text-secondary)', marginBottom: 6 }}>{t('ignitia.hero.subtitle')}</div>
           <div style={{ ...mono, fontSize: 13, color: 'var(--amber)', marginBottom: 32 }}>{t('ignitia.hero.tagline')}</div>
 
-          <div style={{ border: '1px solid var(--border)', background: 'var(--card)', padding: '18px 20px', borderRadius: 'var(--radius-sm)', maxWidth: 760, marginBottom: 28 }}>
+          <div style={{ borderTop: '1px solid var(--border)', paddingTop: 18, maxWidth: 760, marginBottom: 28 }}>
             <div style={{ ...mono, fontSize: 11, color: 'var(--text-secondary)', marginBottom: 6 }}>{t('ignitia.roleLabel')}</div>
             <div style={{ fontSize: 15, color: 'var(--text-primary)', lineHeight: 1.6 }}>{t('ignitia.role')}</div>
           </div>
@@ -137,8 +134,7 @@ export default function Ignitia() {
       {/* ── LASC 2026 ── */}
       <section id="lasc" style={section}>
         <div style={wrap}>
-          <div style={{ display: 'flex', gap: 8, marginBottom: 16 }}><Tag amber>LASC 2026</Tag></div>
-          <h2 className="title-bar" style={h2}>{t('ignitia.lasc.title')}</h2>
+          <h2 style={h2}>{t('ignitia.lasc.title')}</h2>
           <p style={lead}>{t('ignitia.lasc.lead')}</p>
           <ResultBoxes items={list('ignitia.lasc.results')} />
 
@@ -167,7 +163,7 @@ export default function Ignitia() {
       {/* ── ENMICE 2025 ── */}
       <section id="enmice" style={section}>
         <div style={wrap}>
-          <h2 className="title-bar" style={h2}>{t('ignitia.enmice.title')}</h2>
+          <h2 style={h2}>{t('ignitia.enmice.title')}</h2>
           <p style={lead}>{t('ignitia.enmice.lead')}</p>
           <ResultBoxes items={list('ignitia.enmice.results')} />
           <Gallery items={enmicePhotos} variant="carousel" />
@@ -177,7 +173,7 @@ export default function Ignitia() {
       {/* ── TEST FLIGHTS ── */}
       <section id="flights" style={section}>
         <div style={wrap}>
-          <h2 className="title-bar" style={h2}>{t('ignitia.flights.title')}</h2>
+          <h2 style={h2}>{t('ignitia.flights.title')}</h2>
           <p style={lead}>{t('ignitia.flights.lead')}</p>
           <ul style={{ listStyle: 'none', borderTop: '1px solid var(--border)', marginBottom: 48, maxWidth: 760 }}>
             {list('ignitia.flights.items').map((it) => (
@@ -197,7 +193,7 @@ export default function Ignitia() {
       {/* ── TRAINING THE NEW GENERATION (VEGA) ── */}
       <section id="newgen" style={section}>
         <div style={wrap}>
-          <h2 className="title-bar" style={h2}>{t('ignitia.newgen.title')}</h2>
+          <h2 style={h2}>{t('ignitia.newgen.title')}</h2>
           <p style={lead}>{t('ignitia.newgen.lead')}</p>
           <ul style={{ listStyle: 'none', borderTop: '1px solid var(--border)', marginBottom: 32, maxWidth: 760 }}>
             {list('ignitia.newgen.items').map((it) => (
@@ -217,7 +213,7 @@ export default function Ignitia() {
       {/* ── FIL GUADALAJARA 2026 ── */}
       <section id="fil" style={section}>
         <div style={wrap}>
-          <h2 className="title-bar" style={h2}>{t('ignitia.fil.title')}</h2>
+          <h2 style={h2}>{t('ignitia.fil.title')}</h2>
           <p style={lead}>{t('ignitia.fil.lead')}</p>
           <Gallery items={filPhotos} columns={3} aspect="4 / 5" />
         </div>
@@ -226,23 +222,25 @@ export default function Ignitia() {
       {/* ── OTHER ACTIVITIES ── */}
       <section id="other" style={section}>
         <div style={wrap}>
-          <h2 className="title-bar" style={h2}>{t('ignitia.other.title')}</h2>
-          <div className="cgrid ach-grid">
+          <h2 style={h2}>{t('ignitia.other.title')}</h2>
+          <ul style={{ listStyle: 'none', borderTop: '1px solid var(--border)', maxWidth: 760 }}>
             {list('ignitia.other.items').map((it) => (
-              <div key={it.title} style={{ border: '1px solid var(--border)', background: 'var(--card)', padding: '24px', borderRadius: 'var(--radius-sm)' }}>
-                <div style={{ ...mono, fontSize: 12, color: 'var(--text-secondary)', marginBottom: 8 }}>{it.year}</div>
-                <div style={{ fontSize: 16, fontWeight: 600, color: 'var(--text-primary)', marginBottom: 6 }}>{it.title}</div>
-                <div style={{ fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.6 }}>{it.desc}</div>
-              </div>
+              <li key={it.title} className="timeline-row" style={{ display: 'grid', gridTemplateColumns: '120px 1fr', gap: 24, padding: '18px 0', borderBottom: '1px solid var(--border)' }}>
+                <div style={{ ...mono, fontSize: 12, color: 'var(--text-secondary)', paddingTop: 2 }}>{it.year}</div>
+                <div>
+                  <div style={{ fontSize: 15, fontWeight: 600, color: 'var(--text-primary)', marginBottom: 4 }}>{it.title}</div>
+                  <div style={{ fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.6 }}>{it.desc}</div>
+                </div>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
       {/* ── TEAM HISTORY ── */}
       <section id="history" style={{ ...section, borderBottom: 'none' }}>
         <div style={wrap}>
-          <h2 className="title-bar" style={h2}>{t('ignitia.history.title')}</h2>
+          <h2 style={h2}>{t('ignitia.history.title')}</h2>
           <p style={lead}>{t('ignitia.history.lead')}</p>
           <div style={{ maxWidth: 360, marginBottom: 40 }}>
             <Gallery items={[{ src: `${P}/ignitia/team-atrium.jpg`, caption: c('ignitia.teamAtrium') }]} columns={1} aspect="3 / 4" />

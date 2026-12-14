@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Tag } from '../components/ui'
 import Gallery from '../components/Gallery'
 import { usePageTitle } from '../hooks/usePageTitle'
 
@@ -50,9 +49,6 @@ export default function TECHO() {
           <Link to="/" className="back-link">{t('techo.hero.back')}</Link>
           <div className="techo-hero">
             <div>
-              <div style={{ display: 'flex', gap: 8, marginBottom: 20, flexWrap: 'wrap' }}>
-                {[t('tags.volunteering'), 'TECHO', 'Jalisco'].map((tag) => <Tag key={tag}>{tag}</Tag>)}
-              </div>
               <h1 style={{ fontSize: 'clamp(32px, 5vw, 52px)', fontWeight: 700, color: 'var(--text-primary)', letterSpacing: '-0.03em', lineHeight: 1.05, marginBottom: 20 }}>
                 {t('techo.hero.title')}
               </h1>
