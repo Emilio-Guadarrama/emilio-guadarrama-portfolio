@@ -172,7 +172,7 @@ Technical font:   JetBrains Mono
 - Honorable Mention — Bicultural High School · GPA 96/100 · Tec de Monterrey · May 2025
 
 #### Contact
-- Email: emilio.guadarrama@outlook.com
+- Email: emilio@emilioguadarrama.com
 - GitHub: https://github.com/Emilio-Guadarrama
 - LinkedIn: https://www.linkedin.com/in/emilioguadarrama/
 - Location: Monterrey, Nuevo León, Mexico
@@ -504,7 +504,7 @@ Originals live in `brand_assets/photos/`. The site serves resized copies from
 
 | Channel | Value |
 |---|---|
-| Email | emilio.guadarrama@outlook.com |
+| Email | emilio@emilioguadarrama.com |
 | GitHub | https://github.com/Emilio-Guadarrama |
 | LinkedIn | https://www.linkedin.com/in/emilioguadarrama/ |
 | Location | Monterrey, Nuevo León, Mexico |
