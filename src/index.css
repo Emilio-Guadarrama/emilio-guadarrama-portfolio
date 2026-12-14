@@ -176,12 +176,20 @@ textarea::placeholder {
 
 /* ── Contact form ──────────────────────────────────────────────────── */
 .contact-form-grid { gap: 48px; }
+.contact-toggle { display: none !important; }
 
 @media (max-width: 768px) {
   .contact-form-grid {
     grid-template-columns: 1fr !important;
     gap: 40px !important;
   }
+}
+
+/* Phones: a button opens the terminal form, so the section stays short */
+@media (max-width: 760px) {
+  .contact-form-grid { gap: 12px !important; }
+  .contact-toggle { display: inline-flex !important; width: 100%; }
+  .contact-panel:not(.is-open) { display: none; }
 }
 
 /* ── Centered card grid ────────────────────────────────────────────
@@ -1163,6 +1171,23 @@ a:focus-visible .card-cta { color: var(--text-primary); }
   .stat-value { font-size: 18px; }
 }
 
+
+/* ── Home on phones: half the space around each section ────────────── */
+@media (max-width: 760px) {
+  #projects, #skills, #more-projects, #experience,
+  #achievements, #education, #volunteering, #contact {
+    padding-top: 40px !important; padding-bottom: 40px !important;
+  }
+  #more-projects .section-heading, #experience .section-heading,
+  #achievements .section-heading, #education .section-heading,
+  #skills .section-heading, #contact .section-heading { margin-bottom: 20px !important; }
+
+  /* Languages: one line each, without the level bars */
+  .edu-grid { gap: 20px; }
+  .lang-row { padding: 10px 0; }
+  .lang-head { margin-bottom: 0 !important; }
+  .lang-bar { display: none; }
+}
 
 /* ── MobileCollapse ────────────────────────────────────────────────── */
 .m-collapse > summary {
