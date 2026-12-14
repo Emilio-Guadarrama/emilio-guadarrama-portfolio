@@ -32,6 +32,8 @@ export default function Radar() {
   const { t } = useTranslation()
   usePageTitle(t('titles.radar'))
   const list = (k) => t(k, { returnObjects: true })
+  // Keep the model name on one line: phones otherwise break it at its hyphen.
+  const [titleStart, titleEnd] = t('radar.hero.title').split('SPECULA-1')
 
   const display = [['display-radar', 'radarView'], ['display-graphs', 'graphsView']].map(([file, key]) => ({
     src: `${P}/${file}.jpg`,
@@ -51,7 +53,7 @@ export default function Radar() {
         <div style={wrap}>
           <Link to="/" className="back-link">{t('radar.hero.back')}</Link>
           <h1 style={{ fontSize: 'clamp(32px, 5vw, 52px)', fontWeight: 700, color: 'var(--text-primary)', letterSpacing: '-0.03em', lineHeight: 1.05, marginBottom: 12 }}>
-            {t('radar.hero.title')}
+            {titleStart}<span style={{ whiteSpace: 'nowrap' }}>SPECULA-1</span>{titleEnd}
           </h1>
           <div style={{ fontSize: 15, color: 'var(--text-secondary)', marginBottom: 24 }}>{t('radar.hero.role')}</div>
           <p style={{ fontSize: 17, color: 'var(--text-primary)', lineHeight: 1.7, maxWidth: '62ch', marginBottom: 16 }}>{t('radar.hero.intro')}</p>
