@@ -73,11 +73,16 @@ export default function IGNIS() {
   ]
   const buildPhotos = [
     { src: `${P}/ignis/v2-bench.jpg`, caption: c('ignis.bench') },
+    { src: `${P}/ignis/v2-vise.jpg`, caption: c('ignis.vise') },
     { src: `${P}/ignis/v2-reflow.jpg`, caption: c('ignis.reflow') },
     { src: `${P}/ignis/v2-bare-board.jpg`, caption: c('ignis.bareBoard') },
+    { src: `${P}/ignis/v22-five-boards.jpg`, caption: c('ignis.fiveBoards') },
     { video: `${P}/ignis/v2-pyro-bench-test.mp4`, poster: `${P}/ignis/v2-pyro-bench-test-poster.jpg`, caption: c('ignis.pyroBench') },
     { video: `${P}/ignis/v2-pyro-command-test-upright.mp4`, poster: `${P}/ignis/v2-pyro-command-test-poster.jpg`, caption: c('ignis.pyroCommand') },
     { src: `${P}/ignis/v2-assembled.jpg`, caption: c('ignis.assembled') },
+    { video: `${P}/ignis/v2-powered.mp4`, poster: `${P}/ignis/v2-powered-poster.jpg`, caption: c('ignis.powered') },
+    { src: `${P}/ignis/v22-v4-boards.jpg`, caption: c('ignis.v22v4') },
+    { src: `${P}/ignis/ground-antenna.jpg`, caption: c('ignis.groundAntenna') },
     { src: `${P}/ignis/v2-silkscreen.jpg`, caption: c('ignis.silkscreen') },
   ]
   // PCB viewer: one view at a time, chosen from the labelled thumbnails
