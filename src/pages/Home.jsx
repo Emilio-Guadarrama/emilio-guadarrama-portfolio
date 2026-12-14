@@ -13,7 +13,7 @@ import Experience from '../components/Experience'
 import { thumb } from '../components/thumb'
 import { ChevronDown } from 'lucide-react'
 
-/* ── Hero entrance variants (unchanged) ─────────────────────────────── */
+/* ── Hero entrance variants ─────────────────────────────────────────── */
 const fadeUp = {
   hidden: { opacity: 0, y: 20 },
   visible: (i = 0) => ({
@@ -22,8 +22,14 @@ const fadeUp = {
   }),
 }
 
+// The first screen is in the HTML and must be readable at once, so the hero
+// only fades in when Home is opened again from another page
+let firstVisit = true
 
 export default function Home() {
+  const [enter] = useState(() => (firstVisit ? false : 'hidden'))
+  useEffect(() => { firstVisit = false }, [])
+
   const { t, i18n } = useTranslation()
   usePageTitle(t('titles.home'))
   const stats        = t('stats',              { returnObjects: true })
@@ -53,37 +59,37 @@ export default function Home() {
             {/* Phones: small photo next to the name (the photo column is hidden below 768px) */}
             <div className="hero-id">
             <img src="/photos/hero-studio.jpg" alt="Emilio Guadarrama" className="hero-avatar" width={72} height={72} />
-            <motion.h1 initial="hidden" animate="visible" variants={fadeUp} custom={0} className="hero-name"
+            <motion.h1 initial={enter} animate="visible" variants={fadeUp} custom={0} className="hero-name"
               style={{ fontSize: 'clamp(42px, 6.4vw, 76px)', fontWeight: 700, color: '#f0f0f0',
                 letterSpacing: '-0.04em', lineHeight: 1, marginBottom: 20 }}>
               Emilio Guadarrama
             </motion.h1>
             </div>
 
-            <motion.p initial="hidden" animate="visible" variants={fadeUp} custom={1} className="hero-headline">
+            <motion.p initial={enter} animate="visible" variants={fadeUp} custom={1} className="hero-headline">
               {t('hero.headline')}
             </motion.p>
 
-            <motion.p initial="hidden" animate="visible" variants={fadeUp} custom={2} className="hero-who">
+            <motion.p initial={enter} animate="visible" variants={fadeUp} custom={2} className="hero-who">
               {t('hero.who')}
             </motion.p>
 
-            <motion.p initial="hidden" animate="visible" variants={fadeUp} custom={3} className="hero-desc">
+            <motion.p initial={enter} animate="visible" variants={fadeUp} custom={3} className="hero-desc">
               {t('hero.description')}
             </motion.p>
 
-            <motion.p initial="hidden" animate="visible" variants={fadeUp} custom={4} className="hero-open">
+            <motion.p initial={enter} animate="visible" variants={fadeUp} custom={4} className="hero-open">
               {t('hero.openTo')}
             </motion.p>
 
-            <motion.div initial="hidden" animate="visible" variants={fadeUp} custom={5} className="hero-actions">
+            <motion.div initial={enter} animate="visible" variants={fadeUp} custom={5} className="hero-actions">
               <CVDropdown label={t('hero.downloadCV')} />
               <Link to="/projects/ignis" className="hero-btn hero-btn-secondary">
                 {t('hero.ignis')}
               </Link>
             </motion.div>
 
-            <motion.ul initial="hidden" animate="visible" variants={fadeUp} custom={6} className="hero-links">
+            <motion.ul initial={enter} animate="visible" variants={fadeUp} custom={6} className="hero-links">
               <li>
                 <a href="mailto:emilio@emilioguadarrama.com" className="hero-link">
                   <EmailIcon /> {t('hero.email')}
@@ -102,7 +108,7 @@ export default function Home() {
             </motion.ul>
           </div>
 
-          <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }}
+          <motion.div initial={enter && { opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
             className="hero-photo-wrap" style={{ flexShrink: 0 }}>
             <div style={{ width: 240, height: 300, border: '1px solid #242424', overflow: 'hidden', borderRadius: 'var(--radius-md)' }}>
@@ -265,7 +271,7 @@ export default function Home() {
                       <p style={{ fontSize: 14, color: '#c8c8c8', lineHeight: 1.6 }}>{ach.desc}</p>
                     </div>
                     {ach.logo && (
-                      <img src={`/logos/${ach.logo}.png`} alt={ach.org} className="ach-logo" />
+                      <img src={`/logos/${ach.logo}.png`} alt={ach.org} loading="lazy" className="ach-logo" />
                     )}
                   </motion.div>
                 ))}

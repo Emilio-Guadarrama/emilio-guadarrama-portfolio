@@ -13,6 +13,7 @@ import { useTranslation } from 'react-i18next'
 import { Lightbox } from './Gallery'
 import { thumb } from './thumb'
 import RetryImg from './RetryImg'
+import { useBrowserValue } from '../hooks/useBrowserValue'
 
 // Captions come from captions.<key> in the translation files
 const PHOTOS = [
@@ -57,7 +58,8 @@ function wrap(x, half) {
 
 export default function PhotoStrip() {
   const { t } = useTranslation()
-  const reduceMotion = useReducedMotion()
+  const prefersReduced = useReducedMotion()
+  const reduceMotion = useBrowserValue(() => prefersReduced, false)
   const items = PHOTOS.map((p) => ({ src: p.src, focus: p.focus, caption: t(p.caption) }))
 
   const [open, setOpen] = useState(null)
@@ -206,7 +208,8 @@ export default function PhotoStrip() {
         </div>
       </div>
 
-      {createPortal(
+      {/* No document while the home page is rendered to HTML at build time */}
+      {typeof document !== 'undefined' && createPortal(
         <AnimatePresence>
           {open !== null && <Lightbox items={items} index={open} setIndex={setOpen} onClose={close} />}
         </AnimatePresence>,

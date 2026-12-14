@@ -1,12 +1,13 @@
-// Runs after `vite build`. Writes one HTML file per route into dist/ with that
-// route's own title, description, canonical and share tags in the initial
-// markup, so crawlers and link previews that do not run JavaScript see the
+// Runs after `vite build` and the server build of src/entry-server.jsx. Writes
+// one HTML file per route into dist/ with that route's own title, description,
+// canonical and share tags in the initial markup, so crawlers and link previews
+// that do not run JavaScript see the
 // right page. Vercel serves a real file before the SPA rewrite, so
 // /projects/ignis gets dist/projects/ignis/index.html. The app still mounts
 // normally and RouteMeta keeps the head correct afterwards.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 import { ROUTES, SITE_URL } from '../src/seo/routes.js'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -47,3 +48,51 @@ for (const { path, key, image } of ROUTES) {
   writeFileSync(join(dir, 'index.html'), html)
   console.log(`prerendered ${path}`)
 }
+
+/* ── Home ─────────────────────────────────────────────────────────────
+   Also gets its content in the HTML, so it can be read before the script
+   arrives. Written after the loop: the other routes and unknown addresses
+   keep the loading shell. The language is stored in the browser, so both
+   are included and a small script picks before anything is painted. */
+process.env.NODE_ENV = 'production'
+const { renderHome } = await import(pathToFileURL(join(root, 'dist-ssr/entry-server.js')).href)
+
+const shellPattern = /<div id="root">([\s\S]*)<\/div>(?=\s*<\/body>)/
+const shellMatch = template.match(shellPattern)
+if (!shellMatch) throw new Error('Template tag not found: <div id="root">')
+// The shell's own script translates its labels; scripts in a <template> do not run
+const shellScript = shellMatch[1].match(/<script>([\s\S]*?)<\/script>/)?.[1] ?? ''
+const shell = shellMatch[1].replace(/<script>[\s\S]*?<\/script>/, '')
+
+// Hide the English home until the script below has swapped it, if it must
+const early = `<script>
+      try { var es = localStorage.getItem('lang') === 'es' } catch (e) { /* storage blocked */ }
+      if (es || location.pathname !== '/') document.documentElement.classList.add('swap')
+    </script>
+    <style>.swap #root { display: none; }</style>
+  </head>`
+
+const body = `<div id="root" data-prerendered="en">${renderHome('en')}</div>
+    <template id="home-es">${renderHome('es')}</template>
+    <template id="boot-shell">${shell}</template>
+    <script>
+      (function () {
+        var page = document.documentElement
+        if (!page.classList.contains('swap')) return
+        var root = document.getElementById('root')
+        if (location.pathname !== '/') {
+          root.removeAttribute('data-prerendered')
+          root.innerHTML = document.getElementById('boot-shell').innerHTML
+          ${shellScript.trim()}
+        } else {
+          page.lang = 'es'
+          root.dataset.prerendered = 'es'
+          root.innerHTML = document.getElementById('home-es').innerHTML
+        }
+        page.classList.remove('swap')
+      })()
+    </script>`
+
+if (!template.includes('</head>')) throw new Error('Template tag not found: </head>')
+writeFileSync(join(dist, 'index.html'), template.replace('</head>', () => early).replace(shellPattern, () => body))
+console.log('prerendered /')
