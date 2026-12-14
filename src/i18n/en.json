@@ -942,6 +942,15 @@
     "roleLabel": "My role",
     "role": "Vice President and Electronics & Avionics Lead of a 30-member team. I lead the 9-member electronics & avionics area and train new members in flight-computer design and assembly.",
     "sectionsLabel": "Sections",
+    "nav": {
+      "lasc": "LASC 2026",
+      "enmice": "ENMICE 2025",
+      "flights": "Test flights",
+      "newgen": "New generation",
+      "fil": "FIL 2026",
+      "other": "Other",
+      "history": "History"
+    },
     "lasc": {
       "title": "LASC 2026, Brazil",
       "lead": "At the Latin American Space Challenge 2026 the team flew IGNIS 1 in the Rocket Challenge 1 km category, with IGNIS v2.2 as its primary flight computer, and entered a CanSat in the Satellite Challenge.",
