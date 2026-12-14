@@ -68,7 +68,7 @@ export default function Experience({ items }) {
                       <div style={{ ...mono, fontSize: 11, color: 'var(--text-secondary)', marginTop: 6 }}>{r.period}</div>
                       {!org.compact && (
                         <>
-                          <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 8, marginTop: 12 }}>
+                          <ul className="exp-bullets" style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 8, marginTop: 12 }}>
                             {r.bullets.map((b, i) => (
                               <li key={i} style={{ display: 'grid', gridTemplateColumns: '16px 1fr', fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.65, maxWidth: '72ch' }}>
                                 <span aria-hidden="true" style={{ color: 'var(--text-muted)' }}>–</span>
