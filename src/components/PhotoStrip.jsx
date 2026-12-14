@@ -3,13 +3,15 @@
  * phone) to scroll it by hand; click a photo to open it in the viewer.
  * With reduced motion it stays still and can still be dragged.
  * Keyboard focus pauses it and brings the focused photo to the centre.
- * A button above the row stops and restarts it.
+ * A button above the row stops and restarts it; on phones it is an icon
+ * in the row's bottom-right corner.
  * ─────────────────────────────────────────────────────────────────── */
 
 import { useState, useRef, useEffect } from 'react'
 import { createPortal } from 'react-dom'
 import { AnimatePresence, useReducedMotion } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
+import { Pause, Play } from 'lucide-react'
 import { Lightbox } from './Gallery'
 import { thumb } from './thumb'
 import RetryImg from './RetryImg'
@@ -166,45 +168,50 @@ export default function PhotoStrip() {
 
   return (
     <section className="photo-strip" aria-label={t('gallery.all')}>
-      {/* The strip moves on its own, so there is a way to stop it. With
-          reduced motion it never moves and the button is not needed. */}
-      {!reduceMotion && (
-        <div className="photo-strip-controls">
-          <button type="button" className="photo-strip-toggle" onClick={() => setStopped((s) => !s)}>
-            {stopped ? t('gallery.stripPlay') : t('gallery.stripPause')}
-          </button>
-        </div>
-      )}
-      <div
-        ref={rail}
-        className="photo-strip-rail"
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={endDrag}
-        onPointerCancel={endDrag}
-        onPointerLeave={onPointerLeave}
-        onFocus={onFocus}
-        onBlur={onBlur}
-      >
-        <div ref={track} className="photo-strip-track">
-          {[...items, ...items].map((item, i) => {
-            const copy = i >= items.length
-            const idx = i % items.length
-            return (
-              <button
-                key={i}
-                ref={copy ? undefined : (el) => { triggers.current[idx] = el }}
-                type="button"
-                className="photo-strip-item"
-                aria-hidden={copy || undefined}
-                tabIndex={copy ? -1 : undefined}
-                aria-label={copy ? undefined : `${t('gallery.open')}: ${item.caption}`}
-                onClick={() => openAt(idx)}
-              >
-                <RetryImg src={thumb(item.src)} style={{ objectPosition: item.focus }} alt="" loading="lazy" decoding="async" draggable="false" />
-              </button>
-            )
-          })}
+      <div className="photo-strip-frame">
+        {/* The strip moves on its own, so there is a way to stop it. With
+            reduced motion it never moves and the button is not needed. */}
+        {!reduceMotion && (
+          <div className="photo-strip-controls">
+            <button type="button" className="photo-strip-toggle" onClick={() => setStopped((s) => !s)}>
+              {stopped
+                ? <Play className="photo-strip-toggle-icon" size={18} aria-hidden="true" />
+                : <Pause className="photo-strip-toggle-icon" size={18} aria-hidden="true" />}
+              <span className="photo-strip-toggle-text">{stopped ? t('gallery.stripPlay') : t('gallery.stripPause')}</span>
+            </button>
+          </div>
+        )}
+        <div
+          ref={rail}
+          className="photo-strip-rail"
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={endDrag}
+          onPointerCancel={endDrag}
+          onPointerLeave={onPointerLeave}
+          onFocus={onFocus}
+          onBlur={onBlur}
+        >
+          <div ref={track} className="photo-strip-track">
+            {[...items, ...items].map((item, i) => {
+              const copy = i >= items.length
+              const idx = i % items.length
+              return (
+                <button
+                  key={i}
+                  ref={copy ? undefined : (el) => { triggers.current[idx] = el }}
+                  type="button"
+                  className="photo-strip-item"
+                  aria-hidden={copy || undefined}
+                  tabIndex={copy ? -1 : undefined}
+                  aria-label={copy ? undefined : `${t('gallery.open')}: ${item.caption}`}
+                  onClick={() => openAt(idx)}
+                >
+                  <RetryImg src={thumb(item.src)} style={{ objectPosition: item.focus }} alt="" loading="lazy" decoding="async" draggable="false" />
+                </button>
+              )
+            })}
+          </div>
         </div>
       </div>
 
