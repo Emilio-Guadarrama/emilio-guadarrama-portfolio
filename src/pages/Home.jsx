@@ -341,11 +341,11 @@ export default function Home() {
       </section>
 
       {/* ── VOLUNTEERING ─────────────────────────────────────────────── */}
-      <section id="volunteering" style={{ padding: '72px 0', borderBottom: '1px solid #1a1a1a' }}>
+      <section id="volunteering" style={{ padding: '48px 0', borderBottom: '1px solid #1a1a1a' }}>
         <div style={{ maxWidth: 1100, margin: '0 auto', padding: '0 24px' }}>
-          <SectionHeading animate>{t('volunteering.title')}</SectionHeading>
+          <SectionHeading animate mb={16}>{t('volunteering.title')}</SectionHeading>
           <Stagger className="entry-grid" stagger={0.07}>
-            {Array.isArray(volunteering) && volunteering.map((item) => <ProjectEntry key={item.key} project={item} cta={t('volunteering.cta')} media width={530} />)}
+            {Array.isArray(volunteering) && volunteering.map((item) => <ProjectEntry key={item.key} project={item} cta={t('volunteering.cta')} compact />)}
           </Stagger>
         </div>
       </section>
@@ -358,12 +358,12 @@ export default function Home() {
 
 /* ── Project / volunteering entry ──────────────────────────────────
    `feature` gives the photo its own column, large enough to read a board
-   render. `media` puts a wide photo above the text. Without either, or
-   without a photo, it is a text row under a rule. */
-function ProjectEntry({ project, cta, feature, media, row, width = 250 }) {
+   render. `media` puts a wide photo above the text, `compact` a small
+   thumbnail before it. `row` is a text row under a rule, for no photo. */
+function ProjectEntry({ project, cta, feature, media, row, compact }) {
   return (
     <motion.div variants={staggerItem}>
-      <Link to={project.link} className={`entry${feature ? ' entry-feature' : ''}${media ? ' entry-media' : ''}${row ? ' entry-row' : ''}`}>
+      <Link to={project.link} className={`entry${feature ? ' entry-feature' : ''}${media ? ' entry-media' : ''}${row ? ' entry-row' : ''}${compact ? ' entry-compact' : ''}`}>
         <div className="entry-text">
           <h3>{project.name}</h3>
           <p>{project.desc}</p>
@@ -372,7 +372,7 @@ function ProjectEntry({ project, cta, feature, media, row, width = 250 }) {
         {project.image && (
           <img src={feature ? project.image : thumb(project.image)} alt="" loading="lazy" decoding="async"
             srcSet={media && thumb(project.image) !== project.image ? `${thumb(project.image)} 480w, ${project.image} 1280w` : undefined}
-            sizes={media ? `(max-width: 760px) 100vw, ${width}px` : undefined}
+            sizes={media ? '(max-width: 760px) 100vw, 250px' : undefined}
             width={feature ? 1216 : 480} height={feature ? 1320 : 360}
             className={`entry-img${project.imageFit === 'contain' ? ' is-contain' : ''}`} />
         )}

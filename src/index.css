@@ -275,7 +275,6 @@ textarea::placeholder {
 .entry-media .entry-img { order: -1; width: 100%; height: auto; aspect-ratio: 4 / 3; background: var(--card); transition: border-color 0.15s ease; }
 .entry-media .entry-img.is-contain { border: 1px solid var(--border); padding: 20px; }
 .entry-media:hover .entry-img { border-color: var(--amber); }
-.entry-grid .entry-media .entry-img { aspect-ratio: 16 / 10; object-position: center 55%; }
 .entry-text { min-width: 0; }
 /* A project with no photo runs the full width: name, description, link */
 .entry-row { grid-template-columns: minmax(0, 1fr); }
@@ -285,6 +284,12 @@ textarea::placeholder {
   .entry-row h3, .entry-row p { margin-bottom: 0; }
   .entry-row p { max-width: 70ch; }
 }
+/* Volunteering stays in the background: small heading, thumbnail beside the text */
+#volunteering .section-heading { font-size: 22px; }
+.entry-compact { grid-template-columns: 112px minmax(0, 1fr); gap: 16px; padding: 18px 0 4px; }
+.entry-compact .entry-img { order: -1; width: 112px; height: 84px; object-position: center 55%; }
+.entry-compact h3 { font-size: 15px; margin-bottom: 4px; }
+.entry-compact p { font-size: 13px; line-height: 1.6; margin-bottom: 8px; }
 /* MAGNIS: the board render gets its own column so the parts can be read */
 .entry-feature { grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: 48px; align-items: center; }
 .entry-feature h3 { font-size: 26px; letter-spacing: -0.02em; }
@@ -295,7 +300,9 @@ textarea::placeholder {
 }
 @media (max-width: 760px) {
   .entry-grid, .entry-feature, .entry-media-grid { grid-template-columns: minmax(0, 1fr); }
-  .entry-grid { row-gap: 32px; }
+  .entry-grid { row-gap: 16px; }
+  .entry-compact { grid-template-columns: 80px minmax(0, 1fr); gap: 12px; }
+  .entry-compact .entry-img { width: 80px; height: 60px; }
   .entry-feature { gap: 16px; }
   .entry-feature .entry-img { order: -1; max-width: 380px; justify-self: center; }
 }
