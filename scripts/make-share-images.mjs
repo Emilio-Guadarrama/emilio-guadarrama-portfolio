@@ -47,7 +47,7 @@ const html = (c) => `<!doctype html><html><head><meta charset="utf-8">
   .photo.pad img { padding: 24px; }
 </style></head><body>
 <img class="logo" src="${logo}" alt="">
-<div class="host">emilio-guadarrama-portfolio.vercel.app</div>
+<div class="host">emilioguadarrama.com</div>
 <div class="text"><h1>${esc(c.title)}</h1><div class="sub">${esc(c.sub)}</div><div class="tag">${esc(c.tag)}</div></div>
 ${c.photo ? `<div class="photo ${c.fit === 'contain' ? 'pad' : ''}"><img src="${dataUri(c.photo)}" alt=""></div>` : ''}
 </body></html>`
