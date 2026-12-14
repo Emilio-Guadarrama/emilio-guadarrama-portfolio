@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useBrowserValue } from '../hooks/useBrowserValue'
 
 /**
  * Crosshair cursor: 4 short arms and a small centre ring, drawn as one SVG
@@ -10,7 +11,7 @@ export default function Cursor() {
   const ref = useRef(null)
   const [hovering, setHovering] = useState(false)
   const [visible,  setVisible]  = useState(false)
-  const [isTouch] = useState(() => window.matchMedia('(pointer: coarse)').matches)
+  const isTouch = useBrowserValue(() => window.matchMedia('(pointer: coarse)').matches, true)
 
   useEffect(() => {
     if (isTouch) return

@@ -1,24 +1,34 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { StrictMode, startTransition } from 'react'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
-import { MotionConfig } from 'framer-motion'
 import { Analytics } from '@vercel/analytics/react'
 import { SpeedInsights } from '@vercel/speed-insights/react'
-import './i18n/index.js'
+import i18n from './i18n/index.js'
 import './index.css'
-import App from './App.jsx'
+import Root from './Root.jsx'
 
-createRoot(document.getElementById('root')).render(
+const container = document.getElementById('root')
+const app = (
   <StrictMode>
     <BrowserRouter>
-      {/* reducedMotion="user": visitors who ask for less motion get no slides or scale, only fades */}
-      <MotionConfig reducedMotion="user">
-        <App />
-      </MotionConfig>
-      {/* Page views in Vercel Web Analytics; sends nothing from the dev server */}
-      <Analytics />
-      {/* Load times from real visits, in Vercel Speed Insights */}
-      <SpeedInsights />
+      <Root extras={(
+        <>
+          {/* Page views in Vercel Web Analytics; sends nothing from the dev server */}
+          <Analytics />
+          {/* Load times from real visits, in Vercel Speed Insights */}
+          <SpeedInsights />
+        </>
+      )} />
     </BrowserRouter>
-  </StrictMode>,
+  </StrictMode>
 )
+
+// The build writes the home page into the HTML (scripts/prerender-routes.mjs) and
+// marks it with its language: attach to that markup. Everywhere else, and on the
+// dev server, render from scratch.
+if (container.dataset.prerendered === i18n.language) {
+  // As a transition, so React works in short slices and the page keeps responding
+  startTransition(() => { hydrateRoot(container, app) })
+} else {
+  createRoot(container).render(app)
+}
