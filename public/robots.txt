@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://emilio-guadarrama-portfolio.vercel.app/sitemap.xml
+Sitemap: https://emilioguadarrama.com/sitemap.xml

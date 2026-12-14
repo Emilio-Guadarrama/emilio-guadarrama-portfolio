@@ -3,7 +3,7 @@
 // `key` matches titles.<key> and seo.<key> in the i18n files.
 // `image` is the share card for that page (1200x627); the cards in public/og
 // come from scripts/make-share-images.mjs.
-export const SITE_URL = 'https://emilio-guadarrama-portfolio.vercel.app'
+export const SITE_URL = 'https://emilioguadarrama.com'
 
 export const DEFAULT_IMAGE = '/og-image.png'
 
