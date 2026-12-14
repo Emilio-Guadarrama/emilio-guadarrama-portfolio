@@ -1105,21 +1105,24 @@ a:focus-visible .card-cta { color: var(--text-primary); }
 
 
 /* ── Home — project card thumbnails ────────────────────────────────── */
-/* Image beside the text on wide cards, above it on narrow ones. The query
-   reads the card's own width, so it holds in one and two column grids. */
+/* Image beside the text on wide cards. On narrow ones it shares the top row
+   with the tags and the text takes the full width below. The query reads the
+   card's own width, so it holds in one and two column grids. */
 .project-card-slot { container-type: inline-size; }
-.project-card-body { display: flex; gap: 24px; align-items: flex-start; }
-.project-card-text { flex: 1; min-width: 0; }
+.project-card-body { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr; }
+.project-card-tags { grid-area: 1 / 1; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 6px; margin-bottom: 20px; }
+.project-card-text { grid-area: 2 / 1; min-width: 0; }
 .project-thumb {
-  width: 176px; height: 176px; flex-shrink: 0;
+  grid-area: 1 / 2 / 3 / 3; align-self: start; margin-left: 24px;
+  width: 112px; height: 112px;
   object-fit: cover;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
 }
 .project-thumb.is-contain { object-fit: contain; border: 0; }
 @container (max-width: 479px) {
-  .project-card-body { flex-direction: column-reverse; align-items: stretch; gap: 20px; }
-  .project-thumb { width: 100%; height: auto; aspect-ratio: 4 / 3; }
+  .project-card-text { grid-column: 1 / -1; }
+  .project-thumb { grid-row: 1; margin: 0 0 16px 16px; width: 88px; height: 88px; }
 }
 
 /* ── MobileCollapse ────────────────────────────────────────────────── */
