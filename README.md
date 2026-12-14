@@ -17,7 +17,7 @@ Source code for the personal portfolio of **Emilio Guadarrama**, Electronics and
 | CV ATS, Español (PDF, texto plano para sistemas de seguimiento de candidatos) | https://emilioguadarrama.com/brand_assets/Emilio_Guadarrama_Electronica_Semiconductores_CV_ATS_ES.pdf |
 | GitHub profile | https://github.com/Emilio-Guadarrama |
 | LinkedIn | https://www.linkedin.com/in/emilioguadarrama/ |
-| Email | emilio.guadarrama@outlook.com |
+| Email | emilio@emilioguadarrama.com |
 
 ---
 
@@ -142,7 +142,7 @@ Código fuente del portafolio personal de **Emilio Guadarrama**, estudiante de I
 
 ## Contact
 
-Emilio Guadarrama · emilio.guadarrama@outlook.com · [LinkedIn](https://www.linkedin.com/in/emilioguadarrama/) · [GitHub](https://github.com/Emilio-Guadarrama)
+Emilio Guadarrama · emilio@emilioguadarrama.com · [LinkedIn](https://www.linkedin.com/in/emilioguadarrama/) · [GitHub](https://github.com/Emilio-Guadarrama)
 
 ## License
 
