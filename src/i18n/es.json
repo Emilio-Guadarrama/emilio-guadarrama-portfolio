@@ -710,6 +710,13 @@
       "inspection2025": "Hablando con los árbitros en la cancha."
     },
     "ignitia": {
+      "history2024": "El equipo en 2024.",
+      "history2023": "El equipo en 2023.",
+      "history2022": "El equipo en 2022.",
+      "filTeam": "Integrantes del equipo en el stand del Tec de Monterrey, FIL Guadalajara 2026.",
+      "watiIIRail": "Colocando WATI II en el riel de lanzamiento.",
+      "wirikutaBench": "El banco de pruebas de motores WIRIKUTA.",
+      "enmiceField": "El equipo en el campo durante ENMICE 2025.",
       "teamAtrium": "Integrantes del equipo con los cohetes WATAKAME IA e IGNIS 1.",
       "filStand": "Con WATAKAME IA en el stand del Tec de Monterrey, FIL Guadalajara 2026.",
       "launchDayTower": "Montando un cohete en la torre de lanzamiento.",
@@ -765,6 +772,7 @@
       "layerBottom": "Capa de cobre inferior."
     },
     "lasc": {
+      "launchRail": "Cohete montado en el riel de lanzamiento en LASC 2026.",
       "boothTeam": "El equipo con IGNIS 1 en nuestro stand de LASC 2026.",
       "boothHardware": "Partes de IGNIS 1 y su computadora de vuelo en exhibición en LASC 2026.",
       "handheld": "Con IGNIS 1 en LASC 2026.",
