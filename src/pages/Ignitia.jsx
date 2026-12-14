@@ -14,8 +14,21 @@ const lead = { fontSize: 16, color: 'var(--text-secondary)', lineHeight: 1.75, m
 const LINKS = {
   website: 'https://ignitia.space',
   instagram: 'https://www.instagram.com/ignitia.rocketlab',
+  linkedin: 'https://www.linkedin.com/company/ignitia-rocket-lab',
+  github: 'https://github.com/Ignitia-Rocket-Lab',
   lasc: 'https://www.lasc.space/',
   vega: 'https://github.com/LuisFLara04/VEGA-V1.3-FlightComputer',
+}
+
+// Shown beside the website on desktop, and at the end of the page on phones
+function SocialLinks() {
+  return (
+    <>
+      <a href={LINKS.instagram} target="_blank" rel="noopener noreferrer" className="ext-link">Instagram @ignitia.rocketlab ↗</a>
+      <a href={LINKS.linkedin} target="_blank" rel="noopener noreferrer" className="ext-link">LinkedIn ↗</a>
+      <a href={LINKS.github} target="_blank" rel="noopener noreferrer" className="ext-link">GitHub ↗</a>
+    </>
+  )
 }
 
 function ResultBoxes({ items }) {
@@ -114,7 +127,7 @@ export default function Ignitia() {
 
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
             <a href={LINKS.website} target="_blank" rel="noopener noreferrer" className="ext-link">ignitia.space ↗</a>
-            <a href={LINKS.instagram} target="_blank" rel="noopener noreferrer" className="ext-link">Instagram @ignitia.rocketlab ↗</a>
+            <div className="ign-social-top"><SocialLinks /></div>
           </div>
           </div>
           <Gallery items={[{ src: `${P}/ignis/v2-silkscreen.jpg`, caption: c('ignis.silkscreen') }]} columns={1} aspect="1 / 1" />
@@ -258,6 +271,11 @@ export default function Ignitia() {
           </ol>
         </div>
       </section>
+
+      {/* ── FOLLOW THE TEAM (phones only) ── */}
+      <div className="ign-social-end">
+        <SocialLinks />
+      </div>
     </div>
   )
 }
