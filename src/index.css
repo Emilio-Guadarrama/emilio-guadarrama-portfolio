@@ -176,12 +176,20 @@ textarea::placeholder {
 
 /* ── Contact form ──────────────────────────────────────────────────── */
 .contact-form-grid { gap: 48px; }
+.contact-toggle { display: none !important; }
 
 @media (max-width: 768px) {
   .contact-form-grid {
     grid-template-columns: 1fr !important;
     gap: 40px !important;
   }
+}
+
+/* Phones: a button opens the terminal form, so the section stays short */
+@media (max-width: 760px) {
+  .contact-form-grid { gap: 12px !important; }
+  .contact-toggle { display: inline-flex !important; width: 100%; }
+  .contact-panel:not(.is-open) { display: none; }
 }
 
 /* ── Centered card grid ────────────────────────────────────────────
@@ -305,6 +313,33 @@ textarea::placeholder {
   .entry-compact .entry-img { width: 80px; height: 60px; }
   .entry-feature { gap: 16px; }
   .entry-feature .entry-img { order: -1; max-width: 380px; justify-self: center; }
+
+  /* Phones: every project is a small photo beside its name, with the
+     description across the full width. The whole entry is the link, so
+     the underlined name replaces "View project". */
+  #more-projects .entry:not(.entry-row) {
+    grid-template-columns: 88px minmax(0, 1fr); grid-template-rows: auto auto;
+    grid-template-areas: "img title" "desc desc";
+    gap: 10px 14px; align-items: center; height: auto;
+    padding: 18px 0; border-top: 1px solid var(--border);
+  }
+  #more-projects .entry:not(.entry-row) .entry-text { display: contents; }
+  #more-projects .entry:not(.entry-row) h3 { grid-area: title; }
+  #more-projects .entry:not(.entry-row) p { grid-area: desc; }
+  #more-projects .entry h3 {
+    font-size: 16px; margin: 0 0 8px;
+    text-decoration: underline; text-decoration-color: var(--text-muted); text-underline-offset: 4px;
+  }
+  #more-projects .entry:not(.entry-row) h3 { margin: 0; }
+  #more-projects .entry p { font-size: 14px; margin: 0; }
+  #more-projects .entry-row { height: auto; padding: 18px 0; }
+  #more-projects .card-cta { display: none; }
+  #more-projects .entry:not(.entry-row) .entry-img {
+    grid-area: img; order: 0; width: 88px; height: 66px; max-width: none;
+    justify-self: start; aspect-ratio: auto;
+  }
+  #more-projects .entry:not(.entry-row) .entry-img.is-contain { padding: 4px; }
+  #more-projects .entry-media-grid { row-gap: 0; margin: 0; }
 }
 
 /* Alternate sections sit one surface step up, so the page reads in blocks */
@@ -531,6 +566,28 @@ textarea::placeholder {
 .photo-strip-toggle:hover { border-color: var(--text-muted); color: var(--text-primary); }
 .photo-strip-toggle:focus-visible { outline: 2px solid var(--accent-white); outline-offset: 2px; }
 .photo-strip-toggle:active { background: var(--card); border-color: var(--text-secondary); }
+.photo-strip-toggle-icon { display: none; }
+/* Phones: the pause button is a small see-through icon over the photos. Its
+   44px tap area and its label for screen readers stay. A thin dark edge on
+   the icon keeps it visible over white photos */
+@media (max-width: 760px) {
+  .photo-strip-frame { position: relative; }
+  .photo-strip-controls { position: absolute; right: 2px; bottom: 2px; z-index: 1; margin: 0; padding: 0; }
+  .photo-strip-toggle, .photo-strip-toggle:hover, .photo-strip-toggle:active {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; min-height: 44px; padding: 0; border: 0; background: transparent;
+  }
+  .photo-strip-toggle-icon {
+    display: block; opacity: 0.75;
+    fill: var(--text-primary); stroke: var(--bg); stroke-width: 3; paint-order: stroke;
+  }
+  .photo-strip-toggle:active .photo-strip-toggle-icon,
+  .photo-strip-toggle:focus-visible .photo-strip-toggle-icon { opacity: 1; }
+  .photo-strip-toggle-text {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap;
+  }
+}
 .photo-strip-rail { cursor: grab; user-select: none; touch-action: pan-y; }
 .photo-strip-rail.is-dragging { cursor: grabbing; }
 .photo-strip-track { display: flex; gap: 8px; width: max-content; will-change: transform; }
@@ -993,8 +1050,10 @@ section[id] { scroll-margin-top: 60px; }
   .exp-summary, .exp-org-links { margin-left: 40px; }
   .exp-role { padding-left: 40px; }
   .exp-role.has-image, .exp-org-body.has-image { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .exp-role-img { max-width: 260px; }
-  .exp-org-body > .exp-role-img { margin: 0 0 20px 40px; width: calc(100% - 40px); }
+  /* Phones get the text only, and each role's last two bullets: the earlier
+     ones repeat the IGNIS section and the numbers above it */
+  .exp-role-img { display: none; }
+  .exp-bullets li:nth-last-child(n + 3) { display: none !important; }
 }
 
 /* ── Home — Skills (compact rows of chips) ─────────────────────────── */
@@ -1135,6 +1194,23 @@ a:focus-visible .card-cta { color: var(--text-primary); }
 }
 
 
+/* ── Home on phones: half the space around each section ────────────── */
+@media (max-width: 760px) {
+  #projects, #skills, #more-projects, #experience,
+  #achievements, #education, #volunteering, #contact {
+    padding-top: 40px !important; padding-bottom: 40px !important;
+  }
+  #more-projects .section-heading, #experience .section-heading,
+  #achievements .section-heading, #education .section-heading,
+  #skills .section-heading, #contact .section-heading { margin-bottom: 20px !important; }
+
+  /* Languages: one line each, without the level bars */
+  .edu-grid { gap: 20px; }
+  .lang-row { padding: 10px 0; }
+  .lang-head { margin-bottom: 0 !important; }
+  .lang-bar { display: none; }
+}
+
 /* ── MobileCollapse ────────────────────────────────────────────────── */
 .m-collapse > summary {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
@@ -1155,6 +1231,8 @@ a:focus-visible .card-cta { color: var(--text-primary); }
     background: var(--card); margin-bottom: 0 !important;
   }
   .m-collapse:not(.failure-collapse)[open] > summary { margin-bottom: 12px !important; }
+  .m-collapse > summary:active { border-color: var(--text-muted); }
+  .ach-collapse > summary .subheading { margin-bottom: 0; }
 }
 
 /* Heading with an action on the right (e.g. PCB viewer + GitHub) */

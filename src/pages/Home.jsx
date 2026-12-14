@@ -10,6 +10,7 @@ import { GitHubIcon, LinkedInIcon, EmailIcon } from '../components/icons'
 import ContactForm from '../components/ContactForm'
 import PhotoStrip from '../components/PhotoStrip'
 import Experience from '../components/Experience'
+import MobileCollapse from '../components/MobileCollapse'
 import { thumb } from '../components/thumb'
 import { ChevronDown } from 'lucide-react'
 
@@ -192,6 +193,25 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ── TECHNICAL SKILLS ─────────────────────────────────────────── */}
+      <section id="skills" style={{ padding: '48px 0', borderBottom: '1px solid #1a1a1a' }}>
+        <div style={{ maxWidth: 1100, margin: '0 auto', padding: '0 24px' }}>
+          <SectionHeading animate>{t('skills.title')}</SectionHeading>
+          <Reveal>
+            <dl className="skills-list">
+              {Array.isArray(skillGroups) && skillGroups.map((group) => (
+                <div key={group.name} className="skills-row">
+                  <dt className="skills-name">{group.name}</dt>
+                  <dd className="skills-items">
+                    {group.items.join(' · ')}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </Reveal>
+        </div>
+      </section>
+
       {/* ── MORE PROJECTS ────────────────────────────────────────────── */}
       <section id="more-projects" style={{ padding: '72px 0', borderBottom: '1px solid #1a1a1a' }}>
         <div style={{ maxWidth: 1100, margin: '0 auto', padding: '0 24px' }}>
@@ -230,25 +250,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── TECHNICAL SKILLS ─────────────────────────────────────────── */}
-      <section id="skills" style={{ padding: '48px 0', borderBottom: '1px solid #1a1a1a' }}>
-        <div style={{ maxWidth: 1100, margin: '0 auto', padding: '0 24px' }}>
-          <SectionHeading animate>{t('skills.title')}</SectionHeading>
-          <Reveal>
-            <dl className="skills-list">
-              {Array.isArray(skillGroups) && skillGroups.map((group) => (
-                <div key={group.name} className="skills-row">
-                  <dt className="skills-name">{group.name}</dt>
-                  <dd className="skills-items">
-                    {group.items.join(' · ')}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </Reveal>
-        </div>
-      </section>
-
       {/* ── PHOTO STRIP: moving row of photos, drag it or click one to open ── */}
       <PhotoStrip />
 
@@ -258,9 +259,8 @@ export default function Home() {
       <section id="achievements" className="band" style={{ padding: '80px 0', borderBottom: '1px solid #1a1a1a' }}>
         <div style={{ maxWidth: 1100, margin: '0 auto', padding: '0 24px' }}>
           <SectionHeading animate>{t('achievements.title')}</SectionHeading>
-          {['competition', 'academic'].map((group) => (
-            <div key={group} className="ach-group">
-              <h3 className="subheading">{t(`achievements.groups.${group}`)}</h3>
+          {['competition', 'academic'].map((group) => {
+            const grid = (
               <Stagger className={`ach-grid ach-grid-${group}`} stagger={0.06}>
                 {Array.isArray(achievements) && achievements.filter((a) => a.group === group).map((ach) => (
                   <motion.div key={ach.title} variants={staggerItem} className="ach-card">
@@ -276,8 +276,24 @@ export default function Home() {
                   </motion.div>
                 ))}
               </Stagger>
-            </div>
-          ))}
+            )
+            const title = t(`achievements.groups.${group}`)
+            return (
+              <div key={group} className="ach-group">
+                {/* Certifications are secondary, so phones start with them closed */}
+                {group === 'academic' ? (
+                  <MobileCollapse className="ach-collapse" summary={<span role="heading" aria-level={3} className="subheading">{title}</span>}>
+                    {grid}
+                  </MobileCollapse>
+                ) : (
+                  <>
+                    <h3 className="subheading">{title}</h3>
+                    {grid}
+                  </>
+                )}
+              </div>
+            )
+          })}
         </div>
       </section>
 
@@ -305,7 +321,7 @@ export default function Home() {
                     {Array.isArray(languages) && languages.map((lang, i) => (
                       <div key={i} className="lang-row">
                         {/* Row: code+name | level */}
-                        <div style={{
+                        <div className="lang-head" style={{
                           display: 'flex',
                           justifyContent: 'space-between',
                           alignItems: 'baseline',
@@ -319,8 +335,8 @@ export default function Home() {
                           </span>
                         </div>
 
-                        {/* Progress bar */}
-                        <div style={{
+                        {/* Progress bar (not on phones) */}
+                        <div className="lang-bar" style={{
                           height: 2,
                           background: '#1a1a1a',
                           position: 'relative',
@@ -378,7 +394,7 @@ function ProjectEntry({ project, cta, feature, media, row, compact }) {
         {project.image && (
           <img src={feature ? project.image : thumb(project.image)} alt="" loading="lazy" decoding="async"
             srcSet={media && thumb(project.image) !== project.image ? `${thumb(project.image)} 480w, ${project.image} 1280w` : undefined}
-            sizes={media ? '(max-width: 760px) 100vw, 250px' : undefined}
+            sizes={media ? '(max-width: 760px) 88px, 250px' : undefined}
             width={feature ? 1216 : 480} height={feature ? 1320 : 360}
             className={`entry-img${project.imageFit === 'contain' ? ' is-contain' : ''}`} />
         )}
