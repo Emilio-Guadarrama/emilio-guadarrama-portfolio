@@ -169,9 +169,9 @@ export default function Home() {
           {failure && (
             <Reveal>
               <div className="feature-failure">
-                <h3 className="subheading" style={{ marginBottom: 4 }}>{t('featured.failureLabel')}</h3>
-                <p style={{ fontSize: 15, color: '#c8c8c8', marginBottom: 16 }}>{failure.title}</p>
-                <dl className="feature-failure-grid">
+                <h3 className="subheading">{t('featured.failureLabel')}</h3>
+                <p className="failure-title">{failure.title}</p>
+                <dl className="failure-table">
                   <div><dt>{t('ignis.failures.symptom')}</dt><dd>{failure.symptom}</dd></div>
                   <div><dt>{t('ignis.failures.cause')}</dt><dd>{failure.cause}</dd></div>
                   <div><dt>{t('ignis.failures.fix')}</dt><dd>{failure.fix}</dd></div>
@@ -195,23 +195,32 @@ export default function Home() {
               <ProjectEntry key={project.key} project={project} cta={t('projects.viewProject')} feature />
             ))}
           </Stagger>
-          <Stagger className="entry-grid" stagger={0.07}>
-            {otherProjects.filter((p) => p.key !== 'magnis').map((project) => (
-              <ProjectEntry key={project.key} project={project} cta={t('projects.viewProject')} />
+          <Stagger className="entry-media-grid" stagger={0.07}>
+            {otherProjects.filter((p) => p.key !== 'magnis' && p.image).map((project) => (
+              <ProjectEntry key={project.key} project={project} cta={t('projects.viewProject')} media />
+            ))}
+          </Stagger>
+          <Stagger stagger={0.07}>
+            {otherProjects.filter((p) => !p.image).map((project) => (
+              <ProjectEntry key={project.key} project={project} cta={t('projects.viewProject')} row />
             ))}
           </Stagger>
         </div>
       </section>
 
       {/* ── EXPERIENCE ───────────────────────────────────────────────── */}
-      <section id="experience" style={{ padding: '80px 0 64px', borderBottom: '1px solid #1a1a1a' }}>
-        <div style={{ maxWidth: 1100, margin: '0 auto', padding: '0 24px' }}>
-          <SectionHeading animate>{t('experience.title')}</SectionHeading>
-          <Experience items={expItems} />
-          <a href={i18n.language === 'es' ? '/brand_assets/Emilio_Guadarrama_Electronica_Semiconductores_CV_ES.pdf' : '/brand_assets/Emilio_Guadarrama_Electronics_Semiconductor_CV_EN.pdf'}
-            target="_blank" rel="noopener noreferrer" className="text-link" style={{ marginTop: 24 }}>
-            {t('experience.cvLink')}
-          </a>
+      <section id="experience" style={{ padding: '80px 0', borderBottom: '1px solid #1a1a1a' }}>
+        <div className="exp-wrap">
+          <div className="exp-panel">
+            <SectionHeading animate mb={24}>{t('experience.title')}</SectionHeading>
+            <Experience items={expItems} />
+            <div className="exp-foot">
+              <a href={i18n.language === 'es' ? '/brand_assets/Emilio_Guadarrama_Electronica_Semiconductores_CV_ES.pdf' : '/brand_assets/Emilio_Guadarrama_Electronics_Semiconductor_CV_EN.pdf'}
+                target="_blank" rel="noopener noreferrer" className="text-link">
+                {t('experience.cvLink')}
+              </a>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -240,7 +249,7 @@ export default function Home() {
       {/* ── AWARDS AND CERTIFICATIONS ──────────────────────────────────
           One static grid, grouped so every row is full: four competition
           results (2 × 2), then three certifications and academics (3 across). */}
-      <section id="achievements" style={{ padding: '80px 0', borderBottom: '1px solid #1a1a1a' }}>
+      <section id="achievements" className="band" style={{ padding: '80px 0', borderBottom: '1px solid #1a1a1a' }}>
         <div style={{ maxWidth: 1100, margin: '0 auto', padding: '0 24px' }}>
           <SectionHeading animate>{t('achievements.title')}</SectionHeading>
           {['competition', 'academic'].map((group) => (
@@ -336,7 +345,7 @@ export default function Home() {
         <div style={{ maxWidth: 1100, margin: '0 auto', padding: '0 24px' }}>
           <SectionHeading animate>{t('volunteering.title')}</SectionHeading>
           <Stagger className="entry-grid" stagger={0.07}>
-            {Array.isArray(volunteering) && volunteering.map((item) => <ProjectEntry key={item.key} project={item} cta={t('volunteering.cta')} photoFirst />)}
+            {Array.isArray(volunteering) && volunteering.map((item) => <ProjectEntry key={item.key} project={item} cta={t('volunteering.cta')} media width={530} />)}
           </Stagger>
         </div>
       </section>
@@ -349,19 +358,22 @@ export default function Home() {
 
 /* ── Project / volunteering entry ──────────────────────────────────
    `feature` gives the photo its own column, large enough to read a board
-   render. `photoFirst` puts the photo on the left. */
-function ProjectEntry({ project, cta, feature, photoFirst }) {
+   render. `media` puts a wide photo above the text. Without either, or
+   without a photo, it is a text row under a rule. */
+function ProjectEntry({ project, cta, feature, media, row, width = 250 }) {
   return (
     <motion.div variants={staggerItem}>
-      <Link to={project.link} className={`entry${feature ? ' entry-feature' : ''}${photoFirst ? ' entry-photo-first' : ''}`}>
-        <div style={{ minWidth: 0 }}>
+      <Link to={project.link} className={`entry${feature ? ' entry-feature' : ''}${media ? ' entry-media' : ''}${row ? ' entry-row' : ''}`}>
+        <div className="entry-text">
           <h3>{project.name}</h3>
           <p>{project.desc}</p>
           <span className="card-cta">{cta}</span>
         </div>
         {project.image && (
           <img src={feature ? project.image : thumb(project.image)} alt="" loading="lazy" decoding="async"
-            width={feature ? 1216 : 104} height={feature ? 1320 : 104}
+            srcSet={media && thumb(project.image) !== project.image ? `${thumb(project.image)} 480w, ${project.image} 1280w` : undefined}
+            sizes={media ? `(max-width: 760px) 100vw, ${width}px` : undefined}
+            width={feature ? 1216 : 480} height={feature ? 1320 : 360}
             className={`entry-img${project.imageFit === 'contain' ? ' is-contain' : ''}`} />
         )}
       </Link>

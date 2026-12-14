@@ -28,6 +28,7 @@ const PHOTOS = [
   { src: '/photos/ignis/v5-sch-pyros.jpg',                    caption: 'captions.ignis.v5Pyros' },
   { src: '/photos/ignitia/enmice-team.jpg',                caption: 'captions.ignitia.enmiceTeam' },
   { src: '/photos/ignis/v2-reflow.jpg',                    caption: 'captions.ignis.reflow' },
+  { src: '/photos/frc/2025-field-carry.jpg',               caption: 'captions.frc.carry2025' },
   { src: '/photos/vega/avionics-bay.jpg',                  caption: 'captions.vega.bay' },
   { src: '/photos/lasc/launch-team.jpg',                   caption: 'captions.lasc.launchTeam' },
   { src: '/photos/ignis/v5-sch-power.jpg',                    caption: 'captions.ignis.v5Power' },

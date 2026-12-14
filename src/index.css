@@ -269,22 +269,39 @@ textarea::placeholder {
   border: 1px solid var(--border); border-radius: var(--radius-sm);
 }
 .entry-img.is-contain { object-fit: contain; border: 0; }
-.entry-photo-first { grid-template-columns: auto minmax(0, 1fr); }
-.entry-photo-first .entry-img { order: -1; }
+/* Photo on top: the picture carries the entry, so no rule above it */
+.entry-media-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 20px; row-gap: 32px; margin: 8px 0 40px; }
+.entry-media { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; align-content: start; gap: 16px; padding: 0 0 8px; border-top: 0; }
+.entry-media .entry-img { order: -1; width: 100%; height: auto; aspect-ratio: 4 / 3; background: var(--card); transition: border-color 0.15s ease; }
+.entry-media .entry-img.is-contain { border: 1px solid var(--border); padding: 20px; }
+.entry-media:hover .entry-img { border-color: var(--amber); }
+.entry-grid .entry-media .entry-img { aspect-ratio: 16 / 10; object-position: center 55%; }
+.entry-text { min-width: 0; }
+/* A project with no photo runs the full width: name, description, link */
+.entry-row { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 761px) {
+  .entry-row { padding: 22px 0; }
+  .entry-row .entry-text { display: grid; grid-template-columns: 260px minmax(0, 1fr) auto; gap: 24px; align-items: baseline; }
+  .entry-row h3, .entry-row p { margin-bottom: 0; }
+  .entry-row p { max-width: 70ch; }
+}
 /* MAGNIS: the board render gets its own column so the parts can be read */
-.entry-feature { grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 48px; align-items: center; }
+.entry-feature { grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: 48px; align-items: center; }
 .entry-feature h3 { font-size: 26px; letter-spacing: -0.02em; }
 .entry-feature p { font-size: 16px; }
 .entry-feature .entry-img { width: 100%; height: auto; aspect-ratio: 1216 / 1320; }
+@media (max-width: 1000px) {
+  .entry-media-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 760px) {
-  .entry-grid, .entry-feature { grid-template-columns: minmax(0, 1fr); }
+  .entry-grid, .entry-feature, .entry-media-grid { grid-template-columns: minmax(0, 1fr); }
+  .entry-grid { row-gap: 32px; }
   .entry-feature { gap: 16px; }
-  .entry-feature .entry-img { order: -1; }
+  .entry-feature .entry-img { order: -1; max-width: 380px; justify-self: center; }
 }
-@media (max-width: 480px) {
-  .entry:not(.entry-feature) { gap: 16px; }
-  .entry-img { width: 80px; height: 80px; }
-}
+
+/* Alternate sections sit one surface step up, so the page reads in blocks */
+.band { background: var(--card); }
 
 /* ── Home — featured project (IGNIS) ───────────────────────────────── */
 .feature-section { padding: 96px 0 88px; border-bottom: 1px solid var(--divider); }
@@ -314,22 +331,26 @@ textarea::placeholder {
   padding: 28px 0; margin-bottom: 32px;
   border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
 }
-.feature-facts dt, .feature-failure-grid dt {
+.feature-facts dt, .failure-table dt {
   font-family: var(--font-mono); font-size: 12px; font-weight: 500;
   letter-spacing: 0.02em;
   color: var(--text-muted); margin-bottom: 8px;
 }
 .feature-facts dd { font-size: 15px; line-height: 1.6; color: var(--text-primary); }
+/* The failure analysis: a title and a three-row table, no frame */
 .feature-failure { margin-bottom: 40px; }
-.feature-failure-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-.feature-failure-grid dd { font-size: 14px; line-height: 1.6; color: var(--text-secondary); }
+.failure-title { font-size: 17px; font-weight: 600; color: var(--text-primary); margin-bottom: 14px; }
+.failure-table > div { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 24px; padding: 12px 0; border-top: 1px solid var(--border); align-items: baseline; }
+.failure-table > div:last-child { border-bottom: 1px solid var(--border); }
+.failure-table dd { font-size: 14px; line-height: 1.6; color: var(--text-secondary); max-width: 72ch; }
 @media (max-width: 768px) {
   .feature-section { padding: 64px 0 56px; }
   .feature-lead { font-size: 16px; margin-bottom: 24px; }
   .feature-media { height: auto; grid-template-columns: 3fr 2fr; margin-bottom: 32px; }
   .feature-img { aspect-ratio: 3 / 4; height: auto; }
   .feature-img-main { aspect-ratio: auto; height: 100%; }
-  .feature-facts, .feature-failure-grid { grid-template-columns: 1fr; gap: 20px; }
+  .feature-facts { grid-template-columns: 1fr; gap: 20px; }
+  .failure-table > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
 }
 @media (max-width: 480px) {
   .feature-media { gap: 6px; }
@@ -919,13 +940,14 @@ section[id] { scroll-margin-top: 60px; }
   .ach-logo { width: 44px; height: 44px; }
 }
 
-/* ── Home — Experience (grouped by organization) ───────────────────── */
-.exp-org { border-top: 1px solid var(--border); padding-top: 28px; }
-.exp-org-head { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 24px; }
-.exp-compact { margin: -8px 0 20px 68px; }
-@media (max-width: 760px) { .exp-compact { margin-left: 0; } }
+/* ── Home — Experience: one raised panel, roles on a timeline ──────── */
+.exp-wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+.exp-panel { background: var(--divider); border: 1px solid var(--border-hover); border-radius: var(--radius-md); padding: 32px 32px 20px; }
+.exp-org { padding-bottom: 4px; }
+.exp-org + .exp-org { border-top: 1px solid var(--border-hover); margin-top: 8px; padding-top: 24px; }
+.exp-org-head { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 20px; }
 .exp-logo {
-  width: 52px; height: 52px; flex-shrink: 0;
+  width: 48px; height: 48px; flex-shrink: 0;
   object-fit: contain;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
@@ -937,33 +959,35 @@ section[id] { scroll-margin-top: 60px; }
   font-family: var(--font-mono); font-size: 13px; font-weight: 600;
   letter-spacing: 0.04em; color: var(--text-primary);
 }
-.exp-roles { list-style: none; position: relative; margin-left: 25px; }
-.exp-role {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 32px;
-  padding: 0 0 28px 32px;
-  border-left: 1px solid var(--border);
+/* Text lines up with the organization name; dots and line sit under the logo */
+.exp-summary { margin: 0 0 20px 60px; font-size: 14px; line-height: 1.65; color: var(--text-secondary); max-width: 72ch; }
+.exp-roles { list-style: none; }
+.exp-role { position: relative; padding: 0 0 24px 60px; }
+.exp-role:not(:last-child)::before {
+  content: ''; position: absolute; left: 23px; top: 22px; bottom: 2px; width: 2px;
+  background: var(--text-muted); opacity: 0.35;
 }
-.exp-role:last-child { border-left-color: transparent; }
-.exp-role.has-image { grid-template-columns: minmax(0, 1fr) 220px; }
 .exp-dot {
-  position: absolute; left: -5px; top: 6px;
-  width: 9px; height: 9px; border-radius: 50%;
-  background: var(--text-secondary);
-  border: 2px solid var(--bg);
+  position: absolute; left: 19px; top: 6px;
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--text-muted);
 }
+.exp-role.has-image, .exp-org-body.has-image { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 32px; align-items: start; }
 .exp-role-img {
-  width: 220px; aspect-ratio: 4 / 3; object-fit: cover;
-  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover;
+  border: 1px solid var(--border-hover); border-radius: var(--radius-sm);
 }
+.exp-org-links { margin: -10px 0 16px 60px; }
+.exp-foot { border-top: 1px solid var(--border-hover); margin-top: 8px; padding-top: 8px; }
+.exp-foot .text-link { display: inline-flex; align-items: center; min-height: 44px; }
 @media (max-width: 760px) {
-  .exp-org { padding-top: 20px; }
-  .exp-roles { margin-left: 4px; }
-  .exp-role { padding-left: 22px; }
-  .exp-role.has-image { grid-template-columns: minmax(0, 1fr); }
-  .exp-role-img { display: none; }
+  .exp-wrap { padding: 0 12px; }
+  .exp-panel { padding: 24px 16px 16px; }
+  .exp-summary, .exp-org-links { margin-left: 40px; }
+  .exp-role { padding-left: 40px; }
+  .exp-role.has-image, .exp-org-body.has-image { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .exp-role-img { max-width: 260px; }
+  .exp-org-body > .exp-role-img { margin: 0 0 20px 40px; width: calc(100% - 40px); }
 }
 
 /* ── Home — Skills (compact rows of chips) ─────────────────────────── */
