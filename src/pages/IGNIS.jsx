@@ -72,16 +72,16 @@ export default function IGNIS() {
     { src: `${P}/ignis/v4-board.jpg`, caption: c('ignis.v4'), focus: 'center 85%' },
   ]
   const buildPhotos = [
-    { src: `${P}/ignis/v2-bench.jpg`, caption: c('ignis.bench') },
-    { src: `${P}/ignis/v2-vise.jpg`, caption: c('ignis.vise') },
-    { src: `${P}/ignis/v2-reflow.jpg`, caption: c('ignis.reflow') },
-    { src: `${P}/ignis/v2-bare-board.jpg`, caption: c('ignis.bareBoard') },
-    { src: `${P}/ignis/v22-five-boards.jpg`, caption: c('ignis.fiveBoards') },
-    { video: `${P}/ignis/v2-pyro-bench-test.mp4`, poster: `${P}/ignis/v2-pyro-bench-test-poster.jpg`, caption: c('ignis.pyroBench') },
-    { video: `${P}/ignis/v2-pyro-command-test-upright.mp4`, poster: `${P}/ignis/v2-pyro-command-test-poster.jpg`, caption: c('ignis.pyroCommand') },
     { src: `${P}/ignis/v2-assembled.jpg`, caption: c('ignis.assembled') },
+    { video: `${P}/ignis/v2-pyro-bench-test.mp4`, poster: `${P}/ignis/v2-pyro-bench-test-poster.jpg`, caption: c('ignis.pyroBench') },
+    { src: `${P}/ignis/v22-five-boards.jpg`, caption: c('ignis.fiveBoards') },
+    { src: `${P}/ignis/v2-bench.jpg`, caption: c('ignis.bench') },
     { video: `${P}/ignis/v2-powered.mp4`, poster: `${P}/ignis/v2-powered-poster.jpg`, caption: c('ignis.powered') },
+    { src: `${P}/ignis/v2-reflow.jpg`, caption: c('ignis.reflow') },
     { src: `${P}/ignis/v22-v4-boards.jpg`, caption: c('ignis.v22v4') },
+    { video: `${P}/ignis/v2-pyro-command-test-upright.mp4`, poster: `${P}/ignis/v2-pyro-command-test-poster.jpg`, caption: c('ignis.pyroCommand') },
+    { src: `${P}/ignis/v2-vise.jpg`, caption: c('ignis.vise') },
+    { src: `${P}/ignis/v2-bare-board.jpg`, caption: c('ignis.bareBoard') },
     { src: `${P}/ignis/ground-antenna.jpg`, caption: c('ignis.groundAntenna') },
     { src: `${P}/ignis/v2-silkscreen.jpg`, caption: c('ignis.silkscreen') },
   ]
@@ -110,10 +110,10 @@ export default function IGNIS() {
   const flightPhotos = [
     { video: `${P}/lasc/ignition-launch-upright.mp4`, poster: `${P}/lasc/ignition-launch-poster.jpg`, caption: c('lasc.ignition') },
     { src: `${P}/lasc/avionics-bay.jpg`, caption: c('lasc.avionicsBay') },
-    { src: `${P}/lasc/ignis1-on-rail.jpg`, caption: c('lasc.onRail') },
     { video: `${P}/lasc/remove-before-flight.mp4`, poster: `${P}/lasc/remove-before-flight-poster.jpg`, caption: c('lasc.rbf') },
-    { video: `${P}/lasc/ignis1-rail.mp4`, poster: `${P}/lasc/ignis1-rail-poster.jpg`, caption: c('lasc.railVideo') },
+    { src: `${P}/lasc/ignis1-on-rail.jpg`, caption: c('lasc.onRail') },
     { src: `${P}/lasc/launch-control.jpg`, caption: c('lasc.launchControl') },
+    { video: `${P}/lasc/ignis1-rail.mp4`, poster: `${P}/lasc/ignis1-rail-poster.jpg`, caption: c('lasc.railVideo') },
     { src: `${P}/lasc/recovery.jpg`, caption: c('lasc.recovery') },
   ]
 
