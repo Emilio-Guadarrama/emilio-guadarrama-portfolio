@@ -317,6 +317,7 @@ Source: github.com/Emilio-Guadarrama/MAGNIS-v1-GroundStation (README, schematic,
 Source: github.com/Emilio-Guadarrama/fmcw-radar-5g8 (README, charter, decisions, requirements, simulation).
 
 - Listed on Home and in the menu directly above Water Growth Solutions.
+- Emilio leads; Sofia Pacheco is credited as a contributor.
 - Learning project, in design: no hardware built; every number is a target or a simulation result. Gate 0 pending approval.
 - 5.8 GHz FMCW: ADF4159 PLL + VCO, ESP32-S3 capture, Python range processing. Radiated design case 5.730-5.845 GHz.
 - Nothing is transmitted; first tests use cables and a dummy load.

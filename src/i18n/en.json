@@ -482,7 +482,7 @@
     "hero": {
       "back": "← Back to Projects",
       "title": "SPECULA-1 FMCW Radar",
-      "role": "Project lead · a learning project",
+      "role": "Project lead, with Sofia Pacheco · a learning project",
       "intro": "A small, low-cost 5.8 GHz radar that measures how far away things are. We are building it to learn how radar works, and documenting it so others can learn too.",
       "status": "Status: simulation and display software. No hardware is built, and every number here is a target or a simulation result."
     },
