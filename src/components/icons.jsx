@@ -15,6 +15,14 @@ export const LinkedInIcon = ({ size = 16 }) => (
   </svg>
 )
 
+export const InstagramIcon = ({ size = 16 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+    <rect x="2" y="2" width="20" height="20" rx="6" />
+    <circle cx="12" cy="12" r="4.5" />
+    <circle cx="17.5" cy="6.5" r="1.4" fill="currentColor" stroke="none" />
+  </svg>
+)
+
 export const EmailIcon = ({ size = 16 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
     <rect x="2" y="4" width="20" height="16" rx="1" />
