@@ -19,6 +19,8 @@ Source code for the personal portfolio of **Emilio Guadarrama**, Electronics and
 | LinkedIn | https://www.linkedin.com/in/emilioguadarrama/ |
 | Email | emilio@emilioguadarrama.com |
 
+Short links: `emilioguadarrama.com/cv` · `emilioguadarrama.com/cv-es` · `emilioguadarrama.com/github` · `emilioguadarrama.com/linkedin` · `emilioguadarrama.com/ignis`
+
 ---
 
 ## About this repository
