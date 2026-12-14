@@ -1,6 +1,31 @@
 {
   "redirects": [
     {
+      "source": "/cv",
+      "destination": "/brand_assets/Emilio_Guadarrama_Electronics_Semiconductor_CV_EN.pdf",
+      "permanent": false
+    },
+    {
+      "source": "/cv-es",
+      "destination": "/brand_assets/Emilio_Guadarrama_Electronica_Semiconductores_CV_ES.pdf",
+      "permanent": false
+    },
+    {
+      "source": "/github",
+      "destination": "https://github.com/Emilio-Guadarrama",
+      "permanent": false
+    },
+    {
+      "source": "/linkedin",
+      "destination": "https://www.linkedin.com/in/emilioguadarrama/",
+      "permanent": false
+    },
+    {
+      "source": "/ignis",
+      "destination": "/projects/ignis",
+      "permanent": false
+    },
+    {
       "source": "/projects/fc-2026",
       "destination": "/projects/ignis",
       "permanent": true
