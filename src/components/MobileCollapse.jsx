@@ -4,17 +4,20 @@
  * starts closed and the heading toggles it.
  * ─────────────────────────────────────────────────────────────────── */
 
-import { useState, useEffect } from 'react'
+import { useState, useLayoutEffect } from 'react'
 import { ChevronDown } from 'lucide-react'
 
 const DESKTOP = '(min-width: 761px)'
 
 export default function MobileCollapse({ summary, children, className = '', summaryStyle }) {
-  const [open, setOpen] = useState(() => window.matchMedia(DESKTOP).matches)
+  const [open, setOpen] = useState(false)
 
-  useEffect(() => {
+  // Opened before the first paint on desktop. Reading the width here, not in
+  // useState, keeps the component safe to prerender.
+  useLayoutEffect(() => {
     const mq = window.matchMedia(DESKTOP)
     const onChange = () => { if (mq.matches) setOpen(true) }
+    onChange()
     mq.addEventListener('change', onChange)
     return () => mq.removeEventListener('change', onChange)
   }, [])

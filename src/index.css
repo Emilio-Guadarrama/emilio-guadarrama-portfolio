@@ -305,6 +305,33 @@ textarea::placeholder {
   .entry-compact .entry-img { width: 80px; height: 60px; }
   .entry-feature { gap: 16px; }
   .entry-feature .entry-img { order: -1; max-width: 380px; justify-self: center; }
+
+  /* Phones: every project is a small photo beside its name, with the
+     description across the full width. The whole entry is the link, so
+     the underlined name replaces "View project". */
+  #more-projects .entry:not(.entry-row) {
+    grid-template-columns: 88px minmax(0, 1fr); grid-template-rows: auto auto;
+    grid-template-areas: "img title" "desc desc";
+    gap: 10px 14px; align-items: center; height: auto;
+    padding: 18px 0; border-top: 1px solid var(--border);
+  }
+  #more-projects .entry:not(.entry-row) .entry-text { display: contents; }
+  #more-projects .entry:not(.entry-row) h3 { grid-area: title; }
+  #more-projects .entry:not(.entry-row) p { grid-area: desc; }
+  #more-projects .entry h3 {
+    font-size: 16px; margin: 0 0 8px;
+    text-decoration: underline; text-decoration-color: var(--text-muted); text-underline-offset: 4px;
+  }
+  #more-projects .entry:not(.entry-row) h3 { margin: 0; }
+  #more-projects .entry p { font-size: 14px; margin: 0; }
+  #more-projects .entry-row { height: auto; padding: 18px 0; }
+  #more-projects .card-cta { display: none; }
+  #more-projects .entry:not(.entry-row) .entry-img {
+    grid-area: img; order: 0; width: 88px; height: 66px; max-width: none;
+    justify-self: start; aspect-ratio: auto;
+  }
+  #more-projects .entry:not(.entry-row) .entry-img.is-contain { padding: 4px; }
+  #more-projects .entry-media-grid { row-gap: 0; margin: 0; }
 }
 
 /* Alternate sections sit one surface step up, so the page reads in blocks */
@@ -993,8 +1020,10 @@ section[id] { scroll-margin-top: 60px; }
   .exp-summary, .exp-org-links { margin-left: 40px; }
   .exp-role { padding-left: 40px; }
   .exp-role.has-image, .exp-org-body.has-image { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .exp-role-img { max-width: 260px; }
-  .exp-org-body > .exp-role-img { margin: 0 0 20px 40px; width: calc(100% - 40px); }
+  /* Phones get the text only, and each role's last two bullets: the earlier
+     ones repeat the IGNIS section and the numbers above it */
+  .exp-role-img { display: none; }
+  .exp-bullets li:nth-last-child(n + 3) { display: none !important; }
 }
 
 /* ── Home — Skills (compact rows of chips) ─────────────────────────── */
@@ -1155,6 +1184,8 @@ a:focus-visible .card-cta { color: var(--text-primary); }
     background: var(--card); margin-bottom: 0 !important;
   }
   .m-collapse:not(.failure-collapse)[open] > summary { margin-bottom: 12px !important; }
+  .m-collapse > summary:active { border-color: var(--text-muted); }
+  .ach-collapse > summary .subheading { margin-bottom: 0; }
 }
 
 /* Heading with an action on the right (e.g. PCB viewer + GitHub) */
