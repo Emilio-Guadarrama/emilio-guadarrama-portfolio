@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { focusTarget } from '../utils/focusTarget'
 import {
   Cpu, Radio, Rocket, Bot, Droplets, Home, Trophy,
-  ChevronDown, SatelliteDish,
+  ChevronDown, SatelliteDish, Radar,
 } from 'lucide-react'
 
 const scrollBehavior = () =>
@@ -48,6 +48,13 @@ const projectLinks = [
     link: '/projects/frc',
     amber: false,
     Icon: Bot,
+  },
+  {
+    name: 'SPECULA-1 FMCW Radar',
+    descKey: 'nav.desc.radar',
+    link: '/projects/radar',
+    amber: false,
+    Icon: Radar,
   },
   {
     name: 'Water Growth Solutions',
