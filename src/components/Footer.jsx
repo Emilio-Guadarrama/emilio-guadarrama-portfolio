@@ -1,8 +1,13 @@
 import { useTranslation } from 'react-i18next'
 import { GitHubIcon, LinkedInIcon, EmailIcon } from './icons'
+import { useBrowserValue } from '../hooks/useBrowserValue'
+
+/* global __BUILD_YEAR__ */ // set in vite.config.js
 
 export default function Footer() {
   const { t } = useTranslation()
+  // The prerendered page carries the build's year until the browser takes over
+  const year = useBrowserValue(() => new Date().getFullYear(), __BUILD_YEAR__)
 
   return (
     <footer
@@ -120,7 +125,7 @@ export default function Footer() {
             fontFamily: "'JetBrains Mono', monospace",
           }}
         >
-          {t('footer.copyright', { year: new Date().getFullYear() })}
+          {t('footer.copyright', { year })}
         </div>
       </div>
     </footer>
