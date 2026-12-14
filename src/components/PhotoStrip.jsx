@@ -175,8 +175,8 @@ export default function PhotoStrip() {
           <div className="photo-strip-controls">
             <button type="button" className="photo-strip-toggle" onClick={() => setStopped((s) => !s)}>
               {stopped
-                ? <Play className="photo-strip-toggle-icon" size={18} aria-hidden="true" />
-                : <Pause className="photo-strip-toggle-icon" size={18} aria-hidden="true" />}
+                ? <Play className="photo-strip-toggle-icon" size={16} aria-hidden="true" />
+                : <Pause className="photo-strip-toggle-icon" size={16} aria-hidden="true" />}
               <span className="photo-strip-toggle-text">{stopped ? t('gallery.stripPlay') : t('gallery.stripPause')}</span>
             </button>
           </div>

@@ -567,16 +567,22 @@ textarea::placeholder {
 .photo-strip-toggle:focus-visible { outline: 2px solid var(--accent-white); outline-offset: 2px; }
 .photo-strip-toggle:active { background: var(--card); border-color: var(--text-secondary); }
 .photo-strip-toggle-icon { display: none; }
-/* Phones: the pause button is an icon floating over the photos. Its label
-   stays for screen readers */
+/* Phones: the pause button is a small see-through icon over the photos. Its
+   44px tap area and its label for screen readers stay. A thin dark edge on
+   the icon keeps it visible over white photos */
 @media (max-width: 760px) {
   .photo-strip-frame { position: relative; }
-  .photo-strip-controls { position: absolute; right: 12px; bottom: 12px; z-index: 1; margin: 0; padding: 0; }
-  .photo-strip-toggle {
+  .photo-strip-controls { position: absolute; right: 2px; bottom: 2px; z-index: 1; margin: 0; padding: 0; }
+  .photo-strip-toggle, .photo-strip-toggle:hover, .photo-strip-toggle:active {
     display: inline-flex; align-items: center; justify-content: center;
-    width: 44px; height: 44px; min-height: 44px; padding: 0; background: var(--bg);
+    width: 44px; height: 44px; min-height: 44px; padding: 0; border: 0; background: transparent;
   }
-  .photo-strip-toggle-icon { display: block; }
+  .photo-strip-toggle-icon {
+    display: block; opacity: 0.75;
+    fill: var(--text-primary); stroke: var(--bg); stroke-width: 3; paint-order: stroke;
+  }
+  .photo-strip-toggle:active .photo-strip-toggle-icon,
+  .photo-strip-toggle:focus-visible .photo-strip-toggle-icon { opacity: 1; }
   .photo-strip-toggle-text {
     position: absolute; width: 1px; height: 1px; overflow: hidden;
     clip-path: inset(50%); white-space: nowrap;
