@@ -337,7 +337,7 @@ Divided into clear sections, with jump links under the hero.
 - **Tagline:** Pasión con Impacto
 - **Emilio's role:** Vice President & Electronics & Avionics Lead — 30-member team; leads the 9-member electronics & avionics area and trains new members on flight-computer design and assembly
 - **Image:** IGNIS v2 silkscreen (Ignitia Rocket Lab · Pasión con Impacto)
-- **Links:** Website https://ignitia.space · Instagram https://www.instagram.com/ignitia.rocketlab · LinkedIn https://www.linkedin.com/company/ignitia-rocket-lab · GitHub https://github.com/Ignitia-Rocket-Lab
+- **Links:** Website https://ignitia.space · Instagram https://www.instagram.com/ignitia.rocketlab · LinkedIn https://www.linkedin.com/company/ignitia-rocket-lab · GitHub https://github.com/Ignitia-Rocket-Lab (phones: only the website at the top; the other three at the end of the page)
 
 #### LASC 2026 · Brazil
 - Rocket Challenge, 1 km category: **9th of 45** (IGNIS 1, IGNIS v2.2 as primary flight computer)

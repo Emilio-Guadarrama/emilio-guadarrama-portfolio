@@ -818,6 +818,15 @@ textarea::placeholder {
 .ext-link:hover { color: var(--text-primary); border-color: var(--text-muted); }
 .ext-link:active { border-color: var(--text-secondary); }
 
+/* Ignitia: phones keep only the website at the top; the social links wait
+   at the end of the page */
+.ign-social-top { display: contents; }
+.ign-social-end { display: none; }
+@media (max-width: 760px) {
+  .ign-social-top { display: none; }
+  .ign-social-end { display: flex; flex-wrap: wrap; gap: 12px; padding: 32px 24px 40px; }
+}
+
 /* ── Satellite ─────────────────────────────────────────────────────── */
 .sat-result { display: flex; align-items: flex-end; gap: 24px; flex-wrap: wrap; padding-top: 32px; border-top: 1px solid var(--border); }
 
