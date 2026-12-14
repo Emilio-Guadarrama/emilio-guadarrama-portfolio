@@ -710,6 +710,19 @@
       "inspection2025": "Hablando con los árbitros en la cancha."
     },
     "ignitia": {
+      "enmicePlatform": "WATI I en la plataforma de lanzamiento en ENMICE 2025.",
+      "enmiceShirt": "En la exhibición de ENMICE 2025.",
+      "enmiceThumbsUp": "Entre actividades en ENMICE 2025.",
+      "enmiceStatic": "Prueba estática de motor en el banco de pruebas.",
+      "fieldBench": "Trabajando en la electrónica desde la cajuela en el sitio de lanzamiento.",
+      "tentAssembly": "Ensamblando un cohete bajo la carpa del equipo.",
+      "liftoffFollow": "Despegue, seguido hasta el cielo.",
+      "parachute": "Un vuelo y su descenso con paracaídas.",
+      "liftoffFar": "Despegue visto desde el otro lado del campo.",
+      "staticGrass": "Prueba estática de motor en un campo de pasto.",
+      "filTalkWati": "Presentando WATI I y WATI II en el stand de la FIL Guadalajara.",
+      "filPanel": "Integrantes del equipo en el escenario con la diapositiva de presupuesto y financiamiento.",
+      "filStage": "Repasando los lanzamientos en el stand del Tec de Monterrey.",
       "history2024": "El equipo en 2024.",
       "history2023": "El equipo en 2023.",
       "history2022": "El equipo en 2022.",
@@ -744,6 +757,11 @@
       "labTest": "Prueba en el laboratorio con la unidad izada con un cordón."
     },
     "ignis": {
+      "fiveBoards": "Cinco tarjetas v2.2, numeradas después del ensamble.",
+      "vise": "v2 sujeta en la mesa con su GPS, IMU y antena.",
+      "v22v4": "v2.2 (izquierda) y v4 lado a lado en la mesa.",
+      "powered": "v2 encendida en la mesa.",
+      "groundAntenna": "Una antena de la estación terrena en su tripié en el laboratorio del equipo.",
       "v5Main": "Esquemático de IGNIS v5: ESP32-S3 y conexiones jerárquicas.",
       "v5Power": "Esquemático de IGNIS v5: regulación de voltaje, USB-C y monitoreo de batería.",
       "v5Rf": "Esquemático de IGNIS v5: módulo GPS y transceptor LoRa.",
@@ -772,6 +790,10 @@
       "layerBottom": "Capa de cobre inferior."
     },
     "lasc": {
+      "flagTeam": "El equipo con IGNIS 1 y la bandera de México, LASC 2026.",
+      "boothHall": "En nuestro stand en el recinto de exhibición de LASC 2026.",
+      "rbfNose": "IGNIS 1 en el riel con su etiqueta remove before flight.",
+      "prepArea": "El área de preparación en el sitio de lanzamiento, LASC 2026.",
       "launchRail": "Cohete montado en el riel de lanzamiento en LASC 2026.",
       "boothTeam": "El equipo con IGNIS 1 en nuestro stand de LASC 2026.",
       "boothHardware": "Partes de IGNIS 1 y su computadora de vuelo en exhibición en LASC 2026.",

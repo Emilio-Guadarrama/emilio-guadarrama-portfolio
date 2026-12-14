@@ -968,6 +968,11 @@ textarea::placeholder {
 .carousel-thumb:focus-visible { outline: none; }
 .carousel-thumb:focus-visible .carousel-thumb-img { outline: 2px solid var(--accent-white); outline-offset: 2px; }
 
+/* Long galleries: three thumbnails per row, so more are in view without scrolling */
+@media (min-width: 761px) {
+  .carousel.is-long .carousel-thumbs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
 @media (max-width: 760px) {
   .carousel { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .carousel-side { position: static; min-height: 0; }
