@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { usePageTitle } from '../hooks/usePageTitle'
-import { Tag, SectionHeading } from '../components/ui'
+import { SectionHeading } from '../components/ui'
 
 export default function WGS() {
   const { t } = useTranslation()
@@ -18,9 +18,6 @@ export default function WGS() {
             {t('wgs.hero.back')}
           </Link>
 
-          <div style={{ display: 'flex', gap: 8, marginBottom: 20, flexWrap: 'wrap' }}>
-            {['IoT', t('tags.sustainability'), 'Arduino'].map((tag) => <Tag key={tag}>{tag}</Tag>)}
-          </div>
 
           <h1
             style={{
@@ -76,9 +73,7 @@ export default function WGS() {
             {/* Technologies */}
             <div>
               <h3 className="subheading" style={{ marginBottom: 16 }}>{t('wgs.tech')}</h3>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-                {techs.map((tech) => <Tag key={tech}>{tech}</Tag>)}
-              </div>
+              <p style={{ fontSize: 15, color: '#c8c8c8', lineHeight: 1.7 }}>{techs.join(' · ')}</p>
             </div>
           </div>
         </div>

@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Tag, SectionHeading } from '../components/ui'
+import { SectionHeading } from '../components/ui'
 import Gallery from '../components/Gallery'
 import { usePageTitle } from '../hooks/usePageTitle'
 
@@ -27,10 +27,6 @@ export default function Satellite() {
           <Link to="/" className="back-link">{t('satellite.hero.back')}</Link>
           <div className="sat-hero">
           <div>
-          <div style={{ display: 'flex', gap: 8, marginBottom: 20, flexWrap: 'wrap' }}>
-            <Tag amber>LASC 2026</Tag>
-            <Tag>Ignitia Rocket Lab</Tag>
-          </div>
           <h1 style={{ fontSize: 'clamp(32px, 5vw, 52px)', fontWeight: 700, color: 'var(--text-primary)', letterSpacing: '-0.03em', lineHeight: 1.05, marginBottom: 12 }}>
             {t('satellite.hero.title')}
           </h1>
