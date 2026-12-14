@@ -136,7 +136,7 @@ function Carousel({ items, stageAspect, mobileAspect, onOpen, registerTrigger })
   }
 
   return (
-    <div className={`carousel${many ? '' : ' is-single'}`} onKeyDown={onKeyDown}>
+    <div className={`carousel${many ? '' : ' is-single'}${items.length > 12 ? ' is-long' : ''}`} onKeyDown={onKeyDown}>
       <figure style={{ margin: 0 }}>
         <div className="carousel-stage" style={{ aspectRatio: stageAspect, '--mobile-aspect': mobileAspect }} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
           <AnimatePresence mode="wait" initial={false}>

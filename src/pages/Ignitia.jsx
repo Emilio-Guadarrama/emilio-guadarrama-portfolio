@@ -54,56 +54,73 @@ export default function Ignitia() {
 
   const lascPhotos = [
     { video: `${P}/lasc/ignition-launch-upright.mp4`, poster: `${P}/lasc/ignition-launch-poster.jpg`, caption: c('lasc.ignition') },
-    { src: `${P}/lasc/avionics-bay.jpg`, caption: c('lasc.avionicsBay') },
+    { src: `${P}/lasc/flag-team.jpg`, caption: c('lasc.flagTeam') },
     { src: `${P}/lasc/ignis1-on-rail.jpg`, caption: c('lasc.onRail') },
-    { src: `${P}/lasc/launch-rail.jpg`, caption: c('lasc.launchRail') },
+    { src: `${P}/lasc/avionics-bay.jpg`, caption: c('lasc.avionicsBay') },
+    { video: `${P}/lasc/prep-area.mp4`, poster: `${P}/lasc/prep-area-poster.jpg`, caption: c('lasc.prepArea') },
+    { src: `${P}/lasc/rail-team.jpg`, caption: c('lasc.railTeam') },
+    { src: `${P}/lasc/rbf-nose.jpg`, caption: c('lasc.rbfNose') },
+    { src: `${P}/lasc/booth-hall.jpg`, caption: c('lasc.boothHall') },
     { video: `${P}/lasc/remove-before-flight.mp4`, poster: `${P}/lasc/remove-before-flight-poster.jpg`, caption: c('lasc.rbf') },
-    { video: `${P}/lasc/ignis1-rail.mp4`, poster: `${P}/lasc/ignis1-rail-poster.jpg`, caption: c('lasc.railVideo') },
-    { src: `${P}/lasc/launch-control.jpg`, caption: c('lasc.launchControl') },
     { src: `${P}/lasc/recovery.jpg`, caption: c('lasc.recovery') },
     { src: `${P}/lasc/launch-team.jpg`, caption: c('lasc.launchTeam') },
-    { src: `${P}/lasc/rail-team.jpg`, caption: c('lasc.railTeam') },
     { src: `${P}/lasc/integration.jpg`, caption: c('lasc.integration') },
-    { src: `${P}/lasc/integration-check.jpg`, caption: c('lasc.integrationCheck') },
-    { src: `${P}/lasc/booth-team.jpg`, caption: c('lasc.boothTeam') },
+    { video: `${P}/lasc/ignis1-rail.mp4`, poster: `${P}/lasc/ignis1-rail-poster.jpg`, caption: c('lasc.railVideo') },
+    { src: `${P}/lasc/fin-signatures.jpg`, caption: c('lasc.finSignatures'), focus: 'center 42%' },
+    { src: `${P}/lasc/launch-rail.jpg`, caption: c('lasc.launchRail') },
     { src: `${P}/lasc/booth-hardware.jpg`, caption: c('lasc.boothHardware'), focus: 'center 85%' },
     { src: `${P}/lasc/ignis1-handheld.jpg`, caption: c('lasc.handheld'), focus: 'center 52%' },
+    { src: `${P}/lasc/booth-team.jpg`, caption: c('lasc.boothTeam') },
+    { src: `${P}/lasc/integration-check.jpg`, caption: c('lasc.integrationCheck') },
+    { src: `${P}/lasc/launch-control.jpg`, caption: c('lasc.launchControl') },
     { src: `${P}/lasc/ignis1-handling.jpg`, caption: c('lasc.handling') },
-    { src: `${P}/lasc/fin-signatures.jpg`, caption: c('lasc.finSignatures'), focus: 'center 42%' },
   ]
   const enmicePhotos = [
     { src: `${P}/ignitia/enmice-team.jpg`, caption: c('ignitia.enmiceTeam') },
-    { src: `${P}/ignitia/enmice-field.jpg`, caption: c('ignitia.enmiceField') },
+    { video: `${P}/ignitia/enmice-static-test.mp4`, poster: `${P}/ignitia/enmice-static-test-poster.jpg`, caption: c('ignitia.enmiceStatic') },
+    { src: `${P}/ignitia/enmice-platform.jpg`, caption: c('ignitia.enmicePlatform') },
     { src: `${P}/ignitia/enmice-booth.jpg`, caption: c('ignitia.enmiceBooth') },
     { src: `${P}/ignitia/wirikuta-bench.jpg`, caption: c('ignitia.wirikutaBench') },
-    { src: `${P}/ignitia/enmice-electronics.jpg`, caption: c('ignitia.enmiceElectronics') },
-    { src: `${P}/ignitia/enmice-launch-rail.jpg`, caption: c('ignitia.enmiceRail') },
     { src: `${P}/ignitia/enmice-wati.jpg`, caption: c('ignitia.enmiceWati') },
+    { src: `${P}/ignitia/enmice-thumbs-up.jpg`, caption: c('ignitia.enmiceThumbsUp') },
+    { src: `${P}/ignitia/enmice-field.jpg`, caption: c('ignitia.enmiceField') },
+    { src: `${P}/ignitia/enmice-electronics.jpg`, caption: c('ignitia.enmiceElectronics') },
+    { src: `${P}/ignitia/enmice-shirt.jpg`, caption: c('ignitia.enmiceShirt') },
+    { src: `${P}/ignitia/enmice-launch-rail.jpg`, caption: c('ignitia.enmiceRail') },
   ]
   const flightPhotos = [
     { src: `${P}/ignitia/launch-day-team.jpg`, caption: c('ignitia.launchDayTeam') },
-    { src: `${P}/ignitia/launch-day-integration.jpg`, caption: c('ignitia.launchDayIntegration') },
-    { src: `${P}/ignitia/launch-day-electronics.jpg`, caption: c('ignitia.launchDayElectronics') },
-    { src: `${P}/ignitia/wati-ii.jpg`, caption: c('ignitia.watiII') },
+    { video: `${P}/ignitia/liftoff-follow.mp4`, poster: `${P}/ignitia/liftoff-follow-poster.jpg`, caption: c('ignitia.liftoffFollow') },
     { src: `${P}/ignitia/wati-ii-rail.jpg`, caption: c('ignitia.watiIIRail') },
-    { src: `${P}/ignitia/ignis1-after-test-flight.jpg`, caption: c('ignitia.ignis1Test') },
+    { src: `${P}/ignitia/field-bench.jpg`, caption: c('ignitia.fieldBench') },
+    { video: `${P}/ignitia/parachute-descent.mp4`, poster: `${P}/ignitia/parachute-descent-poster.jpg`, caption: c('ignitia.parachute') },
+    { src: `${P}/ignitia/launch-day-integration.jpg`, caption: c('ignitia.launchDayIntegration') },
+    { src: `${P}/ignitia/wati-ii.jpg`, caption: c('ignitia.watiII') },
+    { video: `${P}/ignitia/static-test-grass.mp4`, poster: `${P}/ignitia/static-test-grass-poster.jpg`, caption: c('ignitia.staticGrass') },
+    { src: `${P}/ignitia/tent-assembly.jpg`, caption: c('ignitia.tentAssembly') },
+    { video: `${P}/ignitia/liftoff-far.mp4`, poster: `${P}/ignitia/liftoff-far-poster.jpg`, caption: c('ignitia.liftoffFar') },
     { src: `${P}/ignitia/launch-day-tower.jpg`, caption: c('ignitia.launchDayTower'), focus: 'center 65%' },
+    { src: `${P}/ignitia/ignis1-after-test-flight.jpg`, caption: c('ignitia.ignis1Test') },
+    { src: `${P}/ignitia/launch-day-electronics.jpg`, caption: c('ignitia.launchDayElectronics') },
     { src: `${P}/ignitia/launch-day-prep.jpg`, caption: c('ignitia.launchDayPrep'), focus: 'center 60%' },
   ]
   const vegaPhotos = [
     { src: `${P}/vega/avionics-bay.jpg`, caption: c('vega.bay') },
-    { src: `${P}/vega/bench-powered.jpg`, caption: c('vega.bench') },
-    { src: `${P}/vega/bare-top.jpg`, caption: c('vega.bareTop') },
-    { src: `${P}/vega/bare-bottom.jpg`, caption: c('vega.bareBottom') },
-    { src: `${P}/vega/holder.jpg`, caption: c('vega.holder') },
-    { src: `${P}/vega/reflow.jpg`, caption: c('vega.reflow') },
     { video: `${P}/vega/lab-test.mp4`, poster: `${P}/vega/lab-test-poster.jpg`, caption: c('vega.labTest') },
+    { src: `${P}/vega/bench-powered.jpg`, caption: c('vega.bench') },
+    { src: `${P}/vega/reflow.jpg`, caption: c('vega.reflow') },
+    { src: `${P}/vega/bare-top.jpg`, caption: c('vega.bareTop') },
+    { src: `${P}/vega/holder.jpg`, caption: c('vega.holder') },
+    { src: `${P}/vega/bare-bottom.jpg`, caption: c('vega.bareBottom') },
   ]
   const filPhotos = [
     { src: `${P}/ignitia/fil-team.jpg`, caption: c('ignitia.filTeam'), focus: 'center 70%' },
-    { src: `${P}/ignitia/fil-stand.jpg`, caption: c('ignitia.filStand'), focus: 'center 60%' },
     { src: `${P}/ignitia/fil-talk-1.jpg`, caption: c('ignitia.filTalk1'), focus: 'center 55%' },
+    { src: `${P}/ignitia/fil-stand.jpg`, caption: c('ignitia.filStand'), focus: 'center 60%' },
+    { src: `${P}/ignitia/fil-talk-wati.jpg`, caption: c('ignitia.filTalkWati') },
+    { src: `${P}/ignitia/fil-panel.jpg`, caption: c('ignitia.filPanel') },
     { src: `${P}/ignitia/fil-talk-2.jpg`, caption: c('ignitia.filTalk2'), focus: 'center 45%' },
+    { src: `${P}/ignitia/fil-stage.jpg`, caption: c('ignitia.filStage') },
   ]
   const historyPhotos = ['2022', '2023', '2024'].map((y) => ({ src: `${P}/ignitia/history-${y}.jpg`, caption: c(`ignitia.history${y}`) }))
   const patches = [
@@ -234,7 +251,7 @@ export default function Ignitia() {
         <div style={wrap}>
           <h2 style={h2}>{t('ignitia.fil.title')}</h2>
           <p style={lead}>{t('ignitia.fil.lead')}</p>
-          <Gallery items={filPhotos} columns={4} aspect="4 / 5" />
+          <Gallery items={filPhotos} variant="carousel" />
         </div>
       </section>
 
