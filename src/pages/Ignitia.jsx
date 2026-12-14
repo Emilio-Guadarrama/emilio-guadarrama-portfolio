@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Award } from 'lucide-react'
 import Gallery from '../components/Gallery'
+import SectionNav from '../components/SectionNav'
+import { GitHubIcon, InstagramIcon, LinkedInIcon } from '../components/icons'
 import { usePageTitle } from '../hooks/usePageTitle'
 
 const P = '/photos'
@@ -20,16 +22,11 @@ const LINKS = {
   vega: 'https://github.com/LuisFLara04/VEGA-V1.3-FlightComputer',
 }
 
-// Shown beside the website on desktop, and at the end of the page on phones
-function SocialLinks() {
-  return (
-    <>
-      <a href={LINKS.instagram} target="_blank" rel="noopener noreferrer" className="ext-link">Instagram @ignitia.rocketlab ↗</a>
-      <a href={LINKS.linkedin} target="_blank" rel="noopener noreferrer" className="ext-link">LinkedIn ↗</a>
-      <a href={LINKS.github} target="_blank" rel="noopener noreferrer" className="ext-link">GitHub ↗</a>
-    </>
-  )
-}
+const SOCIALS = [
+  { href: LINKS.instagram, label: 'Instagram @ignitia.rocketlab', Icon: InstagramIcon },
+  { href: LINKS.linkedin, label: 'LinkedIn', Icon: LinkedInIcon },
+  { href: LINKS.github, label: 'GitHub', Icon: GitHubIcon },
+]
 
 function ResultBoxes({ items }) {
   return (
@@ -130,7 +127,7 @@ export default function Ignitia() {
   const timeline = list('ignitia.timeline.items')
 
   return (
-    <div style={{ paddingTop: 60 }}>
+    <div className="ign-page" style={{ paddingTop: 60 }}>
       {/* ── HERO ── */}
       <section style={{ padding: '64px 0', borderBottom: '1px solid var(--divider)' }}>
         <div style={wrap}>
@@ -148,9 +145,13 @@ export default function Ignitia() {
             <div style={{ fontSize: 15, color: 'var(--text-primary)', lineHeight: 1.6 }}>{t('ignitia.role')}</div>
           </div>
 
-          <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+          <div className="ign-links">
             <a href={LINKS.website} target="_blank" rel="noopener noreferrer" className="ext-link">ignitia.space ↗</a>
-            <div className="ign-social-top"><SocialLinks /></div>
+            {SOCIALS.map(({ href, label, Icon }) => (
+              <a key={href} href={href} target="_blank" rel="noopener noreferrer" className="ext-link ign-icon-link" aria-label={label} title={label}>
+                <Icon size={18} />
+              </a>
+            ))}
           </div>
           </div>
           <Gallery items={[{ src: `${P}/ignis/v2-silkscreen.jpg`, caption: c('ignis.silkscreen') }]} columns={1} aspect="1 / 1" />
@@ -158,14 +159,10 @@ export default function Ignitia() {
         </div>
       </section>
 
-      {/* ── JUMP LINKS ── */}
-      <nav aria-label={t('ignitia.sectionsLabel')} style={{ borderBottom: '1px solid var(--divider)' }}>
-        <div style={{ ...wrap, display: 'flex', gap: 24, flexWrap: 'wrap', padding: '18px 24px' }}>
-          {['lasc', 'enmice', 'flights', 'newgen', 'fil', 'other', 'history'].map((id) => (
-            <a key={id} href={`#${id}`} className="text-link">{t(`ignitia.${id}.title`)}</a>
-          ))}
-        </div>
-      </nav>
+      <SectionNav
+        label={t('ignitia.sectionsLabel')}
+        items={['lasc', 'enmice', 'flights', 'newgen', 'fil', 'other', 'history'].map((id) => ({ id, text: t(`ignitia.nav.${id}`) }))}
+      />
 
       {/* ── LASC 2026 ── */}
       <section id="lasc" style={section}>
@@ -297,11 +294,6 @@ export default function Ignitia() {
           </div>
         </div>
       </section>
-
-      {/* ── FOLLOW THE TEAM (phones only) ── */}
-      <div className="ign-social-end">
-        <SocialLinks />
-      </div>
     </div>
   )
 }
