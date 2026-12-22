@@ -36,10 +36,10 @@ Dividers:         #1a1a1a
 
 Text primary:     #f0f0f0
 Text secondary:   #c8c8c8
-Text muted:       #424242
+Text muted:       #8a8a8a
 
 Accent white:     #d8d8d8   (headings, CTAs, primary interactive elements)
-Accent amber:     #b89060   (ONLY for Ignitia / competition tags: IGNIS, LASC 2026)
+Accent amber:     #b89060   (the only accent; allowed uses are listed in brand_assets/colors.md)
 Amber tint bg:    #120e06   (background behind amber-tagged elements)
 Amber tint border:#28200e
 ```
@@ -55,7 +55,7 @@ Technical font:   JetBrains Mono
 - **No background grid or texture** — flat black only
 - **No glow, no blur, no gradients** — hard edges only
 - **Borders:** 1px solid #242424 at rest, #2a2a2a on hover
-- **Amber rule:** `#b89060` appears ONLY on Ignitia/competition-related tags. Everything else is white-on-black.
+- **Amber rule:** `#b89060` is the only accent, used only where `brand_assets/colors.md` lists it. Everything else is white-on-black.
 - **Monospace only on technical content** — body copy uses Inter
 
 ---
@@ -112,7 +112,7 @@ Shortened Dec 2026 so that phones show hardware on the first screen.
 - **Buttons:** Download CV · See the IGNIS case study. At 768 px and below they sit side by side and the second reads "See IGNIS" / "Ver IGNIS".
 - **Links:** Email · LinkedIn · GitHub
 - **Portrait:** `brand_assets/photos/hero/photo.png` (served as `/photos/hero-studio.jpg`): beside the text on desktop, small and round beside the name on phones.
-- **Phones only:** a full-width photo of Emilio integrating the avionics bay under the links, `/photos/lasc/avionics-bay.jpg`, cropped 4:3. It appears only here on the home page: Experience shows the five v2.2 boards, and the photo strip shows the FIL talk in its place.
+- **Phones only:** a full-width photo of Emilio integrating the avionics bay under the links, `/photos/lasc/avionics-bay.jpg`, cropped 4:3 (up to 500 px wide, the lighter `avionics-bay-phone.jpg`). It appears only here on the home page: Experience shows the five v2.2 boards, and the photo strip shows the FIL talk in its place.
 
 #### Stats Bar
 | Value | Label |
