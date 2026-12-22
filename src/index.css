@@ -209,7 +209,7 @@ textarea::placeholder {
   flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
   min-width: 0;
 }
-.skills-grid, .wgs-gallery { --cols: 3; }
+.skills-grid { --cols: 3; }
 
 
 /* ── Home — Hero ───────────────────────────────────────────────────── */
@@ -450,14 +450,6 @@ textarea::placeholder {
 }
 @media (max-width: 768px) {
   .frc-gallery { grid-template-columns: repeat(2, 1fr) !important; }
-}
-
-/* ── WGS ───────────────────────────────────────────────────────────── */
-@media (max-width: 768px) {
-  .wgs-overview-grid { grid-template-columns: 1fr !important; }
-}
-@media (max-width: 600px) {
-  .wgs-gallery { --cols: 1; }
 }
 
 /* ── TECHO ─────────────────────────────────────────────────────────── */
@@ -1378,6 +1370,25 @@ a:focus-visible .card-cta { color: var(--text-primary); }
 .page-loading-slow { margin-top: 20px; max-width: 48ch; line-height: 1.7; color: var(--text-secondary); }
 .page-loading-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 .page-loading-reload { background: transparent; cursor: pointer; font-family: inherit; }
+
+/* ── IGNIS boot screen ─────────────────────────────────────────────────
+   Opaque from first paint to last, then a hard cut: the page never shows
+   through. .skip-boot is set in the page's head for a repeat visit. */
+.boot-screen {
+  position: fixed; inset: 0; z-index: 999; padding: 24px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+  background: var(--bg); cursor: pointer; user-select: none;
+  animation: boot-cut 0s 1.4s forwards;
+}
+.boot-term { width: 100%; max-width: 560px; }
+.boot-line { opacity: 0; overflow-wrap: anywhere; animation: boot-print 0s forwards; }
+.boot-line-title { color: var(--amber); }
+.boot-line-strong { font-weight: 600; }
+.boot-skip { font-size: 13px; color: var(--text-muted); }
+@keyframes boot-print { to { opacity: 1; } }
+@keyframes boot-cut { to { visibility: hidden; } }
+.skip-boot .boot-screen { display: none; }
+@media (prefers-reduced-motion: reduce) { .boot-screen { display: none; } }
 
 /* ── Radar signal chain ────────────────────────────────────────────── */
 .chain-stage { border-top: 1px solid var(--border); padding: 20px 0 28px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }

@@ -72,7 +72,6 @@ This repository holds the code for the portfolio website. It is separate from my
 | `/projects/satellite` | LASC 2026 CanSat, Satellite Challenge (9th of 24) |
 | `/projects/ignitia` | Ignitia Rocket Lab: team history, launches, and training |
 | `/projects/frc` | FIRST Robotics Competition, Team Daedalus 7102 |
-| `/projects/wgs` | Water Growth Solutions: smart irrigation system |
 | `/volunteering/techo` | TECHO México |
 | `/volunteering/fifa-wc` | FIFA World Cup 2026 volunteer |
 
@@ -111,7 +110,7 @@ npm run dev       # http://localhost:5173
 ```
 src/
   components/   Shared UI: Navbar, Footer, Gallery, VideoPlayer, AwardsCarousel, ...
-  pages/        One file per route: Home, IGNIS, Ignitia, Satellite, FRC, WGS, TECHO, FIFAWC
+  pages/        One file per route: Home, IGNIS, Ignitia, Satellite, FRC, TECHO, FIFAWC
   i18n/         en.json and es.json translations, plus the i18next setup
   hooks/        Small shared hooks, such as usePageTitle
 public/         Files served as-is: CV PDFs, resized gallery photos, favicon, sitemap, robots.txt

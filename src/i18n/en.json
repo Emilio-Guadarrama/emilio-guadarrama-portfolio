@@ -8,8 +8,6 @@
     "downloadCV": "Download CV",
     "menu": "Menu",
     "home": "Emilio Guadarrama, home", "skip": "Skip to main content",
-    "activeProjects": "// 7 active projects",
-    "volunteerPrograms": "// 2 volunteering programs",
     "desc": {
       "radar": "5.8 GHz FMCW radar, in design",
       "magnis": "Dual-antenna LoRa ground station for IGNIS",
@@ -17,7 +15,6 @@
       "satellite": "Mission Leader, 9th of 24 in the CanSat category",
       "ignitia": "Student rocketry team at Tec de Monterrey",
       "frc": "Won the Hermosillo Regional, qualified for Houston 2024",
-      "wgs": "Solar-powered smart irrigation with Arduino",
       "techo": "Emergency housing in Jalisco, now Area Monitor",
       "fifa": "Ceremonies volunteer in Guadalajara"
     }
@@ -1132,21 +1129,6 @@
       }
     ]
   },
-  "wgs": {
-    "hero": {
-      "title": "Smart Irrigation System",
-      "subtitle": "Water Growth Solutions (WGS)",
-      "context": "Team project, Sustainable Technology & Renewable Energy",
-      "back": "← Home"
-    },
-    "overview": "Project overview",
-    "role": "Arduino code, electronic control system and web interface for real-time monitoring and automation.",
-    "tech": "Technologies",
-    "techs": ["Arduino","Sensors","Bluetooth / Wi-Fi","Web interface","Solar power"],
-    "whatLabel": "What",
-    "what": "Automated vertical irrigation system with Arduino, sensors, pumps and solar power. It targets six UN Sustainable Development Goals.",
-    "roleLabel": "My role"
-  },
   "techo": {
     "hero": {
       "title": "TECHO México",
@@ -1299,7 +1281,8 @@
     }
   },
   "boot": {
-    "skip": "CLICK TO SKIP"
+    "title": "IGNIS v2.2 serial monitor",
+    "skip": "Tap or press any key to skip"
   },
   "seo": {
     "radar": "SPECULA-1, a low-cost 5.8 GHz FMCW radar in design: chirp generator, ESP32-S3 capture and Python range processing. Simulation results and a live display.",
@@ -1309,7 +1292,6 @@
     "satellite": "LASC 2026 CanSat from Ignitia Rocket Lab, derived from IGNIS, with vibration sensing, LoRa telemetry and independent parachute recovery. Emilio was Mission Leader.",
     "ignitia": "Ignitia Rocket Lab, a 30-member student rocketry team at Tec de Monterrey. Emilio is Vice President and Electronics & Avionics Lead, leading the 9-member electronics & avionics area.",
     "frc": "Three seasons with FIRST Robotics Competition Team Daedalus 7102, including the 2024 World Championship in Houston, qualified by winning the Hermosillo Regional.",
-    "wgs": "Water Growth Solutions: automated vertical irrigation with Arduino, sensors, pumps and solar power. Emilio built the Arduino code, the electronic control system and the web interface.",
     "techo": "Building emergency housing alongside families in vulnerable communities across Jalisco with TECHO México, first as a volunteer and later leading crews.",
     "fifawc": "Cast volunteer in the pre-match ceremonies at Guadalajara Stadium for the FIFA World Cup 2026, the first 48-team World Cup.",
     "notFound": "This page does not exist."
@@ -1322,7 +1304,6 @@
     "satellite": "LASC 2026 CanSat — Emilio Guadarrama",
     "ignitia": "Ignitia Rocket Lab — Emilio Guadarrama",
     "frc": "FIRST Robotics, Team Daedalus — Emilio Guadarrama",
-    "wgs": "Water Growth Solutions — Emilio Guadarrama",
     "techo": "TECHO México — Emilio Guadarrama",
     "fifawc": "FIFA World Cup 2026 — Emilio Guadarrama",
     "notFound": "Page not found — Emilio Guadarrama",
@@ -1339,7 +1320,7 @@
     "suggest": "Did you mean",
     "home": "← Home",
     "homeName": "Home",
-    "terminalTitle": "// PAGE LOOKUP — NO MATCH",
+    "terminalTitle": "Page not found",
     "error": "404: page not found",
     "listLabel": "All pages"
   },

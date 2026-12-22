@@ -8,8 +8,6 @@
     "downloadCV": "Descargar CV",
     "menu": "Menú",
     "home": "Emilio Guadarrama, inicio", "skip": "Saltar al contenido principal",
-    "activeProjects": "// 7 proyectos activos",
-    "volunteerPrograms": "// 2 programas de voluntariado",
     "desc": {
       "radar": "Radar FMCW de 5.8 GHz, en diseño",
       "magnis": "Estación terrena LoRa de doble antena para IGNIS",
@@ -17,7 +15,6 @@
       "satellite": "Líder de misión, 9.º de 24 en la categoría CanSat",
       "ignitia": "Equipo de cohetería estudiantil del Tec de Monterrey",
       "frc": "Ganó el Regional Hermosillo, clasificó a Houston 2024",
-      "wgs": "Riego inteligente con Arduino y energía solar",
       "techo": "Vivienda de emergencia en Jalisco, hoy Monitor de Zona",
       "fifa": "Voluntario de ceremonias en Guadalajara"
     }
@@ -1132,21 +1129,6 @@
       }
     ]
   },
-  "wgs": {
-    "hero": {
-      "title": "Sistema de Riego Inteligente",
-      "subtitle": "Water Growth Solutions (WGS)",
-      "context": "Proyecto en equipo, Tecnología Sostenible y Energías Renovables",
-      "back": "← Inicio"
-    },
-    "overview": "Descripción del proyecto",
-    "role": "Código Arduino, sistema electrónico de control e interfaz web para monitoreo y automatización en tiempo real.",
-    "tech": "Tecnologías",
-    "techs": ["Arduino","Sensores","Bluetooth / Wi-Fi","Interfaz web","Energía solar"],
-    "whatLabel": "Qué es",
-    "what": "Sistema de riego vertical automatizado con Arduino, sensores, bombas y energía solar. Atiende seis Objetivos de Desarrollo Sostenible de la ONU.",
-    "roleLabel": "Mi rol"
-  },
   "techo": {
     "hero": {
       "title": "TECHO México",
@@ -1299,7 +1281,8 @@
     }
   },
   "boot": {
-    "skip": "CLIC PARA OMITIR"
+    "title": "Monitor serial de IGNIS v2.2",
+    "skip": "Toca o presiona una tecla para saltar"
   },
   "seo": {
     "radar": "SPECULA-1, un radar FMCW de 5.8 GHz y bajo costo en diseño: generador de chirp, captura con ESP32-S3 y procesamiento en Python. Simulaciones y pantalla en vivo.",
@@ -1309,7 +1292,6 @@
     "satellite": "CanSat de Ignitia Rocket Lab para LASC 2026, derivado de IGNIS, con medición de vibraciones, telemetría LoRa y recuperación independiente con paracaídas. Emilio fue líder de misión.",
     "ignitia": "Ignitia Rocket Lab, equipo de cohetería estudiantil de 30 integrantes del Tec de Monterrey. Emilio es Vicepresidente y Líder de Electrónica y Aviónica, y lidera el área de electrónica y aviónica de 9 integrantes.",
     "frc": "Tres temporadas con el equipo Daedalus 7102 de FIRST Robotics Competition, incluido el Campeonato Mundial 2024 en Houston, al que clasificó ganando el Regional Hermosillo.",
-    "wgs": "Water Growth Solutions: riego vertical automatizado con Arduino, sensores, bombas y energía solar. Emilio desarrolló el código de Arduino, el sistema electrónico de control y la interfaz web.",
     "techo": "Construcción de vivienda de emergencia junto a familias de comunidades vulnerables de Jalisco con TECHO México, primero como voluntario y después liderando cuadrillas.",
     "fifawc": "Voluntario de elenco en las ceremonias previas a los partidos en el Estadio Guadalajara durante la Copa Mundial de la FIFA 2026, la primera con 48 equipos.",
     "notFound": "Esta página no existe."
@@ -1322,7 +1304,6 @@
     "satellite": "LASC 2026 CanSat — Emilio Guadarrama",
     "ignitia": "Ignitia Rocket Lab — Emilio Guadarrama",
     "frc": "FIRST Robotics, Team Daedalus — Emilio Guadarrama",
-    "wgs": "Water Growth Solutions — Emilio Guadarrama",
     "techo": "TECHO México — Emilio Guadarrama",
     "fifawc": "Copa Mundial de la FIFA 2026 — Emilio Guadarrama",
     "notFound": "Página no encontrada — Emilio Guadarrama",
@@ -1339,7 +1320,7 @@
     "suggest": "¿Quisiste decir",
     "home": "← Inicio",
     "homeName": "Inicio",
-    "terminalTitle": "// BÚSQUEDA DE PÁGINA — SIN RESULTADO",
+    "terminalTitle": "Página no encontrada",
     "error": "404: página no encontrada",
     "listLabel": "Todas las páginas"
   },

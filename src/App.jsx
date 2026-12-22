@@ -1,4 +1,4 @@
-import { useState, lazy, Suspense } from 'react'
+import { lazy, Suspense } from 'react'
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
@@ -17,7 +17,6 @@ const Satellite = lazy(() => import('./pages/Satellite'))
 const Ignitia   = lazy(() => import('./pages/Ignitia'))
 const FRC       = lazy(() => import('./pages/FRC'))
 const Radar     = lazy(() => import('./pages/Radar'))
-const WGS       = lazy(() => import('./pages/WGS'))
 const TECHO     = lazy(() => import('./pages/TECHO'))
 const FIFAWC    = lazy(() => import('./pages/FIFAWC'))
 const NotFound  = lazy(() => import('./pages/NotFound'))
@@ -25,20 +24,6 @@ import './App.css'
 
 export default function App() {
   const { pathname } = useLocation()
-  // Boot screen: only on the IGNIS page, once per session, and never for
-  // visitors who ask the system to reduce motion
-  const [seen, setSeen] = useState(() =>
-    typeof window !== 'undefined' && (
-      !!sessionStorage.getItem('booted') ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    )
-  )
-  const booted = seen || pathname !== '/projects/ignis'
-
-  function handleBootDone() {
-    sessionStorage.setItem('booted', '1')
-    setSeen(true)
-  }
 
   return (
     <>
@@ -46,14 +31,9 @@ export default function App() {
       <ScrollManager />
       <RouteMeta />
       <Cursor />
-      {!booted && <BootScreen onDone={handleBootDone} />}
+      <BootScreen />
 
-      <div style={{
-        display: 'flex', flexDirection: 'column', minHeight: '100vh',
-        // Prevent scroll while boot screen is active
-        overflow: booted ? 'unset' : 'hidden',
-        maxHeight: booted ? 'unset' : '100vh',
-      }}>
+      <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
         <Navbar />
         <main id="main-content" tabIndex={-1} style={{ flex: 1 }}>
           {/* Keyed by path so a failed page clears when the visitor goes elsewhere */}
@@ -68,7 +48,6 @@ export default function App() {
             <Route path="/projects/ignitia"    element={<Ignitia />} />
             <Route path="/projects/frc"        element={<FRC />} />
             <Route path="/projects/radar"       element={<Radar />} />
-            <Route path="/projects/wgs"        element={<WGS />} />
             <Route path="/volunteering/techo"    element={<TECHO />} />
             <Route path="/volunteering/fifa-wc"  element={<FIFAWC />} />
             <Route path="*"                      element={<NotFound />} />

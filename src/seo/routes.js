@@ -15,7 +15,6 @@ export const ROUTES = [
   { path: '/projects/ignitia',      key: 'ignitia', image: '/og/ignitia.jpg' },
   { path: '/projects/frc',          key: 'frc', image: '/og/frc.jpg' },
   { path: '/projects/radar',         key: 'radar', image: '/og/radar.jpg' },
-  { path: '/projects/wgs',          key: 'wgs', image: '/og/wgs.jpg' },
   { path: '/volunteering/techo',    key: 'techo', image: '/og/techo.jpg' },
   { path: '/volunteering/fifa-wc',  key: 'fifawc', image: '/og/fifa-wc.jpg' },
 ]

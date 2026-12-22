@@ -31,6 +31,11 @@
       "permanent": false
     },
     {
+      "source": "/projects/wgs",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/projects/fc-2026",
       "destination": "/projects/ignis",
       "permanent": true

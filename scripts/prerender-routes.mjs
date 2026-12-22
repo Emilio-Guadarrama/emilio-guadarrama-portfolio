@@ -1,11 +1,11 @@
 // Runs after `vite build` and the server build of src/entry-server.jsx. Writes
 // one HTML file per route into dist/ with that route's own title, description,
-// canonical and share tags in the initial markup, so crawlers and link previews
-// that do not run JavaScript see the
-// right page. Vercel serves a real file before the SPA rewrite, so
-// /projects/ignis gets dist/projects/ignis/index.html. The app still mounts
-// normally and RouteMeta keeps the head correct afterwards.
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+// canonical and share tags, and with the page's content already in it. Crawlers
+// and link previews that do not run JavaScript see the right page, and visitors
+// can read it before the script arrives. Vercel serves a real file before the SPA
+// rewrite, so /projects/ignis gets dist/projects/ignis/index.html. React then
+// attaches to that markup (src/main.jsx) and RouteMeta keeps the head correct.
+import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { ROUTES, SITE_URL } from '../src/seo/routes.js'
@@ -32,67 +32,90 @@ const rules = (title, description, url, image) => [
   [/<meta name="twitter:description" content="[^"]*" \/>/, `<meta name="twitter:description" content="${esc(description)}" />`],
 ]
 
-for (const { path, key, image } of ROUTES) {
-  if (path === '/') continue // dist/index.html already is the home page
-  const title = en.titles[key]
-  const description = en.seo[key]
-  if (!title || !description) throw new Error(`Missing titles.${key} or seo.${key} in en.json`)
-
-  let html = template
-  for (const [pattern, replacement] of rules(title, description, SITE_URL + path, SITE_URL + image)) {
-    if (!pattern.test(html)) throw new Error(`Template tag not found for ${path}: ${pattern}`)
-    html = html.replace(pattern, () => replacement)
-  }
-  const dir = join(dist, path)
-  mkdirSync(dir, { recursive: true })
-  writeFileSync(join(dir, 'index.html'), html)
-  console.log(`prerendered ${path}`)
-}
-
-/* ── Home ─────────────────────────────────────────────────────────────
-   Also gets its content in the HTML, so it can be read before the script
-   arrives. Written after the loop: the other routes and unknown addresses
-   keep the loading shell. The language is stored in the browser, so both
-   are included and a small script picks before anything is painted. */
 process.env.NODE_ENV = 'production'
-const { renderHome } = await import(pathToFileURL(join(root, 'dist-ssr/entry-server.js')).href)
+const { renderPage } = await import(pathToFileURL(join(root, 'dist-ssr/entry-server.js')).href)
 
 const shellPattern = /<div id="root">([\s\S]*)<\/div>(?=\s*<\/body>)/
 const shellMatch = template.match(shellPattern)
 if (!shellMatch) throw new Error('Template tag not found: <div id="root">')
+if (!template.includes('</head>')) throw new Error('Template tag not found: </head>')
 // The shell's own script translates its labels; scripts in a <template> do not run
 const shellScript = shellMatch[1].match(/<script>([\s\S]*?)<\/script>/)?.[1] ?? ''
 const shell = shellMatch[1].replace(/<script>[\s\S]*?<\/script>/, '')
 
-// Hide the English home until the script below has swapped it, if it must
-const early = `<script>
-      try { var es = localStorage.getItem('lang') === 'es' } catch (e) { /* storage blocked */ }
-      if (es || location.pathname !== '/') document.documentElement.classList.add('swap')
+// The page's own script and what only that page needs, so the browser fetches
+// them with the main script instead of after it
+const assets = readdirSync(join(dist, 'assets'))
+function preloads(key) {
+  const page = assets.find((f) => f.toLowerCase().startsWith(`${key}-`) && f.endsWith('.js'))
+  if (!page) throw new Error(`No built file found for page "${key}"`)
+  const code = readFileSync(join(dist, 'assets', page), 'utf-8')
+  const imports = [...code.matchAll(/from\s*["'`]\.\/([^"'`]+\.js)["'`]/g)].map((m) => m[1])
+  return [page, ...new Set(imports)]
+    .filter((f) => !template.includes(f))
+    .map((f) => `<link rel="modulepreload" crossorigin href="/assets/${f}">`)
+    .join('\n    ')
+}
+
+// The language is stored in the browser, so each file holds both versions and a
+// small script picks one before anything is painted. dist/index.html also answers
+// every unknown address, and there it goes back to the loading shell.
+function page(html, path, key, content) {
+  const isHome = path === '/'
+  const early = `${isHome ? '' : preloads(key)}
+    <script>
+      (function () {
+        var page = document.documentElement
+        try { if (localStorage.getItem('lang') === 'es') page.classList.add('swap') } catch (e) { /* storage blocked */ }
+        ${isHome ? "if (location.pathname !== '/') page.classList.add('swap')" : ''}
+        ${key === 'ignis' ? "try { if (sessionStorage.getItem('booted')) page.classList.add('skip-boot') } catch (e) { /* storage blocked */ }" : ''}
+      })()
     </script>
     <style>.swap #root { display: none; }</style>
   </head>`
-
-const body = `<div id="root" data-prerendered="en">${renderHome('en')}</div>
-    <template id="home-es">${renderHome('es')}</template>
-    <template id="boot-shell">${shell}</template>
+  const body = `<div id="root" data-prerendered="en">${content.en}</div>
+    <template id="page-es">${content.es}</template>
+    ${isHome ? `<template id="boot-shell">${shell}</template>` : ''}
     <script>
       (function () {
         var page = document.documentElement
         if (!page.classList.contains('swap')) return
         var root = document.getElementById('root')
-        if (location.pathname !== '/') {
+        ${isHome ? `if (location.pathname !== '/') {
           root.removeAttribute('data-prerendered')
           root.innerHTML = document.getElementById('boot-shell').innerHTML
           ${shellScript.trim()}
-        } else {
-          page.lang = 'es'
-          root.dataset.prerendered = 'es'
-          root.innerHTML = document.getElementById('home-es').innerHTML
-        }
+          page.classList.remove('swap')
+          return
+        }` : ''}
+        page.lang = 'es'
+        root.dataset.prerendered = 'es'
+        root.innerHTML = document.getElementById('page-es').innerHTML
         page.classList.remove('swap')
       })()
     </script>`
+  return html.replace('</head>', () => early).replace(shellPattern, () => body)
+}
 
-if (!template.includes('</head>')) throw new Error('Template tag not found: </head>')
-writeFileSync(join(dist, 'index.html'), template.replace('</head>', () => early).replace(shellPattern, () => body))
-console.log('prerendered /')
+for (const { path, key, image } of ROUTES) {
+  const title = en.titles[key]
+  const description = en.seo[key]
+  if (!title || !description) throw new Error(`Missing titles.${key} or seo.${key} in en.json`)
+
+  let html = template
+  if (path !== '/') { // the template's own tags are the home page's
+    for (const [pattern, replacement] of rules(title, description, SITE_URL + path, SITE_URL + image)) {
+      if (!pattern.test(html)) throw new Error(`Template tag not found for ${path}: ${pattern}`)
+      html = html.replace(pattern, () => replacement)
+    }
+  }
+  const content = { en: await renderPage(path, 'en'), es: await renderPage(path, 'es') }
+  for (const lang in content) {
+    if (!content[lang].includes('<h1')) throw new Error(`${path} (${lang}) was rendered without its content`)
+  }
+  const dir = join(dist, path)
+  mkdirSync(dir, { recursive: true })
+  html = page(html, path, key, content)
+  writeFileSync(join(dir, 'index.html'), html)
+  console.log(`prerendered ${path} (${Math.round(html.length / 1024)} KB)`)
+}

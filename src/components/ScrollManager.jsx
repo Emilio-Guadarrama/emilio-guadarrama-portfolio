@@ -20,11 +20,10 @@ export default function ScrollManager() {
     const initial = firstRender.current
     firstRender.current = false
     if (!hash) {
-      // Home is readable before the script runs: do not undo an early scroll
-      if (initial && pathname === '/') return
+      // Pages are readable before the script runs: do not undo an early scroll
+      if (initial) return
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
-      // Not on the first page load: the browser already starts at the top
-      if (!initial) focusTarget(document.getElementById('main-content'))
+      focusTarget(document.getElementById('main-content'))
       return
     }
     // The target section may mount a frame later; retry briefly

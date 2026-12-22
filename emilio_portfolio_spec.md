@@ -84,7 +84,6 @@ Technical font:   JetBrains Mono
 /projects/satellite ............. LASC 2026 CanSat — Satellite Challenge
 /projects/ignitia ............... Ignitia Rocket Lab hub
 /projects/frc ................... FIRST Robotics Competition
-/projects/wgs ................... Water Growth Solutions
 /volunteering/techo ............. TECHO México
 /volunteering/fifa-wc ........... FIFA World Cup 2026™ volunteer
 ```
@@ -159,7 +158,6 @@ Technical font:   JetBrains Mono
 | LASC 2026 CanSat | LASC 2026 · 9th of 24 | `/projects/satellite` |
 | Ignitia Rocket Lab | Rocketry | `/projects/ignitia` |
 | FIRST Robotics — Team Daedalus | Robotics | `/projects/frc` |
-| Water Growth Solutions | IoT · Sustainability | `/projects/wgs` |
 | TECHO México | Volunteering | `/volunteering/techo` |
 
 > IGNIS is the featured/large card. All others are standard size.
@@ -318,7 +316,7 @@ Source: github.com/Emilio-Guadarrama/MAGNIS-v1-GroundStation (README, schematic,
 
 Source: github.com/Emilio-Guadarrama/fmcw-radar-5g8 (README, charter, decisions, requirements, simulation).
 
-- Listed on Home and in the menu directly above Water Growth Solutions.
+- Listed on Home and last in the Projects menu.
 - Emilio leads; Sofia Pacheco is credited as a contributor.
 - Learning project, in design: no hardware built; every number is a target or a simulation result. Gate 0 pending approval.
 - 5.8 GHz FMCW: ADF4159 PLL + VCO, ESP32-S3 capture, Python range processing. Radiated design case 5.730-5.845 GHz.
@@ -428,24 +426,6 @@ One group per season (see §8).
 
 ---
 
-### 6.6 Water Growth Solutions `/projects/wgs`
-
-#### Hero
-- **Title:** Smart Irrigation System — Water Growth Solutions (WGS)
-- **Context:** Team project · Sustainable Technology & Renewable Energy
-
-#### Overview
-- **What:** Automated vertical irrigation system with Arduino, sensors, pumps and solar power, aligned with six UN Sustainable Development Goals
-- **Emilio's role:** Arduino code · Electronic control system · Web interface · Real-time monitoring and automation
-
-#### Technologies
-Arduino · Sensors · Bluetooth/Wi-Fi · Web interface · Solar power
-
-#### Media
-> Demo screenshots / photos to be provided by Emilio — placeholders for now
-
----
-
 ### 6.7 TECHO México `/volunteering/techo`
 
 #### Hero
@@ -517,7 +497,6 @@ Originals live in `brand_assets/photos/`. The site serves resized copies from
 
 - [x] Spanish CV with the new degree (the served ES and EN CVs match brand_assets/CV_2027/, checked 14 Dec 2026)
 - [ ] IGNIS v5 render or photo
-- [ ] WGS project photos / demo
 - [x] Ignitia Rocket Lab LinkedIn URL (added 14 Dec 2026)
 - [x] FIL talk year: 2026, confirmed by Emilio (the 2025 FIL exhibition entry is kept)
 - [ ] Engineering Expo (Dec 2026): poster only, no event name, date or result known. Not added to the site yet
