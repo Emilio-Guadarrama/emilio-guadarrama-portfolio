@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# Personal Claude permissions; each machine keeps its own
+.claude/settings.local.json
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
