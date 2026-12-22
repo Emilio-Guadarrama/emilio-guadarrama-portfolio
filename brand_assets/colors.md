@@ -12,7 +12,7 @@
 | Text secondary | `#c8c8c8` | Subheadings, descriptions |
 | Text muted | `#8a8a8a` | Labels, metadata, inactive (was #424242; raised to meet 4.5:1 contrast) |
 | Accent white | `#d8d8d8` | CTAs, primary interactive elements |
-| **Accent amber** | `#b89060` | **ONLY: FC-2026, LASC 2026, Ignitia tags** |
+| **Accent amber** | `#b89060` | The only accent: IGNIS, LASC 2026 and Ignitia marks, hero role line, first stat, flight trace, cursor and media hover |
 | Amber bg | `#120e06` | Background behind amber elements |
 | Amber border | `#28200e` | Border around amber elements |
 
@@ -21,14 +21,14 @@
 | Role | Font | Usage |
 |---|---|---|
 | Body | Inter | All body copy, paragraphs, descriptions |
-| Technical | JetBrains Mono | Badges, labels, GPIO tables, code, technical specs |
+| Technical | JetBrains Mono | Badges, labels, dates, links, stats, GPIO and hardware tables, code, the contact terminal |
 
 ## Rules
 
 1. **No grid, no texture, no noise** — flat #070707 background only
 2. **No glow, no blur, no gradients** — hard edges only
-3. **Amber rule** — #b89060 appears ONLY on competition/project tags: FC-2026, LASC 2026, Ignitia-related. Never elsewhere.
-4. **Monospace rule** — JetBrains Mono only on technical content. Never on body copy.
+3. **Amber rule** — #b89060 is the only accent, used only where the Accent amber row lists it. Not for body text, headings or vertical bars beside headings.
+4. **Monospace rule** — JetBrains Mono only where the Technical row lists it. Never on body copy or headings.
 5. **Borders** — 1px solid #242424 at rest. Never soft or glowing.
-6. **Hover state** — border goes to #2a2a2a. No color change.
-7. **Placeholder images** — use `https://placehold.co/WIDTHxHEIGHT/111111/424242`
+6. **Hover state** — borders go to text muted (#8a8a8a) and text brightens to text primary; photos and media get an amber border.
+7. **Images** — real photos, renders and schematics only. If one is missing, ask; never ship a placeholder.
