@@ -109,7 +109,7 @@ npm run dev       # http://localhost:5173
 
 ```
 src/
-  components/   Shared UI: Navbar, Footer, Gallery, VideoPlayer, AwardsCarousel, ...
+  components/   Shared UI: Navbar, Footer, Gallery, VideoPlayer, ...
   pages/        One file per route: Home, IGNIS, Ignitia, Satellite, FRC, TECHO, FIFAWC
   i18n/         en.json and es.json translations, plus the i18next setup
   hooks/        Small shared hooks, such as usePageTitle
