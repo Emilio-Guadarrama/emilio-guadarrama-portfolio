@@ -130,9 +130,23 @@ textarea::placeholder {
   font-family: var(--font-mono);
 }
 
+.contact-input {
+  font-size: 13px;
+}
+/* iPhones zoom the page when a field under 16px is tapped, upright or sideways */
+@media (max-width: 760px), (pointer: coarse) and (max-height: 500px) {
+  .contact-input { font-size: 16px; }
+}
 .contact-input:focus-visible {
   outline: 1px solid var(--accent-white);
   outline-offset: 4px;
+}
+.contact-error {
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
 }
 
 /* Read by screen readers, not shown on screen */
@@ -209,7 +223,7 @@ textarea::placeholder {
   flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
   min-width: 0;
 }
-.skills-grid, .wgs-gallery { --cols: 3; }
+.skills-grid { --cols: 3; }
 
 
 /* ── Home — Hero ───────────────────────────────────────────────────── */
@@ -450,14 +464,6 @@ textarea::placeholder {
 }
 @media (max-width: 768px) {
   .frc-gallery { grid-template-columns: repeat(2, 1fr) !important; }
-}
-
-/* ── WGS ───────────────────────────────────────────────────────────── */
-@media (max-width: 768px) {
-  .wgs-overview-grid { grid-template-columns: 1fr !important; }
-}
-@media (max-width: 600px) {
-  .wgs-gallery { --cols: 1; }
 }
 
 /* ── TECHO ─────────────────────────────────────────────────────────── */
@@ -1153,7 +1159,7 @@ a:focus-visible .card-cta { color: var(--text-primary); }
   max-width: 56ch; margin-bottom: 20px;
 }
 .hero-desc {
-  font-size: 15px; line-height: 1.7; color: var(--text-muted);
+  font-size: 15px; line-height: 1.7; color: var(--text-secondary);
   max-width: 60ch; margin-bottom: 28px;
 }
 .hero-open {
@@ -1196,6 +1202,9 @@ a:focus-visible .card-cta { color: var(--text-primary); }
 .hero-link:active { color: var(--accent-white); }
 .hero-link:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 2px; border-radius: 2px; }
 
+/* Phones only: the short button label and the rocket photo */
+.hero-label-short, .hero-shot { display: none; }
+
 /* ── Home — stat strip ─────────────────────────────────────────────── */
 .stat { padding: 28px 24px 28px 0; }
 .stat-value {
@@ -1222,9 +1231,20 @@ a:focus-visible .card-cta { color: var(--text-primary); }
   .hero-who { font-size: 14px; margin-bottom: 16px; }
   .hero-desc { font-size: 14px; margin-bottom: 20px; }
   .hero-open { margin-bottom: 16px; }
-  .hero-actions { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 8px; }
+  .hero-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 8px; }
   .hero-actions > div, .hero-actions .hero-btn { width: 100%; }
+  .hero-actions .hero-btn { padding: 0 8px; white-space: nowrap; }
+  .hero-label-long { display: none; }
+  .hero-label-short { display: inline; }
   .hero-links { gap: 0 20px; }
+  /* The crop keeps the face, both hands and the avionics bay */
+  .hero-shot { display: block; margin-top: 12px; }
+  .hero-shot img {
+    width: 100%; height: auto; aspect-ratio: 4 / 3;
+    object-fit: cover; object-position: center;
+    border: 1px solid var(--border); border-radius: var(--radius-sm);
+    background: var(--card);
+  }
 }
 @media (max-width: 640px) {
   .stat { padding: 20px 16px 20px 0; }
@@ -1378,6 +1398,25 @@ a:focus-visible .card-cta { color: var(--text-primary); }
 .page-loading-slow { margin-top: 20px; max-width: 48ch; line-height: 1.7; color: var(--text-secondary); }
 .page-loading-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 .page-loading-reload { background: transparent; cursor: pointer; font-family: inherit; }
+
+/* ── IGNIS boot screen ─────────────────────────────────────────────────
+   Opaque from first paint to last, then a hard cut: the page never shows
+   through. .skip-boot is set in the page's head for a repeat visit. */
+.boot-screen {
+  position: fixed; inset: 0; z-index: 999; padding: 24px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+  background: var(--bg); cursor: pointer; user-select: none;
+  animation: boot-cut 0s 1.4s forwards;
+}
+.boot-term { width: 100%; max-width: 560px; }
+.boot-line { opacity: 0; overflow-wrap: anywhere; animation: boot-print 0s forwards; }
+.boot-line-title { color: var(--amber); }
+.boot-line-strong { font-weight: 600; }
+.boot-skip { font-size: 13px; color: var(--text-muted); }
+@keyframes boot-print { to { opacity: 1; } }
+@keyframes boot-cut { to { visibility: hidden; } }
+.skip-boot .boot-screen { display: none; }
+@media (prefers-reduced-motion: reduce) { .boot-screen { display: none; } }
 
 /* ── Radar signal chain ────────────────────────────────────────────── */
 .chain-stage { border-top: 1px solid var(--border); padding: 20px 0 28px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }

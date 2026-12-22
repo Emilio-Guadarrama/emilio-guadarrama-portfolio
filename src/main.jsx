@@ -23,8 +23,8 @@ const app = (
   </StrictMode>
 )
 
-// The build writes the home page into the HTML (scripts/prerender-routes.mjs) and
-// marks it with its language: attach to that markup. Everywhere else, and on the
+// The build writes each page into its HTML (scripts/prerender-routes.mjs) and marks
+// it with its language: attach to that markup. On unknown addresses, and on the
 // dev server, render from scratch.
 if (container.dataset.prerendered === i18n.language) {
   // As a transition, so React works in short slices and the page keeps responding

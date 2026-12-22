@@ -14,6 +14,9 @@
 - i18n: i18next + react-i18next (language stored in localStorage, persists across sessions)
 - Component library: shadcn/ui
 
+## Git Workflow
+- Work on a branch, open a PR, share the preview, merge only when Emilio says so.
+
 ## Local Server
 - **Never screenshot a `file:///` URL**
 - Start dev server: `npm run dev` (runs in background)
@@ -48,13 +51,13 @@
 /projects/satellite     → LASC 2026 CanSat — Satellite Challenge
 /projects/ignitia       → Ignitia Rocket Lab hub
 /projects/frc           → FIRST Robotics Competition
-/projects/wgs           → Water Growth Solutions
 /volunteering/techo     → TECHO México
 /volunteering/fifa-wc   → FIFA World Cup 2026™ volunteer
 ```
 
 ## Design Rules
 - Colors: always from `brand_assets/colors.md` — never invent or use Tailwind defaults
+- Allowed exception to the color rule: the red, yellow and green window dots on the terminal windows
 - Background: flat #070707 — no grid, no texture, no noise
 - No glow, no blur, no gradients anywhere
 - Borders: 1px solid #242424 at rest — hard edges only
@@ -78,11 +81,10 @@
 5. Ignitia Rocket Lab subpage
 6. Satellite subpage
 7. FRC subpage
-8. WGS subpage
-9. TECHO subpage
-10. i18n — add all translations
-11. Framer Motion — scroll animations
-12. Final polish + mobile responsiveness
+8. TECHO subpage
+9. i18n — add all translations
+10. Framer Motion — scroll animations
+11. Final polish + mobile responsiveness
 
 ## Hard Rules
 - Do not add content not in `emilio_portfolio_spec.md`

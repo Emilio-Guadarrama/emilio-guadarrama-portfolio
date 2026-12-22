@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { motion, AnimatePresence } from 'framer-motion'
 import { focusTarget } from '../utils/focusTarget'
 import {
-  Cpu, Radio, Rocket, Bot, Droplets, Home, Trophy,
+  Cpu, Radio, Rocket, Bot, Home, Trophy,
   ChevronDown, SatelliteDish, Radar,
 } from 'lucide-react'
 
@@ -55,13 +55,6 @@ const projectLinks = [
     link: '/projects/radar',
     amber: false,
     Icon: Radar,
-  },
-  {
-    name: 'Water Growth Solutions',
-    descKey: 'nav.desc.wgs',
-    link: '/projects/wgs',
-    amber: false,
-    Icon: Droplets,
   },
 ]
 
@@ -415,7 +408,7 @@ export default function Navbar() {
                       position: 'absolute',
                       top: 'calc(100% + 12px)',
                       left: '50%',
-                      transform: 'translateX(-50%)',
+                      x: '-50%', // not `transform`: Motion writes that itself
                       width: 560,
                       background: '#0d0d0d',
                       border: '1px solid #242424',
@@ -438,19 +431,6 @@ export default function Navbar() {
                           onClick={() => setDropOpen(false)}
                         />
                       ))}
-                    </div>
-
-                    {/* Footer hint */}
-                    <div style={{
-                      marginTop: 8,
-                      paddingTop: 8,
-                      borderTop: '1px solid #1a1a1a',
-                      fontFamily: "'JetBrains Mono', monospace",
-                      fontSize: 10, color: '#8a8a8a',
-                      letterSpacing: '0.08em',
-                      paddingLeft: 12,
-                    }}>
-                      {t('nav.activeProjects')}
                     </div>
                   </motion.div>
                 )}
@@ -496,7 +476,7 @@ export default function Navbar() {
                       position: 'absolute',
                       top: 'calc(100% + 12px)',
                       left: '50%',
-                      transform: 'translateX(-50%)',
+                      x: '-50%', // not `transform`: Motion writes that itself
                       width: 360,
                       background: '#0d0d0d',
                       border: '1px solid #242424',
@@ -515,19 +495,6 @@ export default function Navbar() {
                           onClick={() => setVolDropOpen(false)}
                         />
                       ))}
-                    </div>
-
-                    {/* Footer hint */}
-                    <div style={{
-                      marginTop: 8,
-                      paddingTop: 8,
-                      borderTop: '1px solid #1a1a1a',
-                      fontFamily: "'JetBrains Mono', monospace",
-                      fontSize: 10, color: '#8a8a8a',
-                      letterSpacing: '0.08em',
-                      paddingLeft: 12,
-                    }}>
-                      {t('nav.volunteerPrograms')}
                     </div>
                   </motion.div>
                 )}
@@ -634,6 +601,7 @@ export default function Navbar() {
 
             <button
               onClick={toggleLang}
+              aria-label={t('nav.switchLang')}
               style={{
                 background: 'none',
                 border: '1px solid #242424',
@@ -743,6 +711,7 @@ export default function Navbar() {
         }}>
           <button
             onClick={toggleLang}
+            aria-label={t('nav.switchLang')}
             style={{
               background: 'none',
               border: '1px solid #242424',

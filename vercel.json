@@ -31,6 +31,11 @@
       "permanent": false
     },
     {
+      "source": "/projects/wgs",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/projects/fc-2026",
       "destination": "/projects/ignis",
       "permanent": true
@@ -51,13 +56,37 @@
       "permanent": true
     }
   ],
-  "rewrites": [
+  "headers": [
     {
       "source": "/(.*)",
-      "destination": "/index.html"
-    }
-  ],
-  "headers": [
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
     {
       "source": "/photos/(.*)",
       "headers": [

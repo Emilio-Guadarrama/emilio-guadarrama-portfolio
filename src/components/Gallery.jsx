@@ -91,7 +91,8 @@ export default function Gallery({ items, columns = 3, aspect = '4 / 3', variant 
         </div>
       )}
 
-      {createPortal(
+      {/* No document while the pages are rendered to HTML at build time */}
+      {typeof document !== 'undefined' && createPortal(
         <AnimatePresence>
           {open !== null && (
             <Lightbox items={items} index={open} setIndex={setOpen} onClose={close} />

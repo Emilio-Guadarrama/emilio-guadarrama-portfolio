@@ -86,7 +86,8 @@ export default function Home() {
             <motion.div initial={enter} animate="visible" variants={fadeUp} custom={5} className="hero-actions">
               <CVDropdown label={t('hero.downloadCV')} />
               <Link to="/projects/ignis" className="hero-btn hero-btn-secondary">
-                {t('hero.ignis')}
+                <span className="hero-label-long">{t('hero.ignis')}</span>
+                <span className="hero-label-short">{t('hero.ignisShort')}</span>
               </Link>
             </motion.div>
 
@@ -107,6 +108,14 @@ export default function Home() {
                 </a>
               </li>
             </motion.ul>
+
+            {/* Phones: Emilio at work on real hardware, on the first screen. The file is only fetched there:
+                wider screens get the empty placeholder. */}
+            <picture className="hero-shot">
+              <source media="(max-width: 768px)" srcSet="/photos/lasc/avionics-bay.jpg" width={1280} height={853} />
+              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+                alt={t('hero.shotAlt')} width={1280} height={853} fetchPriority="high" />
+            </picture>
           </div>
 
           <motion.div initial={enter && { opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }}
@@ -349,7 +358,7 @@ export default function Home() {
                             transition={{ duration: 0.9, delay: i * 0.12, ease: [0.22, 1, 0.36, 1] }}
                             style={{
                               position: 'absolute', top: 0, left: 0, bottom: 0,
-                              background: 'var(--text-secondary)',
+                              background: 'var(--amber)',
                             }}
                           />
                         </div>

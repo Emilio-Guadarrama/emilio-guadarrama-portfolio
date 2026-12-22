@@ -16,7 +16,7 @@ IGNIS is the proof, so it gets the most space. Everything else supports it.
 | `--text-primary` | `#f0f0f0` | Headings, key copy |
 | `--text-secondary` | `#c8c8c8` | Body |
 | `--text-muted` | `#8a8a8a` | Metadata |
-| `--amber` | `#b89060` | The only accent: competition and Ignitia marks, hero role line, first stat, flight trace, cursor hover |
+| `--amber` | `#b89060` | The only accent: competition and Ignitia marks, hero role line, first stat, flight trace, cursor hover, language bars |
 
 No gradients, glow, blur or background texture.
 

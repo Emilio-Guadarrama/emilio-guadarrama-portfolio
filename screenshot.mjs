@@ -18,7 +18,11 @@ const filename = label
 
 const filepath = path.join(dir, filename);
 
+// The installed Chrome; Puppeteer's own download is not needed
+const chrome = process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
+
 const browser = await puppeteer.launch({
+  executablePath: chrome,
   headless: 'new',
   args: ['--no-sandbox', '--disable-setuid-sandbox'],
 });

@@ -1,22 +1,19 @@
-/**
- * Terminal-style contact form.
- *
- * Email delivery via Formspree (free tier — 50 submissions/month).
- * Setup:
- *   1. Go to https://formspree.io → New Form → set email to emilio.guadarrama@outlook.com
- *   2. Copy the form ID (e.g. "xkgwlrpb") from the endpoint URL
- *   3. Replace FORMSPREE_ID below with your actual ID
- */
-
+// Terminal-style contact form, delivered by Formspree (free tier: 50 submissions a month)
 import { useState, useRef } from 'react'
+import { flushSync } from 'react-dom'
 import { useTranslation } from 'react-i18next'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Mail, MapPin } from 'lucide-react'
 import { GitHubIcon, LinkedInIcon } from './icons'
 import { Reveal } from './Reveal'
 
-const FORMSPREE_ID = 'xpqoveeo' // ← replace with your Formspree form ID
-const ENDPOINT     = `https://formspree.io/f/${FORMSPREE_ID}`
+const ENDPOINT = 'https://formspree.io/f/xpqoveeo'
+
+const FIELDS = [
+  { key: 'name',    type: 'text',     maxLength: 100  },
+  { key: 'email',   type: 'email',    maxLength: 254  },
+  { key: 'message', type: 'textarea', maxLength: 5000 },
+]
 
 /* ── Contact info rows ─────────────────────────────────────────────── */
 const contactInfo = [
@@ -63,30 +60,51 @@ function Cursor() {
 export default function ContactForm() {
   const { t } = useTranslation()
   const [form,   setForm]   = useState({ name: '', email: '', message: '' })
+  const [errors, setErrors] = useState({})     // per field: 'required' | 'email'
   const [status, setStatus] = useState('idle') // idle | sending | sent | error
   const [focused, setFocused] = useState(null)
   const [open, setOpen] = useState(false) // phones only: the form starts closed
   const refocusName = useRef(false) // set by "New message"
 
   const handleChange = (e) => {
-    setForm(prev => ({ ...prev, [e.target.name]: e.target.value }))
+    const { name, value } = e.target
+    setForm(prev => ({ ...prev, [name]: value }))
+    setErrors(prev => ({ ...prev, [name]: undefined }))
   }
 
   const handleSubmit = async (e) => {
     e.preventDefault()
     if (status === 'sending') return
-    if (!form.name || !form.email || !form.message) return
+    const { elements } = e.currentTarget
+    const data = {
+      name:    form.name.trim(),
+      email:   form.email.trim(),
+      message: form.message.trim(),
+    }
+    // Our own checks (the form has noValidate), so the messages follow the site's language
+    const found = {}
+    for (const { key } of FIELDS) {
+      if (!data[key]) found[key] = 'required'
+    }
+    if (data.email && elements.email.validity.typeMismatch) found.email = 'email'
+    const first = FIELDS.find(({ key }) => found[key])
+    // Draw the messages before moving focus, so a screen reader reads them with the field
+    flushSync(() => setErrors(found))
+    if (first) {
+      elements[first.key].focus()
+      return
+    }
     setStatus('sending')
     try {
       const res = await fetch(ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
-          name:    form.name,
-          email:   form.email,
-          message: form.message,
-          _replyto: form.email,
-          _subject: `Portfolio contact from ${form.name}`,
+          ...data,
+          _replyto: data.email,
+          _subject: `Portfolio contact from ${data.name}`,
+          // Spam trap: people never see this field, so Formspree drops what fills it
+          _gotcha: elements._gotcha.value,
         }),
       })
       if (res.ok) {
@@ -99,12 +117,6 @@ export default function ContactForm() {
       setStatus('error')
     }
   }
-
-  const fields = [
-    { key: 'name',    type: 'text'     },
-    { key: 'email',   type: 'email'    },
-    { key: 'message', type: 'textarea' },
-  ]
 
   return (
     <section id="contact" style={{ padding: '96px 0', borderTop: '1px solid #1a1a1a' }}>
@@ -224,16 +236,22 @@ export default function ContactForm() {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     onSubmit={handleSubmit}
+                    noValidate
                     style={{ padding: '4px 0 0' }}
                   >
-                    {fields.map((field, i) => {
+                    <div className="sr-only" aria-hidden="true">
+                      <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" />
+                    </div>
+                    {FIELDS.map((field, i) => {
                       const isFocused = focused === field.key
                       const hasVal    = form[field.key].length > 0
+                      const error     = errors[field.key]
+                      const errorId   = `contact-${field.key}-error`
                       return (
                         <div
                           key={field.key}
                           style={{
-                            borderBottom: i < fields.length - 1 ? '1px solid #1a1a1a' : 'none',
+                            borderBottom: i < FIELDS.length - 1 ? '1px solid #1a1a1a' : 'none',
                             padding: '8px 20px',
                             background: isFocused ? '#0f0f0f' : 'transparent',
                             transition: 'background 0.12s ease',
@@ -267,13 +285,16 @@ export default function ContactForm() {
                               placeholder={t(`contact.terminal.placeholders.${field.key}`)}
                               rows={5}
                               required
+                              maxLength={field.maxLength}
+                              aria-invalid={error ? true : undefined}
+                              aria-describedby={error ? errorId : undefined}
                               style={{
                                 width: '100%',
                                 background: 'none', border: 'none',
                                 padding: '6px 0',
                                 resize: 'none',
                                 fontFamily: "'JetBrains Mono', monospace",
-                                fontSize: 13, color: '#f0f0f0', lineHeight: 1.7,
+                                color: '#f0f0f0', lineHeight: 1.7,
                                 caretColor: '#d8d8d8',
                               }}
                             />
@@ -292,15 +313,23 @@ export default function ContactForm() {
                               onBlur={() => setFocused(null)}
                               placeholder={t(`contact.terminal.placeholders.${field.key}`)}
                               required
+                              maxLength={field.maxLength}
+                              aria-invalid={error ? true : undefined}
+                              aria-describedby={error ? errorId : undefined}
                               style={{
                                 width: '100%',
                                 background: 'none', border: 'none',
                                 padding: '13px 0', margin: '-7px 0',
                                 fontFamily: "'JetBrains Mono', monospace",
-                                fontSize: 13, color: '#f0f0f0',
+                                color: '#f0f0f0',
                                 caretColor: '#d8d8d8',
                               }}
                             />
+                          )}
+                          {error && (
+                            <div id={errorId} className="contact-error">
+                              {t(`contact.terminal.errors.${error}`)}
+                            </div>
                           )}
                         </div>
                       )

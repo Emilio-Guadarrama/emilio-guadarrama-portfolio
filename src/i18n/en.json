@@ -7,9 +7,8 @@
     "contact": "Contact",
     "downloadCV": "Download CV",
     "menu": "Menu",
+    "switchLang": "EN, switch to Spanish",
     "home": "Emilio Guadarrama, home", "skip": "Skip to main content",
-    "activeProjects": "// 7 active projects",
-    "volunteerPrograms": "// 2 volunteering programs",
     "desc": {
       "radar": "5.8 GHz FMCW radar, in design",
       "magnis": "Dual-antenna LoRa ground station for IGNIS",
@@ -17,17 +16,18 @@
       "satellite": "Mission Leader, 9th of 24 in the CanSat category",
       "ignitia": "Student rocketry team at Tec de Monterrey",
       "frc": "Won the Hermosillo Regional, qualified for Houston 2024",
-      "wgs": "Solar-powered smart irrigation with Arduino",
       "techo": "Emergency housing in Jalisco, now Area Monitor",
       "fifa": "Ceremonies volunteer in Guadalajara"
     }
   },
   "hero": {
     "headline": "I design, build and fly rocket flight computers.",
-    "who": "Electronics and Semiconductor Engineering student at Tec de Monterrey. Vice President and Electronics & Avionics Lead at Ignitia Rocket Lab.",
-    "description": "Lead designer of IGNIS, an open-source rocket flight computer flown at LASC 2026. I work on schematic capture, multilayer layout, bring-up, flight-data analysis and design for manufacturing.",
+    "who": "Electronics and Semiconductor Engineering student at Tec de Monterrey.",
+    "description": "Lead designer of IGNIS, the primary flight computer on our rocket at LASC 2026.",
     "openTo": "Open to embedded hardware and PCB design internships",
     "ignis": "See the IGNIS case study",
+    "ignisShort": "See IGNIS",
+    "shotAlt": "Emilio integrating the IGNIS 1 avionics bay before flight at LASC 2026",
     "downloadCV": "Download CV",
     "email": "Email"
   },
@@ -82,8 +82,8 @@
               "Defined firmware requirements and validated them on the bench and in flight: 8-state flight state machine, safety interlocks, LoRa telemetry and SD logging.",
               "Vice President of a 30-member team; lead the 9-member electronics & avionics area and trained new members in Altium Designer until they designed VEGA v1.3 on their own."
             ],
-            "image": "/photos/lasc/avionics-bay.jpg",
-            "imageAlt": "Final integration of the avionics bay at LASC 2026",
+            "image": "/photos/ignis/v22-five-boards.jpg",
+            "imageAlt": "Five assembled IGNIS v2.2 boards",
             "links": [
               {
                 "label": "IGNIS Flight Computer",
@@ -258,6 +258,10 @@
       "sent": "Message sent.",
       "newMessage": "› New message",
       "failed": "› Transmission failed. Try again.",
+      "errors": {
+        "required": "› Fill in this field.",
+        "email": "› Enter an email like name@example.com."
+      },
       "submit": "›_ TRANSMIT MESSAGE →",
       "sending": "TRANSMITTING…"
     },
@@ -1132,21 +1136,6 @@
       }
     ]
   },
-  "wgs": {
-    "hero": {
-      "title": "Smart Irrigation System",
-      "subtitle": "Water Growth Solutions (WGS)",
-      "context": "Team project, Sustainable Technology & Renewable Energy",
-      "back": "← Home"
-    },
-    "overview": "Project overview",
-    "role": "Arduino code, electronic control system and web interface for real-time monitoring and automation.",
-    "tech": "Technologies",
-    "techs": ["Arduino","Sensors","Bluetooth / Wi-Fi","Web interface","Solar power"],
-    "whatLabel": "What",
-    "what": "Automated vertical irrigation system with Arduino, sensors, pumps and solar power. It targets six UN Sustainable Development Goals.",
-    "roleLabel": "My role"
-  },
   "techo": {
     "hero": {
       "title": "TECHO México",
@@ -1221,85 +1210,9 @@
     ]
   }
 ,
-  "awards": {
-    "title": "// Certifications & Awards",
-    "items": {
-      "lasc26-rocket": {
-        "source": "LASC 2026",
-        "category": "Competition",
-        "highlight": "9th",
-        "highlightLabel": "of 45 teams",
-        "title": "Rocket Challenge, 1 km category",
-        "detail": "Placed 9th of 45 in the 1 km category at the Latin American Space Challenge 2026 in Brazil, flying IGNIS v2.2."
-      },
-      "lasc26-cansat": {
-        "source": "LASC 2026",
-        "category": "Competition",
-        "highlight": "9th",
-        "highlightLabel": "of 24 entries",
-        "title": "Satellite Challenge, CanSat Mission Leader",
-        "detail": "Placed 9th of 24 in the PocketQube/CanSat category at the Latin American Space Challenge 2026 in Brazil with an IGNIS-derived CanSat."
-      },
-      "frc24": {
-        "source": "FIRST Robotics",
-        "category": "Competition",
-        "highlight": "WC",
-        "highlightLabel": "Qualifier",
-        "title": "World Championship Houston 2024",
-        "detail": "Qualified for FIRST World Championship in Houston, TX by winning the Hermosillo Regional with Team Daedalus."
-      },
-      "enmice25-2nd": {
-        "source": "ENMICE 2025",
-        "category": "Competition",
-        "highlight": "2nd",
-        "highlightLabel": "Place",
-        "title": "Project Presentation: WIRIKUTA 1.1",
-        "detail": "Test bench for experimental rocketry. Awarded 2nd place in project presentation at ENMICE 2025."
-      },
-      "enmice25-conduct": {
-        "source": "ENMICE 2025",
-        "category": "Award",
-        "highlight": "★",
-        "highlightLabel": "Honorary",
-        "title": "Honorary Recognition for Team Conduct",
-        "detail": "Recognition for team behavior and sportsmanship at ENMICE 2025."
-      },
-      "expo25": {
-        "source": "Tec de Monterrey",
-        "category": "Competition",
-        "highlight": "1st",
-        "highlightLabel": "Place",
-        "title": "Engineering Expo, Physical Prototype",
-        "detail": "1st place in the Physical Prototype category at the Engineering Expo 2025 with Ignitia Rocket Lab."
-      },
-      "toefl": {
-        "source": "ETS",
-        "category": "Certification",
-        "highlight": "99",
-        "highlightLabel": "TOEFL iBT",
-        "title": "C1 CEFR, Academic English",
-        "detail": "Score 99 out of 120. C1 CEFR level. Tested April 2025."
-      },
-      "robotics-course": {
-        "source": "UNAM-affiliated",
-        "category": "Certification",
-        "highlight": "10",
-        "highlightLabel": "Final grade",
-        "title": "Advanced Robotics Course",
-        "detail": "Asociación de Robótica Aplicada y Ciencias de la Tecnología, 45 hours, July 2024."
-      },
-      "bicultural": {
-        "source": "Tec de Monterrey",
-        "category": "Academic",
-        "highlight": "96",
-        "highlightLabel": "GPA / 100",
-        "title": "Honorable Mention, Bicultural HS",
-        "detail": "GPA 96/100. Honorable mention awarded at graduation from Bicultural High School — May 2025."
-      }
-    }
-  },
   "boot": {
-    "skip": "CLICK TO SKIP"
+    "title": "IGNIS v2.2 serial monitor",
+    "skip": "Tap or press any key to skip"
   },
   "seo": {
     "radar": "SPECULA-1, a low-cost 5.8 GHz FMCW radar in design: chirp generator, ESP32-S3 capture and Python range processing. Simulation results and a live display.",
@@ -1309,7 +1222,6 @@
     "satellite": "LASC 2026 CanSat from Ignitia Rocket Lab, derived from IGNIS, with vibration sensing, LoRa telemetry and independent parachute recovery. Emilio was Mission Leader.",
     "ignitia": "Ignitia Rocket Lab, a 30-member student rocketry team at Tec de Monterrey. Emilio is Vice President and Electronics & Avionics Lead, leading the 9-member electronics & avionics area.",
     "frc": "Three seasons with FIRST Robotics Competition Team Daedalus 7102, including the 2024 World Championship in Houston, qualified by winning the Hermosillo Regional.",
-    "wgs": "Water Growth Solutions: automated vertical irrigation with Arduino, sensors, pumps and solar power. Emilio built the Arduino code, the electronic control system and the web interface.",
     "techo": "Building emergency housing alongside families in vulnerable communities across Jalisco with TECHO México, first as a volunteer and later leading crews.",
     "fifawc": "Cast volunteer in the pre-match ceremonies at Guadalajara Stadium for the FIFA World Cup 2026, the first 48-team World Cup.",
     "notFound": "This page does not exist."
@@ -1322,7 +1234,6 @@
     "satellite": "LASC 2026 CanSat — Emilio Guadarrama",
     "ignitia": "Ignitia Rocket Lab — Emilio Guadarrama",
     "frc": "FIRST Robotics, Team Daedalus — Emilio Guadarrama",
-    "wgs": "Water Growth Solutions — Emilio Guadarrama",
     "techo": "TECHO México — Emilio Guadarrama",
     "fifawc": "FIFA World Cup 2026 — Emilio Guadarrama",
     "notFound": "Page not found — Emilio Guadarrama",
@@ -1339,7 +1250,7 @@
     "suggest": "Did you mean",
     "home": "← Home",
     "homeName": "Home",
-    "terminalTitle": "// PAGE LOOKUP — NO MATCH",
+    "terminalTitle": "Page not found",
     "error": "404: page not found",
     "listLabel": "All pages"
   },
