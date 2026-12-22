@@ -349,7 +349,7 @@ export default function Home() {
                             transition={{ duration: 0.9, delay: i * 0.12, ease: [0.22, 1, 0.36, 1] }}
                             style={{
                               position: 'absolute', top: 0, left: 0, bottom: 0,
-                              background: 'var(--text-secondary)',
+                              background: 'var(--amber)',
                             }}
                           />
                         </div>

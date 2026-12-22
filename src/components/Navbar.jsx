@@ -601,6 +601,7 @@ export default function Navbar() {
 
             <button
               onClick={toggleLang}
+              aria-label={t('nav.switchLang')}
               style={{
                 background: 'none',
                 border: '1px solid #242424',
@@ -710,6 +711,7 @@ export default function Navbar() {
         }}>
           <button
             onClick={toggleLang}
+            aria-label={t('nav.switchLang')}
             style={{
               background: 'none',
               border: '1px solid #242424',
