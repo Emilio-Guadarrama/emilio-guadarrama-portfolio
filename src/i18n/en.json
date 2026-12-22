@@ -255,6 +255,10 @@
       "sent": "Message sent.",
       "newMessage": "› New message",
       "failed": "› Transmission failed. Try again.",
+      "errors": {
+        "required": "› Fill in this field.",
+        "email": "› Enter an email like name@example.com."
+      },
       "submit": "›_ TRANSMIT MESSAGE →",
       "sending": "TRANSMITTING…"
     },

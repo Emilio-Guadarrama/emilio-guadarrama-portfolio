@@ -130,9 +130,23 @@ textarea::placeholder {
   font-family: var(--font-mono);
 }
 
+.contact-input {
+  font-size: 13px;
+}
+/* iPhones zoom the page when a field under 16px is tapped, upright or sideways */
+@media (max-width: 760px), (pointer: coarse) and (max-height: 500px) {
+  .contact-input { font-size: 16px; }
+}
 .contact-input:focus-visible {
   outline: 1px solid var(--accent-white);
   outline-offset: 4px;
+}
+.contact-error {
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
 }
 
 /* Read by screen readers, not shown on screen */
