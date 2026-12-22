@@ -22,10 +22,11 @@
   },
   "hero": {
     "headline": "Diseño, construyo y lanzo computadoras de vuelo para cohetes.",
-    "who": "Estudiante de Ingeniería en Electrónica y Semiconductores en el Tec de Monterrey. Vicepresidente y Líder de Electrónica y Aviónica en Ignitia Rocket Lab.",
-    "description": "Diseñador principal de IGNIS, una computadora de vuelo de código abierto para cohetes que voló en LASC 2026. Trabajo en captura de esquemáticos, layout multicapa, puesta en marcha, análisis de datos de vuelo y diseño para manufactura.",
+    "who": "Estudiante de Ingeniería en Electrónica y Semiconductores en el Tec de Monterrey.",
+    "description": "Diseñador principal de IGNIS, la computadora de vuelo principal de nuestro cohete en LASC 2026.",
     "openTo": "Abierto a prácticas en hardware embebido y diseño de PCB",
     "ignis": "Ver el caso de estudio de IGNIS",
+    "ignisShort": "Ver IGNIS",
     "downloadCV": "Descargar CV",
     "email": "Correo"
   },

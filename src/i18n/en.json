@@ -22,10 +22,11 @@
   },
   "hero": {
     "headline": "I design, build and fly rocket flight computers.",
-    "who": "Electronics and Semiconductor Engineering student at Tec de Monterrey. Vice President and Electronics & Avionics Lead at Ignitia Rocket Lab.",
-    "description": "Lead designer of IGNIS, an open-source rocket flight computer flown at LASC 2026. I work on schematic capture, multilayer layout, bring-up, flight-data analysis and design for manufacturing.",
+    "who": "Electronics and Semiconductor Engineering student at Tec de Monterrey.",
+    "description": "Lead designer of IGNIS, the primary flight computer on our rocket at LASC 2026.",
     "openTo": "Open to embedded hardware and PCB design internships",
     "ignis": "See the IGNIS case study",
+    "ignisShort": "See IGNIS",
     "downloadCV": "Download CV",
     "email": "Email"
   },

@@ -86,7 +86,8 @@ export default function Home() {
             <motion.div initial={enter} animate="visible" variants={fadeUp} custom={5} className="hero-actions">
               <CVDropdown label={t('hero.downloadCV')} />
               <Link to="/projects/ignis" className="hero-btn hero-btn-secondary">
-                {t('hero.ignis')}
+                <span className="hero-label-long">{t('hero.ignis')}</span>
+                <span className="hero-label-short">{t('hero.ignisShort')}</span>
               </Link>
             </motion.div>
 
@@ -107,6 +108,14 @@ export default function Home() {
                 </a>
               </li>
             </motion.ul>
+
+            {/* Phones: real hardware on the first screen. The file is only fetched there:
+                wider screens get the empty placeholder. */}
+            <picture className="hero-shot">
+              <source media="(max-width: 768px)" srcSet="/photos/lasc/ignis1-on-rail.jpg" width={853} height={1280} />
+              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+                alt={t('featured.railAlt')} width={853} height={1280} fetchPriority="high" />
+            </picture>
           </div>
 
           <motion.div initial={enter && { opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }}

@@ -102,13 +102,17 @@ Technical font:   JetBrains Mono
 ### 6.1 Home `/`
 
 #### Hero
+Shortened Dec 2026 so that phones show hardware on the first screen.
+
 - **Name:** Emilio Guadarrama — the main heading (largest text on the page). Use "Emilio Guadarrama" everywhere on the site (no second surname).
-- **Title:** Electronics and Semiconductor Engineering Student
-- **Subtitle:** Embedded Hardware & PCB Design
-- **Role line:** Vice President & Electronics & Avionics Lead at Ignitia Rocket Lab · Tec de Monterrey
-- **Description:** "Lead designer of IGNIS, an open-source rocket flight computer flown at LASC 2026, with hands-on work in schematic capture, multilayer layout, bring-up, flight-data analysis and design for manufacturing."
-- **Photo:** `brand_assets/photos/hero/photo.png`
-- **Buttons:** View Projects · GitHub · LinkedIn · Download CV
+- **Headline:** "I design, build and fly rocket flight computers."
+- **Role line (amber):** EN "Electronics and Semiconductor Engineering student at Tec de Monterrey." · ES "Estudiante de Ingeniería en Electrónica y Semiconductores en el Tec de Monterrey."
+- **Description (secondary text color):** EN "Lead designer of IGNIS, the primary flight computer on our rocket at LASC 2026." · ES "Diseñador principal de IGNIS, la computadora de vuelo principal de nuestro cohete en LASC 2026."
+- **Internship line:** "Open to embedded hardware and PCB design internships"
+- **Buttons:** Download CV · See the IGNIS case study. At 768 px and below they sit side by side and the second reads "See IGNIS" / "Ver IGNIS".
+- **Links:** Email · LinkedIn · GitHub
+- **Portrait:** `brand_assets/photos/hero/photo.png` (served as `/photos/hero-studio.jpg`): beside the text on desktop, small and round beside the name on phones.
+- **Phones only:** a full-width photo of the rocket under the links, `/photos/lasc/ignis1-on-rail.jpg`, cropped 5:4 (nose, name and whole head).
 
 #### Stats Bar
 | Value | Label |
