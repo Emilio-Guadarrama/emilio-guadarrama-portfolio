@@ -2,13 +2,15 @@
 // one HTML file per route into dist/ with that route's own title, description,
 // canonical and share tags, and with the page's content already in it. Crawlers
 // and link previews that do not run JavaScript see the right page, and visitors
-// can read it before the script arrives. Vercel serves a real file before the SPA
-// rewrite, so /projects/ignis gets dist/projects/ignis/index.html. React then
-// attaches to that markup (src/main.jsx) and RouteMeta keeps the head correct.
+// can read it before the script arrives. Vercel serves real files, so
+// /projects/ignis gets dist/projects/ignis/index.html. React then attaches to
+// that markup (src/main.jsx) and RouteMeta keeps the head correct.
+// Also writes dist/404.html, which Vercel sends with status 404 for any address
+// that has no file.
 import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { ROUTES, SITE_URL } from '../src/seo/routes.js'
+import { ROUTES, SITE_URL, DEFAULT_IMAGE } from '../src/seo/routes.js'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const dist = join(root, 'dist')
@@ -36,12 +38,8 @@ process.env.NODE_ENV = 'production'
 const { renderPage } = await import(pathToFileURL(join(root, 'dist-ssr/entry-server.js')).href)
 
 const shellPattern = /<div id="root">([\s\S]*)<\/div>(?=\s*<\/body>)/
-const shellMatch = template.match(shellPattern)
-if (!shellMatch) throw new Error('Template tag not found: <div id="root">')
+if (!shellPattern.test(template)) throw new Error('Template tag not found: <div id="root">')
 if (!template.includes('</head>')) throw new Error('Template tag not found: </head>')
-// The shell's own script translates its labels; scripts in a <template> do not run
-const shellScript = shellMatch[1].match(/<script>([\s\S]*?)<\/script>/)?.[1] ?? ''
-const shell = shellMatch[1].replace(/<script>[\s\S]*?<\/script>/, '')
 
 // The page's own script and what only that page needs, so the browser fetches
 // them with the main script instead of after it
@@ -58,16 +56,13 @@ function preloads(key) {
 }
 
 // The language is stored in the browser, so each file holds both versions and a
-// small script picks one before anything is painted. dist/index.html also answers
-// every unknown address, and there it goes back to the loading shell.
+// small script picks one before anything is painted.
 function page(html, path, key, content) {
-  const isHome = path === '/'
-  const early = `${isHome ? '' : preloads(key)}
+  const early = `${path === '/' ? '' : preloads(key)}
     <script>
       (function () {
         var page = document.documentElement
         try { if (localStorage.getItem('lang') === 'es') page.classList.add('swap') } catch (e) { /* storage blocked */ }
-        ${isHome ? "if (location.pathname !== '/') page.classList.add('swap')" : ''}
         ${key === 'ignis' ? "try { if (sessionStorage.getItem('booted')) page.classList.add('skip-boot') } catch (e) { /* storage blocked */ }" : ''}
       })()
     </script>
@@ -75,19 +70,11 @@ function page(html, path, key, content) {
   </head>`
   const body = `<div id="root" data-prerendered="en">${content.en}</div>
     <template id="page-es">${content.es}</template>
-    ${isHome ? `<template id="boot-shell">${shell}</template>` : ''}
     <script>
       (function () {
         var page = document.documentElement
         if (!page.classList.contains('swap')) return
         var root = document.getElementById('root')
-        ${isHome ? `if (location.pathname !== '/') {
-          root.removeAttribute('data-prerendered')
-          root.innerHTML = document.getElementById('boot-shell').innerHTML
-          ${shellScript.trim()}
-          page.classList.remove('swap')
-          return
-        }` : ''}
         page.lang = 'es'
         root.dataset.prerendered = 'es'
         root.innerHTML = document.getElementById('page-es').innerHTML
@@ -119,3 +106,22 @@ for (const { path, key, image } of ROUTES) {
   writeFileSync(join(dir, 'index.html'), html)
   console.log(`prerendered ${path} (${Math.round(html.length / 1024)} KB)`)
 }
+
+// The page for unknown addresses keeps the template's loading shell: React draws
+// the NotFound page into it. It must not be indexed or claim to be another page.
+const notFound = { title: en.titles.notFound, description: en.seo.notFound }
+if (!notFound.title || !notFound.description) throw new Error('Missing titles.notFound or seo.notFound in en.json')
+const changes = [
+  // Same tags as any page, but no canonical link and no address of its own
+  ...rules(notFound.title, notFound.description, '', SITE_URL + DEFAULT_IMAGE)
+    .filter(([pattern]) => !/canonical|og:url/.test(pattern.source)),
+  [/<link rel="canonical" href="[^"]*" \/>/, '<meta name="robots" content="noindex" />'],
+  [/\s*<meta property="og:url" content="[^"]*" \/>/, ''],
+]
+let notFoundHtml = template
+for (const [pattern, replacement] of changes) {
+  if (!pattern.test(notFoundHtml)) throw new Error(`Template tag not found for 404.html: ${pattern}`)
+  notFoundHtml = notFoundHtml.replace(pattern, () => replacement)
+}
+writeFileSync(join(dist, '404.html'), notFoundHtml)
+console.log('wrote 404.html')
