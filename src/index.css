@@ -1237,11 +1237,11 @@ a:focus-visible .card-cta { color: var(--text-primary); }
   .hero-label-long { display: none; }
   .hero-label-short { display: inline; }
   .hero-links { gap: 0 20px; }
-  /* The crop keeps the rocket's nose, its name and the whole head */
+  /* The crop keeps the face, both hands and the avionics bay */
   .hero-shot { display: block; margin-top: 12px; }
   .hero-shot img {
-    width: 100%; height: auto; aspect-ratio: 5 / 4;
-    object-fit: cover; object-position: center 28%;
+    width: 100%; height: auto; aspect-ratio: 4 / 3;
+    object-fit: cover; object-position: center;
     border: 1px solid var(--border); border-radius: var(--radius-sm);
     background: var(--card);
   }

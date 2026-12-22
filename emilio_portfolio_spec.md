@@ -112,7 +112,7 @@ Shortened Dec 2026 so that phones show hardware on the first screen.
 - **Buttons:** Download CV · See the IGNIS case study. At 768 px and below they sit side by side and the second reads "See IGNIS" / "Ver IGNIS".
 - **Links:** Email · LinkedIn · GitHub
 - **Portrait:** `brand_assets/photos/hero/photo.png` (served as `/photos/hero-studio.jpg`): beside the text on desktop, small and round beside the name on phones.
-- **Phones only:** a full-width photo of the rocket under the links, `/photos/lasc/ignis1-on-rail.jpg`, cropped 5:4 (nose, name and whole head).
+- **Phones only:** a full-width photo of Emilio integrating the avionics bay under the links, `/photos/lasc/avionics-bay.jpg`, cropped 4:3. It appears only here on the home page: Experience shows the five v2.2 boards, and the photo strip shows the FIL talk in its place.
 
 #### Stats Bar
 | Value | Label |

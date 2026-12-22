@@ -26,7 +26,7 @@ const PHOTOS = [
   { src: '/photos/frc/2024-hermosillo-winners.jpg',        caption: 'captions.frc.winners' },
   { src: '/photos/ignitia/team-atrium.jpg',                   caption: 'captions.ignitia.teamAtrium', focus: 'center 70%' },
   { src: '/photos/ignis/v2-schematic.jpg',                    caption: 'captions.ignis.schematic' },
-  { src: '/photos/lasc/avionics-bay.jpg',                  caption: 'captions.lasc.avionicsBay' },
+  { src: '/photos/ignitia/fil-talk-wati.jpg',              caption: 'captions.ignitia.filTalkWati', focus: 'center 51%' },
   { src: '/photos/techo/2026-handover.jpg',                caption: 'captions.techo.handover2026' },
   { src: '/photos/ignis/v5-sch-pyros.jpg',                    caption: 'captions.ignis.v5Pyros' },
   { src: '/photos/ignitia/enmice-team.jpg',                caption: 'captions.ignitia.enmiceTeam' },

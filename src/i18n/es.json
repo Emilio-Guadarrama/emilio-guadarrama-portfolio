@@ -27,6 +27,7 @@
     "openTo": "Abierto a prácticas en hardware embebido y diseño de PCB",
     "ignis": "Ver el caso de estudio de IGNIS",
     "ignisShort": "Ver IGNIS",
+    "shotAlt": "Emilio integrando la bahía de aviónica de IGNIS 1 antes del vuelo en LASC 2026",
     "downloadCV": "Descargar CV",
     "email": "Correo"
   },
@@ -81,8 +82,8 @@
               "Definí los requisitos del firmware y los validé en banco y en vuelo: máquina de estados de 8 estados, bloqueos de seguridad, telemetría LoRa y registro en SD.",
               "Vicepresidente de un equipo de 30 integrantes; lidero el área de electrónica y aviónica de 9 integrantes y enseñé Altium Designer a los nuevos integrantes hasta que diseñaron por su cuenta VEGA v1.3."
             ],
-            "image": "/photos/lasc/avionics-bay.jpg",
-            "imageAlt": "Integración final de la bahía de aviónica en LASC 2026",
+            "image": "/photos/ignis/v22-five-boards.jpg",
+            "imageAlt": "Cinco placas IGNIS v2.2 ensambladas",
             "links": [
               {
                 "label": "IGNIS Flight Computer",

@@ -27,6 +27,7 @@
     "openTo": "Open to embedded hardware and PCB design internships",
     "ignis": "See the IGNIS case study",
     "ignisShort": "See IGNIS",
+    "shotAlt": "Emilio integrating the IGNIS 1 avionics bay before flight at LASC 2026",
     "downloadCV": "Download CV",
     "email": "Email"
   },
@@ -81,8 +82,8 @@
               "Defined firmware requirements and validated them on the bench and in flight: 8-state flight state machine, safety interlocks, LoRa telemetry and SD logging.",
               "Vice President of a 30-member team; lead the 9-member electronics & avionics area and trained new members in Altium Designer until they designed VEGA v1.3 on their own."
             ],
-            "image": "/photos/lasc/avionics-bay.jpg",
-            "imageAlt": "Final integration of the avionics bay at LASC 2026",
+            "image": "/photos/ignis/v22-five-boards.jpg",
+            "imageAlt": "Five assembled IGNIS v2.2 boards",
             "links": [
               {
                 "label": "IGNIS Flight Computer",
