@@ -104,6 +104,7 @@ npm run dev       # http://localhost:5173
 | `npm run build` | Produces the production build in `dist/` |
 | `npm run preview` | Serves the production build locally |
 | `npm run lint` | Runs ESLint over the project |
+| `npm run check` | Checks the production build in Chrome: every page in EN and ES, links, redirects, 404s and the contact form (run `npm run build` first) |
 
 ## Project structure
 

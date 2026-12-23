@@ -15,6 +15,7 @@
 ## Dev server and checking
 - Run it with the `dev` config in `.claude/launch.json` (port 5173). Don't start a second instance, and never screenshot a `file:///` URL.
 - For a visual change, check it at desktop width and at 375px, and fix what you see before reporting. Text-only changes don't need screenshots.
+- `npm run build` and then `npm run check` tests every page of the built site in both languages, plus links, redirects, 404s and the contact form (with a fake endpoint). GitHub runs it on every PR. Add part of a check's name to run only that one: `npm run check -- contact`.
 - `node screenshot.mjs <url> [label]` saves a full-page 1440px capture to `./screenshots/` if a file is needed.
 
 ## Brand assets
