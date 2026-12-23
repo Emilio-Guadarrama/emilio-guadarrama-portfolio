@@ -83,7 +83,7 @@ This repository holds the code for the portfolio website. It is separate from my
 |---|---|
 | Framework | React 19 + Vite |
 | Routing | React Router |
-| Styling | Tailwind CSS (PostCSS) |
+| Styling | Plain CSS (`src/index.css`) and inline styles, with Autoprefixer |
 | Animation | Framer Motion |
 | Internationalization | i18next + react-i18next (EN/ES, language stored in `localStorage`) |
 | Icons | lucide-react |

@@ -28,8 +28,23 @@ const browser = await puppeteer.launch({
 });
 
 const page = await browser.newPage();
-await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 2 });
+const viewport = { width: 1440, height: 900 };
+await page.setViewport({ ...viewport, deviceScaleFactor: 2 });
 await page.goto(url, { waitUntil: 'networkidle0', timeout: 30000 });
+
+// Sections fade in and photos load when they come into view, so scroll through
+// the page first and then go back to the top
+const height = await page.evaluate(async () => {
+  for (let y = 0; y < document.documentElement.scrollHeight; y += window.innerHeight / 2) {
+    window.scrollTo({ top: y, behavior: 'instant' });
+    await new Promise(r => setTimeout(r, 120));
+  }
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  return document.documentElement.scrollHeight;
+});
+// Chrome can't draw images taller than 16384 px, so long pages are saved at 1x
+if (height * 2 > 16384) await page.setViewport({ ...viewport, deviceScaleFactor: 1 });
+await page.waitForNetworkIdle({ timeout: 10000 }).catch(() => {});
 await new Promise(r => setTimeout(r, 1000));
 await page.screenshot({ path: filepath, fullPage: true });
 await browser.close();

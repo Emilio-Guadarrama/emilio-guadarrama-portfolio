@@ -16,7 +16,7 @@
 | Layer | Choice |
 |---|---|
 | Framework | React + Vite |
-| Styling | Tailwind CSS |
+| Styling | Plain CSS (`src/index.css`) and inline styles |
 | Animations | Framer Motion |
 | Routing | React Router |
 | i18n | i18next (EN/ES, persisted in localStorage) |
