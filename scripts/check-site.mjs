@@ -208,8 +208,19 @@ async function fileChecks() {
 
 /* ── Browser ─────────────────────────────────────────────────────── */
 // Opens a page in a clean profile and collects everything that goes wrong in it.
-// `form` answers the contact form's requests.
-async function visit(browser, path, { lang, width, form }, run) {
+// `form` answers the contact form's requests. On a busy computer Chrome can stall
+// while opening a page, so a page that does not load in time gets a second try.
+async function visit(...args) {
+  try {
+    return await visitOnce(...args)
+  } catch (error) {
+    if (!error.didNotLoad) throw error
+    console.log(`retry ${args[1]}: ${error.message}`)
+    return visitOnce(...args)
+  }
+}
+
+async function visitOnce(browser, path, { lang, width, form }, run) {
   const context = await browser.createBrowserContext()
   try {
     const page = await context.newPage()
@@ -237,7 +248,9 @@ async function visit(browser, path, { lang, width, form }, run) {
       if (!localStorage.getItem('lang')) localStorage.setItem('lang', value)
     }, lang)
     await page.setViewport({ width, height: width < 768 ? 740 : 900 })
-    await page.goto(base + path, { waitUntil: 'load', timeout: 30000 })
+    await page.goto(base + path, { waitUntil: 'load', timeout: 20000 }).catch((error) => {
+      throw Object.assign(error, { didNotLoad: error.name === 'TimeoutError' })
+    })
     await page.waitForSelector('#main-content h1', { timeout: 10000 })
     // The text is there before the script is; wait until React has taken over
     await page.waitForFunction(() => {
