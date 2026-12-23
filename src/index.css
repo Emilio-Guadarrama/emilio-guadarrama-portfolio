@@ -159,28 +159,6 @@ textarea::placeholder {
   white-space: nowrap;
 }
 
-/* ── Award cards ───────────────────────────────────────────────────── */
-/* The title is the card's button; ::after stretches it over the card */
-.award-toggle {
-  background: none;
-  border: none;
-  padding: 0;
-  font: inherit;
-  color: inherit;
-  text-align: left;
-}
-.award-toggle::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-}
-.award-toggle:focus-visible { outline: none; }
-.award-toggle:focus-visible::after {
-  outline: 2px solid var(--accent-white);
-  outline-offset: -2px;
-}
-.award-card:active { border-color: var(--text-muted) !important; }
-
 /* ── Navbar ────────────────────────────────────────────────────────── */
 .navbar-mobile-btn { min-width: 44px; min-height: 44px; }
 @media (max-width: 768px) {
@@ -1202,7 +1180,7 @@ a:focus-visible .card-cta { color: var(--text-primary); }
 .hero-link:active { color: var(--accent-white); }
 .hero-link:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 2px; border-radius: 2px; }
 
-/* Phones only: the short button label and the rocket photo */
+/* Phones only: the short button label and the avionics photo */
 .hero-label-short, .hero-shot { display: none; }
 
 /* ── Home — stat strip ─────────────────────────────────────────────── */

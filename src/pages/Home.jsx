@@ -109,9 +109,10 @@ export default function Home() {
               </li>
             </motion.ul>
 
-            {/* Phones: Emilio at work on real hardware, on the first screen. The file is only fetched there:
-                wider screens get the empty placeholder. */}
+            {/* Phones: Emilio at work on real hardware, on the first screen. Phones get a small file,
+                tablets the full one, and wider screens only the empty placeholder. */}
             <picture className="hero-shot">
+              <source media="(max-width: 500px)" srcSet="/photos/lasc/avionics-bay-phone.jpg" width={800} height={600} />
               <source media="(max-width: 768px)" srcSet="/photos/lasc/avionics-bay.jpg" width={1280} height={853} />
               <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
                 alt={t('hero.shotAlt')} width={1280} height={853} fetchPriority="high" />

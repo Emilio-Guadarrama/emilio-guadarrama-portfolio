@@ -115,12 +115,12 @@ src/
   hooks/        Small shared hooks, such as usePageTitle
 public/         Files served as-is: CV PDFs, resized gallery photos, favicon, sitemap, robots.txt
 brand_assets/   Source photos, renders, and the design system (colors.md)
-vercel.json     Redirects, rewrites for client-side routing, and cache headers
+vercel.json     Redirects, and cache and security headers
 ```
 
 ## Design system
 
-The visual identity is deliberately plain: a flat near-black background (`#070707`), hard 1px borders, and no gradients, glow, or texture. Amber (`#b89060`) is reserved for competition tags only. JetBrains Mono marks technical labels and Inter is used for body copy. Exact values live in [`brand_assets/colors.md`](brand_assets/colors.md).
+The visual identity is deliberately plain: a flat near-black background (`#070707`), hard 1px borders, and no gradients, glow, or texture. Amber (`#b89060`) is the only accent, used for competition and Ignitia marks and a few small details. JetBrains Mono marks technical labels and Inter is used for body copy. Exact values live in [`brand_assets/colors.md`](brand_assets/colors.md).
 
 ## Languages
 
@@ -128,7 +128,7 @@ Every page has English and Spanish versions. The language toggle sits in the nav
 
 ## Deployment
 
-The `main` branch deploys to Vercel automatically. Feature branches get preview deployments through pull requests. `vercel.json` handles the old IGNIS URL redirect and client-side routing.
+The `main` branch deploys to Vercel automatically. Feature branches get preview deployments through pull requests. `vercel.json` handles the redirects and headers. Every page is written to its own HTML file at build time, and unknown addresses get `404.html`.
 
 ## Related repositories
 
