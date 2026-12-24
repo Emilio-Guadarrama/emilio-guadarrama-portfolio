@@ -184,6 +184,23 @@ async function fileChecks() {
     return problems
   })
 
+  await check('the profile data for search engines is valid', () => {
+    const problems = []
+    for (const { path } of ROUTES) {
+      const data = htmlOf(path).match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1]
+      if (!data) { problems.push(`${path} has no profile data`); continue }
+      const entries = JSON.parse(data)['@graph']
+      const find = (type) => entries.find((entry) => entry['@type'] === type)
+      const person = find('Person')
+      if (!person || !find('WebSite')) { problems.push(`${path} is missing the person or the site name`); continue }
+      if (!fileFor(person.image.replace(SITE_URL, ''))) problems.push(`${path} uses the photo ${person.image}, which does not exist`)
+      const profile = find('ProfilePage')
+      if (Boolean(profile) !== (path === '/')) problems.push(`${path} ${profile ? 'claims to be' : 'is not marked as'} the profile page`)
+      if (profile && profile.mainEntity['@id'] !== person['@id']) problems.push(`${path} does not link the profile to the person`)
+    }
+    return problems
+  })
+
   await check('sitemap.xml lists every page', () => {
     const listed = [...readFileSync(join(dist, 'sitemap.xml'), 'utf-8').matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((m) => m[1])
     const wanted = ROUTES.map(({ path }) => SITE_URL + path)
