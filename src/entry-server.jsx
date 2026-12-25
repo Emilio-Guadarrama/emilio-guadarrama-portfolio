@@ -3,12 +3,12 @@ import { StrictMode } from 'react'
 import { prerenderToNodeStream } from 'react-dom/static'
 import { text } from 'node:stream/consumers'
 import { StaticRouter } from 'react-router-dom'
-import i18n from './i18n/index.js'
+import { setLanguage } from './i18n/index.js'
 import Root from './Root.jsx'
 
 // Waits for the page's own file (pages are lazy), unlike renderToString
 export async function renderPage(path, lang) {
-  await i18n.changeLanguage(lang)
+  await setLanguage(lang)
   const errors = []
   const { prelude } = await prerenderToNodeStream(
     <StrictMode>

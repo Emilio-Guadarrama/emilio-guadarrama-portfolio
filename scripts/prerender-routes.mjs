@@ -63,6 +63,9 @@ function preloads(key) {
     .join('\n    ')
 }
 
+const spanish = assets.find((f) => /^es-.*\.js$/.test(f))
+if (!spanish) throw new Error('No built file found for the Spanish texts')
+
 // The language is stored in the browser, so each file holds both versions and a
 // small script picks one before anything is painted.
 function page(html, path, key, content) {
@@ -71,10 +74,18 @@ function page(html, path, key, content) {
       (function () {
         var page = document.documentElement
         try { if (localStorage.getItem('lang') === 'es') page.classList.add('swap') } catch (e) { /* storage blocked */ }
+        if (page.classList.contains('swap')) {
+          var texts = document.createElement('link')
+          texts.rel = 'modulepreload'
+          texts.crossOrigin = ''
+          texts.href = '/assets/${spanish}'
+          document.head.appendChild(texts)
+        }
         ${key === 'ignis' ? "try { if (sessionStorage.getItem('booted')) page.classList.add('skip-boot') } catch (e) { /* storage blocked */ }" : ''}
       })()
     </script>
     <style>.swap #root { display: none; }</style>
+    <noscript><style>#root [style*="opacity:0"] { opacity: 1 !important; transform: none !important; }</style></noscript>
   </head>`
   const body = `<div id="root" data-prerendered="en">${content.en}</div>
     <template id="page-es">${content.es}</template>
@@ -89,7 +100,12 @@ function page(html, path, key, content) {
         page.classList.remove('swap')
       })()
     </script>`
-  return html.replace('</head>', () => early).replace(shellPattern, () => body)
+  // The content is already in the HTML, so the scripts let the first photo pass
+  const main = /<script type="module" crossorigin src=/
+  if (!main.test(html)) throw new Error('Template tag not found: main script')
+  return html.replace(main, '<script type="module" crossorigin fetchpriority="low" src=')
+    .replace('</head>', () => early)
+    .replaceAll('<link rel="modulepreload" crossorigin', '<link rel="modulepreload" crossorigin fetchpriority="low"').replace(shellPattern, () => body)
 }
 
 for (const { path, key, image } of ROUTES) {

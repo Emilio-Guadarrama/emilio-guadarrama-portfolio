@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import Gallery from '../components/Gallery'
+import PageEnd from '../components/PageEnd'
 import { usePageTitle } from '../hooks/usePageTitle'
 
 const P = '/photos/techo'
@@ -62,13 +63,13 @@ export default function TECHO() {
                   [t('techo.hero.locationLabel'), t('techo.hero.location')],
                 ].map(([k, v]) => (
                   <div key={k} style={{ display: 'contents' }}>
-                    <dt style={{ ...mono, fontSize: 11, color: 'var(--text-secondary)', paddingTop: 3 }}>{k}</dt>
+                    <dt style={{ ...mono, fontSize: 12, color: 'var(--text-secondary)', paddingTop: 3 }}>{k}</dt>
                     <dd style={{ fontSize: 15, color: 'var(--text-primary)', lineHeight: 1.5 }}>{v}</dd>
                   </div>
                 ))}
               </dl>
             </div>
-            <Gallery items={[{ src: `${P}/hero.jpg`, caption: t('captions.techo.hero') }]} columns={1} aspect="4 / 5" />
+            <Gallery items={[{ src: `${P}/hero.jpg`, caption: t('captions.techo.hero') }]} priority columns={1} aspect="4 / 5" />
           </div>
         </div>
       </section>
@@ -83,7 +84,7 @@ export default function TECHO() {
                 <div style={{ ...mono, fontSize: 12, color: 'var(--text-secondary)', marginTop: 8 }}>{b.date}</div>
               </div>
               <div>
-                {b.role && <div style={{ ...mono, fontSize: 11, color: 'var(--text-secondary)', marginBottom: 6 }}>{b.role}</div>}
+                {b.role && <div style={{ ...mono, fontSize: 12, color: 'var(--text-secondary)', marginBottom: 6 }}>{b.role}</div>}
                 <h2 style={{ fontSize: 22, fontWeight: 600, color: 'var(--text-primary)', letterSpacing: '-0.01em', marginBottom: 8 }}>{b.place}</h2>
                 {b.note && <p style={{ fontSize: 15, color: 'var(--text-secondary)', lineHeight: 1.7, maxWidth: '64ch' }}>{b.note}</p>}
               </div>
@@ -100,6 +101,8 @@ export default function TECHO() {
           </div>
         </section>
       ))}
+
+      <PageEnd current="techo" />
     </div>
   )
 }

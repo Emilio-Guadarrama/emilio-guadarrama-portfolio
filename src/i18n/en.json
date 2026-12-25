@@ -276,6 +276,12 @@
       "error": "The message could not be sent. Try again."
     }
   },
+  "pageEnd": {
+    "label": "More pages",
+    "project": "Next project",
+    "volunteering": "More volunteering",
+    "cv": "Open CV"
+  },
   "footer": {
     "email": "Email Emilio",
     "github": "GitHub profile",

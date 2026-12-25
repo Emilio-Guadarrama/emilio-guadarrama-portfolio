@@ -1,9 +1,12 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import Gallery from '../components/Gallery'
+import SectionNav from '../components/SectionNav'
 import FlightChart from '../components/FlightChart'
 import MobileCollapse from '../components/MobileCollapse'
 import { GitHubIcon } from '../components/icons'
+import PageEnd from '../components/PageEnd'
+import { jumpTo } from '../utils/jumpTo'
 import { usePageTitle } from '../hooks/usePageTitle'
 
 const P = '/photos'
@@ -23,7 +26,7 @@ function HardwareTable({ rows }) {
     <div className="hw-table">
       {rows.map(([k, v]) => (
         <div key={k} className="hw-row">
-          <div style={{ ...mono, fontSize: 11, color: 'var(--text-secondary)', paddingTop: 2 }}>{k}</div>
+          <div style={{ ...mono, fontSize: 12, color: 'var(--text-secondary)', paddingTop: 2 }}>{k}</div>
           <div style={{ ...mono, fontSize: 12, color: 'var(--text-primary)', lineHeight: 1.6 }}>{v}</div>
         </div>
       ))}
@@ -118,11 +121,11 @@ export default function IGNIS() {
   ]
 
   return (
-    <div style={{ paddingTop: 60 }}>
+    <div className="has-section-nav" style={{ paddingTop: 60 }}>
       {/* ── HERO ── */}
       <section style={{ padding: '64px 0', borderBottom: '1px solid var(--divider)' }}>
         <div style={wrap}>
-          <Link to="/" className="back-link">{t('ignis.hero.back')}</Link>
+          <Link to="/#projects" className="back-link">{t('ignis.hero.back')}</Link>
 
           <div className="ignis-hero-grid">
             <div>
@@ -135,9 +138,9 @@ export default function IGNIS() {
               </p>
 
               <div className="ignis-meta" style={{ marginBottom: 32 }}>
-                <div style={{ ...mono, fontSize: 11, color: 'var(--text-secondary)', paddingTop: 3 }}>{t('ignis.hero.roleLabel')}</div>
+                <div style={{ ...mono, fontSize: 12, color: 'var(--text-secondary)', paddingTop: 3 }}>{t('ignis.hero.roleLabel')}</div>
                 <div style={{ fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.6, maxWidth: '60ch' }}>{t('ignis.hero.role')}</div>
-                <div style={{ ...mono, fontSize: 11, color: 'var(--text-secondary)', paddingTop: 3 }}>{t('ignis.hero.partnerLabel')}</div>
+                <div style={{ ...mono, fontSize: 12, color: 'var(--text-secondary)', paddingTop: 3 }}>{t('ignis.hero.partnerLabel')}</div>
                 <div style={{ fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.6 }}>{t('ignis.hero.partner')}</div>
               </div>
 
@@ -147,19 +150,15 @@ export default function IGNIS() {
               </div>
             </div>
 
-            <Gallery items={boardPhotos} columns={1} aspect="16 / 10" />
+            <Gallery items={boardPhotos} priority columns={1} aspect="16 / 10" />
           </div>
-
-          <nav className="page-toc" aria-labelledby="ignis-toc-title">
-            <h2 id="ignis-toc-title" className="page-toc-title">{t('ignis.toc.title')}</h2>
-            <ul>
-              {['revisions', 'v2', 'flight', 'failures', 'v5', 'platform'].map((id) => (
-                <li key={id}><a href={`#${id}`} className="text-link">{t(`ignis.toc.${id}`)}</a></li>
-              ))}
-            </ul>
-          </nav>
         </div>
       </section>
+
+      <SectionNav
+        label={t('ignis.toc.title')}
+        items={['revisions', 'v2', 'flight', 'failures', 'v5', 'platform'].map((id) => ({ id, text: t(`ignis.toc.${id}`) }))}
+      />
 
       {/* ── REVISIONS ── */}
       <section id="revisions" style={section}>
@@ -175,7 +174,7 @@ export default function IGNIS() {
                   </div>
                   <p style={{ fontSize: 13, color: 'var(--text-secondary)', lineHeight: 1.55 }}>{r.text}</p>
                   {anchor && (
-                    <a href={`#${anchor}`} className="text-link" style={{ marginTop: 12 }}>{t('ignis.revisions.jump')} ↓</a>
+                    <a href={`#${anchor}`} onClick={(e) => jumpTo(e, anchor)} className="text-link" style={{ marginTop: 12 }}>{t('ignis.revisions.jump')} ↓</a>
                   )}
                 </li>
               )
@@ -274,7 +273,7 @@ export default function IGNIS() {
                     [t('ignis.failures.fix'), f.fix],
                   ].map(([k, v]) => (
                     <div key={k} style={{ paddingTop: 14 }}>
-                      <dt style={{ ...mono, fontSize: 11, letterSpacing: '0.04em', color: 'var(--text-secondary)', marginBottom: 4 }}>{k}</dt>
+                      <dt style={{ ...mono, fontSize: 12, letterSpacing: '0.04em', color: 'var(--text-secondary)', marginBottom: 4 }}>{k}</dt>
                       <dd style={{ fontSize: 14, color: k === t('ignis.failures.fix') ? 'var(--text-primary)' : 'var(--text-secondary)', lineHeight: 1.6 }}>{v}</dd>
                     </div>
                   ))}
@@ -345,9 +344,9 @@ export default function IGNIS() {
 
           <h3 style={h3}>{t('ignis.decisions.title')}</h3>
           <div style={{ border: '1px solid var(--border)', background: 'var(--card)', borderRadius: 'var(--radius-sm)' }}>
-            <div className="decisions-row" style={{ display: 'grid', gridTemplateColumns: '280px 1fr', borderBottom: '1px solid var(--border)' }}>
+            <div className="decisions-row decisions-head" style={{ display: 'grid', gridTemplateColumns: '280px 1fr', borderBottom: '1px solid var(--border)' }}>
               {decisionHeaders.map((h, i) => (
-                <div key={h} style={{ padding: '10px 20px', ...mono, fontSize: 11, letterSpacing: '0.1em', color: 'var(--text-secondary)', borderLeft: i ? '1px solid var(--border)' : 'none' }}>{h}</div>
+                <div key={h} style={{ padding: '10px 20px', ...mono, fontSize: 12, letterSpacing: '0.1em', color: 'var(--text-secondary)', borderLeft: i ? '1px solid var(--border)' : 'none' }}>{h}</div>
               ))}
             </div>
             {designDecisions.map((row, i) => (
@@ -380,6 +379,8 @@ export default function IGNIS() {
           </p>
         </div>
       </section>
+
+      <PageEnd current="ignis" />
     </div>
   )
 }

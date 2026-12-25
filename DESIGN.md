@@ -23,6 +23,7 @@ No gradients, glow, blur or background texture.
 ## Type
 - Inter: headings and body. Display 76px max, section headings 28 to 36px.
 - JetBrains Mono: dates, labels, links, stats, hardware tables, the contact terminal.
+- Nothing on a page is smaller than 12px. Both fonts are served from `public/fonts/`.
 
 ## Shape and space
 - 1px borders, radius 4px (8px for the terminal and menus).
@@ -34,6 +35,8 @@ No gradients, glow, blur or background texture.
 - Experience is one raised panel (`--divider` surface), roles on a timeline under each organization's logo, photos beside the text (under it on phones).
 - The home failure analysis is a plain three-row table. No mock window or dashboard chrome around it.
 - No vertical accent bars beside headings or the intro.
+- Long pages (IGNIS, Ignitia) have a section bar that stays under the navbar.
+- Every project and volunteering page ends with the next page in its list, then contact and CV.
 
 ## Signature elements (do not swap without asking)
 Crosshair cursor, terminal contact form, draggable photo strip, amber accent.

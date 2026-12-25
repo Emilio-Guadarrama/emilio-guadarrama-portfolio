@@ -5,8 +5,8 @@
 //
 // Files:   status codes, redirects, 404s, links, page metadata, sitemap, EN/ES texts
 // Browser: every page in EN and ES at phone and desktop width (script errors, missing
-//          files, broken images, sideways scroll), the 404 page, the language button
-//          and the contact form
+//          files, broken images, sideways scroll), the 404 page, the language button,
+//          the Back button and the contact form
 //
 // Nothing leaves this computer: outside requests get an empty answer, and the
 // contact form talks to a fake endpoint, so no message is ever sent.
@@ -61,7 +61,7 @@ const expect = (condition, message) => { if (!condition) throw new Error(message
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css',
   '.jpg': 'image/jpeg', '.png': 'image/png', '.mp4': 'video/mp4', '.pdf': 'application/pdf',
-  '.xml': 'text/xml', '.txt': 'text/plain',
+  '.xml': 'text/xml', '.txt': 'text/plain', '.webp': 'image/webp', '.woff2': 'font/woff2',
 }
 
 // The built file for an address, or null
@@ -331,6 +331,19 @@ const otherJobs = (browser) => [
       await headline('es')
       await page.reload({ waitUntil: 'load' })
       await headline('es')
+    })),
+
+  () => check('Back returns to where the visitor was', () =>
+    visit(browser, '/', { lang: 'en', width: 1440 }, async (page) => {
+      const card = 'a.entry[href="/projects/magnis"]'
+      await page.$eval(card, (el) => el.scrollIntoView({ behavior: 'instant', block: 'center' }))
+      const before = await page.evaluate(() => window.scrollY)
+      await page.locator(card).click()
+      await page.waitForFunction(() => location.pathname === '/projects/magnis' && window.scrollY === 0, { timeout: 5000 })
+        .catch(() => { throw new Error('the project page did not open at its top') })
+      await page.goBack()
+      await page.waitForFunction((y) => location.pathname === '/' && Math.abs(window.scrollY - y) < 5, { timeout: 5000 }, before)
+        .catch(() => { throw new Error('the home page did not return to the same place') })
     })),
 
   () => check('the IGNIS boot screen ends by itself', () =>

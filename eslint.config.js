@@ -23,8 +23,8 @@ export default defineConfig([
       },
     },
     rules: {
-      // Core no-unused-vars doesn't see JSX member/param use (<motion.div>, <Icon />)
-      'no-unused-vars': ['error', { varsIgnorePattern: '^([A-Z_]|motion$)', argsIgnorePattern: '^[A-Z]' }],
+      // Core no-unused-vars doesn't see JSX member/param use (<m.div>, <Icon />)
+      'no-unused-vars': ['error', { varsIgnorePattern: '^([A-Z_]|m$)', argsIgnorePattern: '^[A-Z]' }],
     },
   },
 ])

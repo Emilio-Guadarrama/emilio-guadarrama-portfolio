@@ -24,7 +24,7 @@
 - `brand_assets/photos/LASC 2026/`, `ENMICE 2025/`, `Ignitia General/`: rocketry photos
 - `brand_assets/photos/FRC/`: one folder per season (1 = 2023, 2 championship = 2024, 3 = 2025)
 - `brand_assets/photos/volunteering/`: TECHO (one folder per build) and FIFA World Cup 2026
-- Served copies: `public/brand_assets/` (CV PDFs, hero, v1 renders) and `public/photos/` (resized gallery photos)
+- Served copies: `public/brand_assets/` (CV PDFs, hero, v1 renders) and `public/photos/` (resized gallery photos). After adding or replacing a photo there, run `node scripts/make-photos.mjs`: it makes the small WebP copies the pages use
 - If an asset is missing, ask for it. Never ship a placeholder image.
 
 ## Rules that are easy to break

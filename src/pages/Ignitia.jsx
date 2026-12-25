@@ -3,7 +3,9 @@ import { useTranslation } from 'react-i18next'
 import { Award } from 'lucide-react'
 import Gallery from '../components/Gallery'
 import SectionNav from '../components/SectionNav'
+import { photo } from '../components/photo'
 import { GitHubIcon, InstagramIcon, LinkedInIcon } from '../components/icons'
+import PageEnd from '../components/PageEnd'
 import { usePageTitle } from '../hooks/usePageTitle'
 
 const P = '/photos'
@@ -127,7 +129,7 @@ export default function Ignitia() {
   const timeline = list('ignitia.timeline.items')
 
   return (
-    <div className="ign-page" style={{ paddingTop: 60 }}>
+    <div className="ign-page has-section-nav" style={{ paddingTop: 60 }}>
       {/* ── HERO ── */}
       <section style={{ padding: '64px 0', borderBottom: '1px solid var(--divider)' }}>
         <div style={wrap}>
@@ -141,7 +143,7 @@ export default function Ignitia() {
           <div style={{ ...mono, fontSize: 13, color: 'var(--amber)', marginBottom: 32 }}>{t('ignitia.hero.tagline')}</div>
 
           <div style={{ borderTop: '1px solid var(--border)', paddingTop: 18, maxWidth: 760, marginBottom: 28 }}>
-            <div style={{ ...mono, fontSize: 11, color: 'var(--text-secondary)', marginBottom: 6 }}>{t('ignitia.roleLabel')}</div>
+            <div style={{ ...mono, fontSize: 12, color: 'var(--text-secondary)', marginBottom: 6 }}>{t('ignitia.roleLabel')}</div>
             <div style={{ fontSize: 15, color: 'var(--text-primary)', lineHeight: 1.6 }}>{t('ignitia.role')}</div>
           </div>
 
@@ -154,7 +156,7 @@ export default function Ignitia() {
             ))}
           </div>
           </div>
-          <Gallery items={[{ src: `${P}/ignis/v2-silkscreen.jpg`, caption: c('ignis.silkscreen') }]} columns={1} aspect="1 / 1" />
+          <Gallery items={[{ src: `${P}/ignis/v2-silkscreen.jpg`, caption: c('ignis.silkscreen') }]} priority columns={1} aspect="1 / 1" />
           </div>
         </div>
       </section>
@@ -179,7 +181,7 @@ export default function Ignitia() {
           <div className="patch-row">
             {patches.map((p) => (
               <figure key={p.src} style={{ margin: 0 }}>
-                <img src={p.src} alt={p.caption} loading="lazy" className="patch-img" />
+                <img {...photo(p.src, '360px')} alt={p.caption} loading="lazy" className="patch-img" />
                 <figcaption className="gallery-caption" style={{ textAlign: 'center', margin: '12px auto 0' }}>{p.caption}</figcaption>
               </figure>
             ))}
@@ -294,6 +296,8 @@ export default function Ignitia() {
           </div>
         </div>
       </section>
+
+      <PageEnd current="ignitia" />
     </div>
   )
 }

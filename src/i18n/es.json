@@ -276,6 +276,12 @@
       "error": "No se pudo enviar el mensaje. Inténtalo de nuevo."
     }
   },
+  "pageEnd": {
+    "label": "Más páginas",
+    "project": "Siguiente proyecto",
+    "volunteering": "Más voluntariado",
+    "cv": "Abrir CV"
+  },
   "footer": {
     "email": "Enviar correo a Emilio",
     "github": "Perfil de GitHub",

@@ -9,19 +9,30 @@
  *                       on the right (below on phones) to jump to any photo
  * columns: grid columns on desktop (collapses to 2, then 1 on mobile)
  * aspect:  thumbnail aspect ratio in grid mode (photos are cropped to fill it)
+ * priority: the first photo is on the first screen, so load it before the rest
  * stageAspect / mobileAspect: slide aspect ratio in carousel mode on desktop / phones
  * ─────────────────────────────────────────────────────────────────── */
 
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { createPortal } from 'react-dom'
-import { motion, AnimatePresence } from 'framer-motion'
+import { AnimatePresence } from 'framer-motion'
+import * as m from 'framer-motion/m'
 import { useTranslation } from 'react-i18next'
 import { X, ChevronLeft, ChevronRight, Play, Maximize2 } from 'lucide-react'
 import VideoPlayer from './VideoPlayer'
 import RetryImg from './RetryImg'
-import { thumb } from './thumb'
+import { photo, still, thumb } from './photo'
 
-export default function Gallery({ items, columns = 3, aspect = '4 / 3', variant = 'grid', stageAspect = '16 / 10', mobileAspect = '1 / 1' }) {
+// How wide a photo is drawn: the carousel slide, and a grid cell by column count
+const STAGE_SIZES = '(max-width: 760px) calc(100vw - 48px), 800px'
+const cellSizes = (columns) => (columns === 1
+  ? '(max-width: 900px) calc(100vw - 48px), 440px'
+  : '(max-width: 640px) calc(100vw - 48px), (max-width: 1000px) 50vw, 350px')
+
+const FIRST = { loading: 'eager', fetchPriority: 'high' }
+const LATER = { loading: 'lazy' }
+
+export default function Gallery({ items, columns = 3, aspect = '4 / 3', variant = 'grid', priority = false, stageAspect = '16 / 10', mobileAspect = '1 / 1' }) {
   const [open, setOpen] = useState(null)
   const triggers = useRef([])
   const lastShown = useRef(null)
@@ -58,7 +69,7 @@ export default function Gallery({ items, columns = 3, aspect = '4 / 3', variant 
   return (
     <>
       {variant === 'carousel' ? (
-        <Carousel items={items} stageAspect={stageAspect} mobileAspect={mobileAspect} onOpen={openAt} registerTrigger={(i, el) => { triggers.current[i] = el }} />
+        <Carousel items={items} stageAspect={stageAspect} mobileAspect={mobileAspect} priority={priority} onOpen={openAt} registerTrigger={(i, el) => { triggers.current[i] = el }} />
       ) : (
         <div className={`cgrid gallery gallery-cols-${columns}`}>
           {items.map((item, i) => (
@@ -68,13 +79,14 @@ export default function Gallery({ items, columns = 3, aspect = '4 / 3', variant 
                 type="button"
                 className="gallery-thumb"
                 onClick={() => openAt(i)}
-                aria-label={`${t('gallery.open')}: ${item.caption}`}
+                // Starts with the word on the badge, so voice control finds it
+                aria-label={`${t(item.video ? 'gallery.video' : 'gallery.open')}: ${item.caption}`}
                 style={{ aspectRatio: aspect }}
               >
                 <RetryImg
-                  src={thumb(item.video ? item.poster : item.src)}
+                  {...(priority && i === 0 ? FIRST : LATER)}
+                  {...cellPhoto(item.video ? item.poster : item.src, columns)}
                   alt=""
-                  loading="lazy"
                   style={item.focus ? { objectPosition: item.focus } : undefined}
                   decoding="async"
                 />
@@ -104,24 +116,36 @@ export default function Gallery({ items, columns = 3, aspect = '4 / 3', variant 
   )
 }
 
+// The smallest photos have only the thumbnail and the original
+function cellPhoto(src, columns) {
+  const attrs = photo(src, cellSizes(columns))
+  return attrs.srcSet ? attrs : { src: thumb(src) }
+}
+
 /* ── Carousel: large slide + thumbnail grid ────────────────────────── */
-function Carousel({ items, stageAspect, mobileAspect, onOpen, registerTrigger }) {
+function Carousel({ items, stageAspect, mobileAspect, priority, onOpen, registerTrigger }) {
   const { t } = useTranslation()
   const [index, setIndex] = useState(0)
+  const [warm, setWarm] = useState(false)
   const touchX = useRef(null)
   const item = items[index]
   const many = items.length > 1
   const go = (d) => setIndex((i) => (i + d + items.length) % items.length)
 
-  // Warm the browser cache with the neighbouring slides so arrows feel instant
+  // Fetch the neighbouring slides so the arrows feel instant, but only once the
+  // visitor reaches for this carousel: a page can have six of them
   useEffect(() => {
-    if (items.length < 2) return
+    if (!warm || items.length < 2) return
     for (const d of [1, -1]) {
       const it = items[(index + d + items.length) % items.length]
-      const src = it.video ? it.poster : it.src
-      if (src) new Image().src = src
+      const src = it.video ? still(it.poster) : it.src
+      if (!src) continue
+      const { sizes, srcSet } = it.video ? {} : photo(src, STAGE_SIZES)
+      const img = new Image()
+      if (srcSet) { img.sizes = sizes; img.srcset = srcSet }
+      img.src = src
     }
-  }, [index, items])
+  }, [warm, index, items])
 
   const onKeyDown = (e) => {
     if (e.target.tagName === 'VIDEO') return
@@ -137,11 +161,12 @@ function Carousel({ items, stageAspect, mobileAspect, onOpen, registerTrigger })
   }
 
   return (
-    <div className={`carousel${many ? '' : ' is-single'}${items.length > 12 ? ' is-long' : ''}`} onKeyDown={onKeyDown}>
+    <div className={`carousel${many ? '' : ' is-single'}${items.length > 12 ? ' is-long' : ''}${item.label ? ' has-labels' : ''}`} onKeyDown={onKeyDown}
+      onPointerEnter={() => setWarm(true)} onFocus={() => setWarm(true)}>
       <figure style={{ margin: 0 }}>
         <div className="carousel-stage" style={{ aspectRatio: stageAspect, '--mobile-aspect': mobileAspect }} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
           <AnimatePresence mode="wait" initial={false}>
-            <motion.div
+            <m.div
               key={item.video || item.src}
               className="carousel-slide"
               initial={{ opacity: 0 }}
@@ -150,7 +175,7 @@ function Carousel({ items, stageAspect, mobileAspect, onOpen, registerTrigger })
               transition={{ duration: 0.18 }}
             >
               {item.video ? (
-                <VideoPlayer src={item.video} poster={item.poster} label={item.caption} />
+                <VideoPlayer src={item.video} poster={still(item.poster)} label={item.caption} />
               ) : (
                 <button
                   ref={(el) => registerTrigger(index, el)}
@@ -159,11 +184,11 @@ function Carousel({ items, stageAspect, mobileAspect, onOpen, registerTrigger })
                   onClick={() => onOpen(index)}
                   aria-label={`${t('gallery.open')}: ${item.caption}`}
                 >
-                  <RetryImg src={item.src} alt={item.caption} decoding="async" />
+                  <RetryImg {...(priority || warm ? FIRST : LATER)} {...photo(item.src, STAGE_SIZES)} alt={item.caption} decoding="async" />
                   <span className="carousel-expand" aria-hidden="true"><Maximize2 size={14} /></span>
                 </button>
               )}
-            </motion.div>
+            </m.div>
           </AnimatePresence>
 
           {many && (
@@ -203,7 +228,7 @@ function Carousel({ items, stageAspect, mobileAspect, onOpen, registerTrigger })
                 <RetryImg
                   src={thumb(it.video ? it.poster : it.src)}
                   alt=""
-                  loading="eager"
+                  loading="lazy"
                   decoding="async"
                   style={it.focus ? { objectPosition: it.focus } : undefined}
                 />
@@ -258,7 +283,7 @@ export function Lightbox({ items, index, setIndex, onClose }) {
   }, [go, many, onClose])
 
   return (
-    <motion.div
+    <m.div
       ref={dialog}
       className="lightbox"
       role="dialog"
@@ -300,6 +325,6 @@ export function Lightbox({ items, index, setIndex, onClose }) {
         </>
       )}
       <span tabIndex={0} className="sr-only" onFocus={() => wrapFocus(false)} />
-    </motion.div>
+    </m.div>
   )
 }

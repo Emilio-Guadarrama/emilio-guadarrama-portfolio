@@ -2,8 +2,11 @@ import { useState, useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { motion, AnimatePresence } from 'framer-motion'
+import { AnimatePresence } from 'framer-motion'
+import * as m from 'framer-motion/m'
 import { focusTarget } from '../utils/focusTarget'
+import { writeStored } from '../utils/storage'
+import { setLanguage } from '../i18n'
 import {
   Cpu, Radio, Rocket, Bot, Home, Trophy,
   ChevronDown, SatelliteDish, Radar,
@@ -165,7 +168,7 @@ function ProjectCard({ proj, onClick }) {
         </div>
         <div style={{
           fontFamily: "'JetBrains Mono', monospace",
-          fontSize: 10, color: '#8a8a8a', lineHeight: 1.5,
+          fontSize: 12, color: '#8a8a8a', lineHeight: 1.5,
         }}>
           {t(proj.descKey)}
         </div>
@@ -180,7 +183,7 @@ function MobileMenu({ open, menuRef, label, children }) {
   return createPortal(
     <AnimatePresence>
       {open && (
-        <motion.nav
+        <m.nav
           ref={menuRef}
           id="mobile-menu"
           aria-label={label}
@@ -200,7 +203,7 @@ function MobileMenu({ open, menuRef, label, children }) {
           }}
         >
           {children}
-        </motion.nav>
+        </m.nav>
       )}
     </AnimatePresence>,
     document.body,
@@ -278,8 +281,15 @@ export default function Navbar() {
     setMobileVolunteering(false)
   }
 
-  const toggleLang = () =>
-    i18n.changeLanguage(i18n.language === 'en' ? 'es' : 'en')
+  const toggleLang = () => {
+    const next = i18n.language === 'en' ? 'es' : 'en'
+    setLanguage(next).catch(() => {
+      // The texts did not download, usually because the site was updated while this
+      // tab was open. A reload gets the new version, in the chosen language.
+      writeStored('localStorage', 'lang', next)
+      window.location.reload()
+    })
+  }
 
   const handleNavClick = (sectionId) => {
     if (isHome) {
@@ -397,7 +407,7 @@ export default function Navbar() {
 
               <AnimatePresence>
                 {dropOpen && (
-                  <motion.div
+                  <m.div
                     initial={{ opacity: 0, y: 6, scale: 0.98 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 6, scale: 0.98 }}
@@ -432,7 +442,7 @@ export default function Navbar() {
                         />
                       ))}
                     </div>
-                  </motion.div>
+                  </m.div>
                 )}
               </AnimatePresence>
             </div>
@@ -465,7 +475,7 @@ export default function Navbar() {
 
               <AnimatePresence>
                 {volDropOpen && (
-                  <motion.div
+                  <m.div
                     initial={{ opacity: 0, y: 6, scale: 0.98 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 6, scale: 0.98 }}
@@ -496,7 +506,7 @@ export default function Navbar() {
                         />
                       ))}
                     </div>
-                  </motion.div>
+                  </m.div>
                 )}
               </AnimatePresence>
             </div>
@@ -545,7 +555,7 @@ export default function Navbar() {
 
               <AnimatePresence>
                 {cvDropOpen && (
-                  <motion.div
+                  <m.div
                     initial={{ opacity: 0, y: 6, scale: 0.98 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 6, scale: 0.98 }}
@@ -588,13 +598,13 @@ export default function Navbar() {
                         {label}
                         <span style={{
                           fontFamily: "'JetBrains Mono', monospace",
-                          fontSize: 9, color: '#8a8a8a', letterSpacing: '0.06em',
+                          fontSize: 12, color: '#8a8a8a', letterSpacing: '0.06em',
                         }}>
                           PDF ↗
                         </span>
                       </a>
                     ))}
-                  </motion.div>
+                  </m.div>
                 )}
               </AnimatePresence>
             </div>
@@ -607,7 +617,7 @@ export default function Navbar() {
                 border: '1px solid #242424',
                 padding: '5px 10px',
                 fontFamily: "'JetBrains Mono', monospace",
-                fontSize: 11, fontWeight: 500, letterSpacing: '0.08em',
+                fontSize: 12, fontWeight: 500, letterSpacing: '0.08em',
                 color: '#8a8a8a', cursor: 'pointer',
                 transition: 'border-color 0.15s ease, color 0.15s ease',
                 borderRadius: 'var(--radius-sm)',
@@ -736,7 +746,7 @@ export default function Navbar() {
               borderRadius: 'var(--radius-sm)',
             }}
           >
-            CV EN <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 9, color: '#8a8a8a' }}>PDF ↗</span>
+            CV EN <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 12, color: '#8a8a8a' }}>PDF ↗</span>
           </a>
           <a
             href="/brand_assets/Emilio_Guadarrama_Electronica_Semiconductores_CV_ES.pdf"
@@ -750,7 +760,7 @@ export default function Navbar() {
               borderRadius: 'var(--radius-sm)',
             }}
           >
-            CV ES <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 9, color: '#8a8a8a' }}>PDF ↗</span>
+            CV ES <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 12, color: '#8a8a8a' }}>PDF ↗</span>
           </a>
         </div>
       </MobileMenu>
@@ -792,7 +802,7 @@ function MobileAccordion({ id, label, open, onToggle, children }) {
       <div id={id}>
         <AnimatePresence initial={false}>
           {open && (
-            <motion.div
+            <m.div
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
@@ -802,7 +812,7 @@ function MobileAccordion({ id, label, open, onToggle, children }) {
               <div style={{ paddingTop: 4, paddingBottom: 4, borderBottom: '1px solid #1a1a1a' }}>
                 {children}
               </div>
-            </motion.div>
+            </m.div>
           )}
         </AnimatePresence>
       </div>

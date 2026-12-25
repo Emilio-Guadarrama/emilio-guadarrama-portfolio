@@ -2,7 +2,8 @@
 import { useState, useRef } from 'react'
 import { flushSync } from 'react-dom'
 import { useTranslation } from 'react-i18next'
-import { motion, AnimatePresence } from 'framer-motion'
+import { AnimatePresence } from 'framer-motion'
+import * as m from 'framer-motion/m'
 import { Mail, MapPin } from 'lucide-react'
 import { GitHubIcon, LinkedInIcon } from './icons'
 import { Reveal } from './Reveal'
@@ -42,7 +43,7 @@ const contactInfo = [
 /* ── Blinking cursor ───────────────────────────────────────────────── */
 function Cursor() {
   return (
-    <motion.span
+    <m.span
       animate={{ opacity: [1, 0, 1] }}
       transition={{ duration: 1, repeat: Infinity, ease: 'steps(1)' }}
       style={{
@@ -175,7 +176,7 @@ export default function ContactForm() {
                 ))}
                 <span style={{
                   fontFamily: "'JetBrains Mono', monospace",
-                  fontSize: 10, color: '#8a8a8a',
+                  fontSize: 12, color: '#8a8a8a',
                   letterSpacing: '0.1em', marginLeft: 8,
                 }}>
                   {t('contact.terminal.title')}
@@ -191,7 +192,7 @@ export default function ContactForm() {
               <AnimatePresence mode="wait">
                 {status === 'sent' ? (
                   /* ── Success state */
-                  <motion.div
+                  <m.div
                     key="success"
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
@@ -217,7 +218,7 @@ export default function ContactForm() {
                           background: 'none', border: '1px solid #242424',
                           padding: '6px 14px',
                           fontFamily: "'JetBrains Mono', monospace",
-                          fontSize: 11, color: '#8a8a8a', cursor: 'pointer',
+                          fontSize: 12, color: '#8a8a8a', cursor: 'pointer',
                           letterSpacing: '0.08em',
                           transition: 'color 0.15s ease, border-color 0.15s ease',
                           borderRadius: 'var(--radius-sm)',
@@ -228,10 +229,10 @@ export default function ContactForm() {
                         {t('contact.terminal.newMessage')}
                       </button>
                     </div>
-                  </motion.div>
+                  </m.div>
                 ) : (
                   /* ── Form */
-                  <motion.form
+                  <m.form
                     key="form"
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
@@ -260,7 +261,7 @@ export default function ContactForm() {
                           {/* Prompt label */}
                           <label htmlFor={`contact-${field.key}`} style={{
                             fontFamily: "'JetBrains Mono', monospace",
-                            fontSize: 11,
+                            fontSize: 12,
                             color: isFocused || hasVal ? '#d8d8d8' : '#8a8a8a',
                             letterSpacing: '0.06em',
                             marginBottom: 6,
@@ -340,7 +341,7 @@ export default function ContactForm() {
                       {status === 'error' && (
                         <div style={{
                           fontFamily: "'JetBrains Mono', monospace",
-                          fontSize: 11, color: '#c8c8c8', marginBottom: 12,
+                          fontSize: 12, color: '#c8c8c8', marginBottom: 12,
                           letterSpacing: '0.04em',
                         }}>
                           {t('contact.terminal.failed')}
@@ -348,7 +349,7 @@ export default function ContactForm() {
                       )}
                       <SubmitButton sending={status === 'sending'} />
                     </div>
-                  </motion.form>
+                  </m.form>
                 )}
               </AnimatePresence>
             </div>
@@ -445,12 +446,12 @@ function SubmitButton({ sending }) {
     >
       {sending ? (
         <>
-          <motion.span
+          <m.span
             animate={{ opacity: [1, 0.3, 1] }}
             transition={{ duration: 1, repeat: Infinity }}
           >
             ›_
-          </motion.span>
+          </m.span>
           {t('contact.terminal.sending')}
         </>
       ) : (
