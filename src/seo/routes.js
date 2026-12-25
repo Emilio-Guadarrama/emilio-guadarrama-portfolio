@@ -18,3 +18,27 @@ export const ROUTES = [
   { path: '/volunteering/techo',    key: 'techo', image: '/og/techo.jpg' },
   { path: '/volunteering/fifa-wc',  key: 'fifawc', image: '/og/fifa-wc.jpg' },
 ]
+
+// English pages live at the addresses above and Spanish ones under /es. The address
+// alone decides the language of a page.
+export const LANGS = ['en', 'es']
+export const LOCALES = { en: 'en_US', es: 'es_MX' }
+
+// The address of a page in one language: ('es', '/#contact') gives /es#contact
+export function pathIn(lang, path) {
+  if (lang !== 'es') return path
+  return `/es${/^\/(?=$|[#?])/.test(path) ? path.slice(1) : path}`
+}
+
+// The reverse: '/es/projects/ignis' gives { lang: 'es', path: '/projects/ignis' }
+export function splitPath(pathname) {
+  const spanish = /^\/es(?=\/|$)/.test(pathname)
+  return spanish ? { lang: 'es', path: pathname.slice(3) || '/' } : { lang: 'en', path: pathname }
+}
+
+// Tells search engines which addresses hold the same page: one per language, and
+// English for everyone else
+export const alternates = (path) => [
+  ...LANGS.map((lang) => ({ hreflang: lang, href: SITE_URL + pathIn(lang, path) })),
+  { hreflang: 'x-default', href: SITE_URL + path },
+]
