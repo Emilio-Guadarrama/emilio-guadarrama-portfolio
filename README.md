@@ -85,7 +85,7 @@ This repository holds the code for the portfolio website. It is separate from my
 | Routing | React Router |
 | Styling | Plain CSS (`src/index.css`) and inline styles, with Autoprefixer |
 | Animation | Framer Motion |
-| Internationalization | i18next + react-i18next (EN/ES, language stored in `localStorage`) |
+| Internationalization | i18next + react-i18next (EN/ES, Spanish pages under `/es`) |
 | Icons | lucide-react |
 | Hosting | Vercel, auto-deployed from GitHub |
 
@@ -125,7 +125,7 @@ The visual identity is deliberately plain: a flat near-black background (`#07070
 
 ## Languages
 
-Every page has English and Spanish versions. The language toggle sits in the navbar and remembers the choice. Technical terms (ESP32-S3, LoRa, MOSFET, UART) and competition names (LASC, ENMICE, FIRST) stay in English in both languages.
+Every page has English and Spanish versions. English pages keep the short addresses (`/projects/ignis`) and Spanish ones live under `/es` (`/es/projects/ignis`), each with its own HTML file, title, description and `hreflang` links. The language toggle in the navbar opens the same page in the other language and remembers the choice. Technical terms (ESP32-S3, LoRa, MOSFET, UART) and competition names (LASC, ENMICE, FIRST) stay in English in both languages.
 
 ## Deployment
 

@@ -1,11 +1,12 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import { useLocation, useNavigationType } from 'react-router-dom'
 import { focusTarget } from '../utils/focusTarget'
+import { splitPath } from '../seo/routes'
 
 /* ── Scroll on navigation ─────────────────────────────────────────────
  * New page → start at the top. Back and Forward → where the visitor left that
  * page. URL with a hash (/#projects) → scroll to
- * that section once it has rendered. After a route change or a section jump,
+ * that section once it has rendered. Same page in the other language → stay put. After a route change or a section jump,
  * keyboard focus moves to the new content so it does not stay behind in the
  * navigation.
  * ─────────────────────────────────────────────────────────────────── */
@@ -32,7 +33,13 @@ export default function ScrollManager() {
     const entry = `${key} ${pathname}`
     // Links inside a page also count as "back"; only another page is a real one
     const otherPage = shown.current?.pathname !== pathname
+    const onlyLanguage = otherPage && !back &&
+      splitPath(shown.current?.pathname ?? '').path === splitPath(pathname).path
     shown.current = { entry, pathname }
+    if (onlyLanguage) {
+      positions.current.set(entry, window.scrollY)
+      return
+    }
     const saved = positions.current.get(entry)
     if (!initial && back && otherPage && saved !== undefined) {
       const restore = () => window.scrollTo({ top: saved, left: 0, behavior: 'instant' })

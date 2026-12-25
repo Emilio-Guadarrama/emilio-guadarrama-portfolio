@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { usePageTitle } from '../hooks/usePageTitle'
-import { Link } from 'react-router-dom'
+import Link from '../components/Link'
 import { AnimatePresence } from 'framer-motion'
 import * as m from 'framer-motion/m'
 import { Reveal, Stagger } from '../components/Reveal'

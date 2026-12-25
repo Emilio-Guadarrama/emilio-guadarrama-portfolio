@@ -4,15 +4,16 @@ import { prerenderToNodeStream } from 'react-dom/static'
 import { text } from 'node:stream/consumers'
 import { StaticRouter } from 'react-router-dom'
 import { setLanguage } from './i18n/index.js'
+import { splitPath } from './seo/routes.js'
 import Root from './Root.jsx'
 
 // Waits for the page's own file (pages are lazy), unlike renderToString
-export async function renderPage(path, lang) {
-  await setLanguage(lang)
+export async function renderPage(address) {
+  await setLanguage(splitPath(address).lang)
   const errors = []
   const { prelude } = await prerenderToNodeStream(
     <StrictMode>
-      <StaticRouter location={path}>
+      <StaticRouter location={address}>
         <Root />
       </StaticRouter>
     </StrictMode>,

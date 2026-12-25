@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
@@ -20,10 +20,17 @@ const Radar     = lazy(() => import('./pages/Radar'))
 const TECHO     = lazy(() => import('./pages/TECHO'))
 const FIFAWC    = lazy(() => import('./pages/FIFAWC'))
 const NotFound  = lazy(() => import('./pages/NotFound'))
+import { setLanguage } from './i18n'
+import { pathIn, splitPath } from './seo/routes'
 import './App.css'
 
 export default function App() {
-  const { pathname } = useLocation()
+  const location = useLocation()
+  const { lang, path } = splitPath(location.pathname)
+
+  // Back and Forward can lead to a page in the other language. If its texts do not
+  // download, the page stays in the language it is in.
+  useEffect(() => { setLanguage(lang).catch(() => {}) }, [lang])
 
   return (
     <>
@@ -37,12 +44,14 @@ export default function App() {
         <Navbar />
         <main id="main-content" tabIndex={-1} style={{ flex: 1 }}>
           {/* Keyed by path so a failed page clears when the visitor goes elsewhere */}
-          <RouteErrorBoundary key={pathname}>
+          <RouteErrorBoundary key={path}>
           <Suspense fallback={<PageLoading />}>
-          <Routes>
+          {/* Both languages use the same routes, so changing language only changes the
+              texts: the page stays mounted and the visitor stays where they were */}
+          <Routes location={{ ...location, pathname: path }}>
             <Route path="/"                    element={<Home />} />
             <Route path="/projects/ignis"      element={<IGNIS />} />
-            <Route path="/projects/fc-2026"    element={<Navigate to="/projects/ignis" replace />} />
+            <Route path="/projects/fc-2026"    element={<Navigate to={pathIn(lang, '/projects/ignis')} replace />} />
             <Route path="/projects/magnis"     element={<MAGNIS />} />
             <Route path="/projects/satellite"  element={<Satellite />} />
             <Route path="/projects/ignitia"    element={<Ignitia />} />

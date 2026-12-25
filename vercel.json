@@ -6,6 +6,11 @@
       "permanent": false
     },
     {
+      "source": "/es/index.html",
+      "destination": "/es",
+      "permanent": false
+    },
+    {
       "source": "/in",
       "destination": "https://www.linkedin.com/in/emilioguadarrama/",
       "permanent": false

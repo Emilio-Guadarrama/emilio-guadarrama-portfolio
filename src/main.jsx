@@ -3,7 +3,8 @@ import { createRoot, hydrateRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import { Analytics } from '@vercel/analytics/react'
 import { SpeedInsights } from '@vercel/speed-insights/react'
-import i18n, { setLanguage, storedLanguage } from './i18n/index.js'
+import i18n, { setLanguage } from './i18n/index.js'
+import { splitPath } from './seo/routes.js'
 import './index.css'
 import Root from './Root.jsx'
 
@@ -24,8 +25,9 @@ const app = (
 )
 
 // If the Spanish texts cannot be downloaded, the page starts in English
-if (storedLanguage() !== i18n.language) {
-  await setLanguage(storedLanguage()).catch(() => { document.documentElement.lang = i18n.language })
+const { lang } = splitPath(window.location.pathname)
+if (lang !== i18n.language) {
+  await setLanguage(lang).catch(() => { document.documentElement.lang = i18n.language })
 }
 
 // The build writes each page into its HTML (scripts/prerender-routes.mjs) and marks

@@ -1,12 +1,13 @@
 import { Component } from 'react'
 import { useTranslation } from 'react-i18next'
 import { usePageTitle } from '../hooks/usePageTitle'
+import { pathIn } from '../seo/routes'
 
 // Shown when a page fails to load or render. The usual cause is a page file
 // that no longer exists because the site was updated while the tab was open,
 // so reloading is the fix.
 function RouteError() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   usePageTitle(t('titles.error'))
 
   return (
@@ -28,7 +29,7 @@ function RouteError() {
             {t('routeError.reload')}
           </button>
           {/* A plain link on purpose: a full page load gets a fresh copy of the site */}
-          <a href="/" className="ext-link">{t('notFound.home')}</a>
+          <a href={pathIn(i18n.language, '/')} className="ext-link">{t('notFound.home')}</a>
         </div>
       </div>
     </section>

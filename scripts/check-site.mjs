@@ -3,10 +3,11 @@
 // `npm run check -- contact`. GitHub runs them all on every pull request
 // (.github/workflows/check.yml).
 //
-// Files:   status codes, redirects, 404s, links, page metadata, sitemap, EN/ES texts
+// Files:   status codes, redirects, 404s, links, page metadata, the links between the
+//          EN and ES versions, sitemap, EN/ES texts
 // Browser: every page in EN and ES at phone and desktop width (script errors, missing
 //          files, broken images, sideways scroll), the 404 page, the language button,
-//          the Back button and the contact form
+//          links staying in one language, the Back button and the contact form
 //
 // Nothing leaves this computer: outside requests get an empty answer, and the
 // contact form talks to a fake endpoint, so no message is ever sent.
@@ -17,7 +18,7 @@ import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs'
 import { dirname, extname, join, normalize, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import puppeteer from 'puppeteer'
-import { ROUTES, SITE_URL } from '../src/seo/routes.js'
+import { LANGS, LOCALES, ROUTES, SITE_URL, alternates, pathIn, splitPath } from '../src/seo/routes.js'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const dist = join(root, 'dist')
@@ -25,7 +26,8 @@ const json = (file) => JSON.parse(readFileSync(join(root, file), 'utf-8'))
 const vercel = json('vercel.json')
 const texts = { en: json('src/i18n/en.json'), es: json('src/i18n/es.json') }
 
-const LANGS = ['en', 'es']
+// Every page in every language, at its own address
+const PAGES = LANGS.flatMap((lang) => ROUTES.map((route) => ({ ...route, lang, page: route.path, path: pathIn(lang, route.path) })))
 const WIDTHS = [375, 1440]
 const AT_ONCE = 3
 const FORM_HOST = 'formspree.io'
@@ -121,7 +123,7 @@ function flatten(value, prefix = '') {
 async function fileChecks() {
   await check('every page answers 200, with and without a final slash', async () => {
     const problems = []
-    for (const { path } of ROUTES) {
+    for (const { path } of PAGES) {
       for (const address of path === '/' ? ['/'] : [path, `${path}/`]) {
         const code = await status(address)
         if (code !== 200) problems.push(`${address} answers ${code}`)
@@ -133,7 +135,7 @@ async function fileChecks() {
   await check('unknown addresses answer 404', async () => {
     const problems = []
     if (vercel.rewrites?.some((r) => /\*|:/.test(r.source))) problems.push('vercel.json has a catch-all rewrite, which hides 404s')
-    for (const address of ['/nope', '/projects/nope', '/photos/nope.jpg', '/assets/nope.js', '/.env']) {
+    for (const address of ['/nope', '/projects/nope', '/es/nope', '/es/projects/nope', '/photos/nope.jpg', '/assets/nope.js', '/.env']) {
       const code = await status(address)
       if (code !== 404) problems.push(`${address} answers ${code}`)
     }
@@ -151,13 +153,13 @@ async function fileChecks() {
       return ids.get(path)
     }
     const problems = []
-    for (const { path } of [...ROUTES, { path: '/404' }]) {
+    for (const { path } of [...PAGES, { path: '/404' }]) {
       for (const address of localAddresses(htmlOf(path))) {
         const [target, hash] = address.split('#')
         const pathname = target.split('?')[0].replace(/(.)\/$/, '$1') || path
         const redirected = vercel.redirects.some((r) => r.source === pathname)
         if (!redirected && pathname !== '/404' && !fileFor(pathname)) problems.push(`${path} points to ${address}, which does not exist`)
-        else if (hash && ROUTES.some((r) => r.path === pathname) && !idsOf(pathname).has(hash)) {
+        else if (hash && PAGES.some((r) => r.path === pathname) && !idsOf(pathname).has(hash)) {
           problems.push(`${path} points to ${address}, but that page has no section "${hash}"`)
         }
       }
@@ -168,14 +170,17 @@ async function fileChecks() {
   await check('each page has its own title, description, address and share image', () => {
     const problems = []
     const seen = new Map()
-    for (const { path, image } of ROUTES) {
+    for (const { path, image, key, lang } of PAGES) {
       const html = htmlOf(path)
       const read = (pattern) => html.match(pattern)?.[1] ?? ''
       const title = read(/<title>([^<]*)<\/title>/)
       const description = read(/<meta name="description" content="([^"]*)"/)
       if (!title || !description) problems.push(`${path} has no title or description`)
-      if (seen.has(title)) problems.push(`${path} has the same title as ${seen.get(title)}`)
-      seen.set(title, path)
+      if (decode(title) !== texts[lang].titles[key] || decode(description) !== texts[lang].seo[key]) problems.push(`${path} has a title or description that is not its ${lang.toUpperCase()} one`)
+      // A project's name can be the same in both languages
+      if (seen.has(lang + title)) problems.push(`${path} has the same title as ${seen.get(lang + title)}`)
+      seen.set(lang + title, path)
+      if (read(/<meta property="og:url" content="([^"]*)"/) !== SITE_URL + path) problems.push(`${path} is shared with the wrong address`)
       if (read(/<link rel="canonical" href="([^"]*)"/) !== SITE_URL + path) problems.push(`${path} has the wrong canonical address`)
       if (/<meta name="robots" content="noindex"/.test(html)) problems.push(`${path} is hidden from search engines`)
       if (!fileFor(image)) problems.push(`${path} uses the share image ${image}, which does not exist`)
@@ -184,9 +189,45 @@ async function fileChecks() {
     return problems
   })
 
+  await check('each page says its language and points to its other version', () => {
+    const problems = []
+    for (const { path, page, lang } of PAGES) {
+      const html = htmlOf(path)
+      if (!html.includes(`<html lang="${lang}">`)) problems.push(`${path} does not say it is in ${lang.toUpperCase()}`)
+      if (!html.includes(`<div id="root" data-prerendered="${lang}">`)) problems.push(`${path} was not rendered in ${lang.toUpperCase()}`)
+      if (!html.includes(`<meta property="og:locale" content="${LOCALES[lang]}"`)) problems.push(`${path} has the wrong og:locale`)
+      const links = [...html.matchAll(/<link rel="alternate" hreflang="([^"]*)" href="([^"]*)"/g)].map((m) => `${m[1]} ${m[2]}`)
+      const wanted = alternates(page).map(({ hreflang, href }) => `${hreflang} ${href}`)
+      if (links.join() !== wanted.join()) problems.push(`${path} has the hreflang links ${links.join(', ') || '(none)'}`)
+    }
+    if (/hreflang=/.test(htmlOf('/404').split('</head>')[0])) problems.push('404.html claims to have versions in other languages')
+    return problems
+  })
+
+  await check('links stay in the language of the page', () => {
+    const problems = []
+    for (const { path, page, lang } of PAGES) {
+      const links = [...htmlOf(path).split('</head>')[1].matchAll(/<a\s[^>]*>/gi)].map((m) => m[0])
+      const other = pathIn(lang === 'es' ? 'en' : 'es', page)
+      let switches = 0
+      for (const link of links) {
+        const href = decode(link.match(/\shref="([^"]*)"/)?.[1] ?? '')
+        if (/\shreflang=/i.test(link)) {
+          switches++
+          if (href !== other) problems.push(`${path}: the language button leads to ${href} instead of ${other}`)
+          continue
+        }
+        const target = splitPath(href.split('#')[0])
+        if (ROUTES.some((r) => r.path === target.path) && target.lang !== lang) problems.push(`${path} links to ${href}`)
+      }
+      if (!switches) problems.push(`${path} has no language button`)
+    }
+    return problems
+  })
+
   await check('the profile data for search engines is valid', () => {
     const problems = []
-    for (const { path } of ROUTES) {
+    for (const { path, page } of PAGES) {
       const data = htmlOf(path).match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1]
       if (!data) { problems.push(`${path} has no profile data`); continue }
       const entries = JSON.parse(data)['@graph']
@@ -195,16 +236,23 @@ async function fileChecks() {
       if (!person || !find('WebSite')) { problems.push(`${path} is missing the person or the site name`); continue }
       if (!fileFor(person.image.replace(SITE_URL, ''))) problems.push(`${path} uses the photo ${person.image}, which does not exist`)
       const profile = find('ProfilePage')
-      if (Boolean(profile) !== (path === '/')) problems.push(`${path} ${profile ? 'claims to be' : 'is not marked as'} the profile page`)
+      if (Boolean(profile) !== (page === '/')) problems.push(`${path} ${profile ? 'claims to be' : 'is not marked as'} the profile page`)
+      if (profile && profile.url !== SITE_URL + path) problems.push(`${path} gives the profile the address ${profile.url}`)
       if (profile && profile.mainEntity['@id'] !== person['@id']) problems.push(`${path} does not link the profile to the person`)
     }
     return problems
   })
 
-  await check('sitemap.xml lists every page', () => {
-    const listed = [...readFileSync(join(dist, 'sitemap.xml'), 'utf-8').matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((m) => m[1])
-    const wanted = ROUTES.map(({ path }) => SITE_URL + path)
+  await check('sitemap.xml lists every page with its other version', () => {
+    const entries = readFileSync(join(dist, 'sitemap.xml'), 'utf-8').split('<url>').slice(1)
+      .map((entry) => ({ url: entry.match(/<loc>\s*([^<\s]+)\s*<\/loc>/)?.[1], links: [...entry.matchAll(/hreflang="([^"]*)" href="([^"]*)"/g)].map((m) => `${m[1]} ${m[2]}`) }))
+    const listed = entries.map(({ url }) => url)
+    const wanted = PAGES.map(({ path }) => SITE_URL + path)
     return [
+      ...PAGES.filter(({ path, page }) => {
+        const entry = entries.find(({ url }) => url === SITE_URL + path)
+        return entry && entry.links.join() !== alternates(page).map(({ hreflang, href }) => `${hreflang} ${href}`).join()
+      }).map(({ path }) => `wrong hreflang links: ${path}`),
       ...wanted.filter((url) => !listed.includes(url)).map((url) => `missing: ${url}`),
       ...listed.filter((url) => !wanted.includes(url)).map((url) => `not a page: ${url}`),
     ]
@@ -224,7 +272,8 @@ async function fileChecks() {
 }
 
 /* ── Browser ─────────────────────────────────────────────────────── */
-// Opens a page in a clean profile and collects everything that goes wrong in it.
+// Opens a page (its Spanish address when `lang` is es) in a clean profile and collects
+// everything that goes wrong in it. `stored` is the language chosen on an earlier visit.
 // `form` answers the contact form's requests. On a busy computer Chrome can stall
 // while opening a page, so a page that does not load in time gets a second try.
 async function visit(...args) {
@@ -237,7 +286,7 @@ async function visit(...args) {
   }
 }
 
-async function visitOnce(browser, path, { lang, width, form }, run) {
+async function visitOnce(browser, path, { lang, width, form, stored }, run) {
   const context = await browser.createBrowserContext()
   try {
     const page = await context.newPage()
@@ -261,11 +310,13 @@ async function visitOnce(browser, path, { lang, width, form }, run) {
       else if (url.protocol.startsWith('http')) request.respond({ status: 200, contentType: request.resourceType() === 'stylesheet' ? 'text/css' : 'text/javascript', body: '' })
       else request.continue()
     })
-    await page.evaluateOnNewDocument((value) => {
-      if (!localStorage.getItem('lang')) localStorage.setItem('lang', value)
-    }, lang)
+    if (stored) {
+      await page.evaluateOnNewDocument((value) => {
+        if (!localStorage.getItem('lang')) localStorage.setItem('lang', value)
+      }, stored)
+    }
     await page.setViewport({ width, height: width < 768 ? 740 : 900 })
-    await page.goto(base + path, { waitUntil: 'load', timeout: 20000 }).catch((error) => {
+    await page.goto(base + pathIn(lang, path), { waitUntil: 'load', timeout: 20000 }).catch((error) => {
       throw Object.assign(error, { didNotLoad: error.name === 'TimeoutError' })
     })
     await page.waitForSelector('#main-content h1', { timeout: 10000 })
@@ -316,22 +367,76 @@ async function look(page, problems, { lang, width }) {
 
 const pageJobs = (browser) => [...ROUTES.map(({ path }) => path), '/nope'].flatMap((path) =>
   LANGS.flatMap((lang) => WIDTHS.map((width) => () =>
-    check(`${path} in ${lang.toUpperCase()} at ${width}px`, () =>
+    check(`${pathIn(lang, path)} in ${lang.toUpperCase()} at ${width}px`, () =>
       visit(browser, path, { lang, width }, (page, problems) => look(page, problems, { lang, width }))))))
 
+const clickLanguage = (page, lang) => page.locator(`header a[aria-label="${texts[lang].nav.switchLang}"]`).click()
+
+// Waits until the page at `path` shows `text` and says it is in `lang`
+const shown = (page, lang, path, text) => page.waitForFunction(
+  (wanted, code, address) => document.body.innerText.toLowerCase().includes(wanted.toLowerCase()) &&
+    document.documentElement.lang === code && location.pathname === address,
+  { timeout: 5000 }, text, lang, path)
+  .catch(async () => { throw new Error(`${path} did not show in ${lang.toUpperCase()}; the browser is at ${await page.evaluate(() => `${location.pathname}, in ${document.documentElement.lang}`)}`) })
+
 const otherJobs = (browser) => [
-  () => check('the language button switches the page and is remembered', () =>
-    visit(browser, '/', { lang: 'en', width: 1440 }, async (page) => {
-      const headline = (lang) => page.waitForFunction(
-        (text, code) => document.body.innerText.includes(text) && document.documentElement.lang === code,
-        { timeout: 5000 }, texts[lang].hero.headline, lang)
-        .catch(() => { throw new Error(`the page did not show in ${lang.toUpperCase()}`) })
-      await headline('en')
-      await page.locator(`button[aria-label="${texts.en.nav.switchLang}"]`).click()
-      await headline('es')
+  () => check('the language button opens the same page in the other language', () =>
+    visit(browser, '/projects/magnis', { lang: 'en', width: 1440 }, async (page) => {
+      await page.evaluate(() => window.scrollTo({ top: 600, behavior: 'instant' }))
+      await clickLanguage(page, 'en')
+      await shown(page, 'es', '/es/projects/magnis', texts.es.magnis.hero.back)
+      expect(await page.evaluate(() => window.scrollY) === 600, 'the page moved')
+      expect(await page.evaluate(() => localStorage.getItem('lang')) === 'es', 'the choice was not stored')
+      const head = await page.evaluate(() => ({
+        title: document.title,
+        canonical: document.querySelector('link[rel="canonical"]').href,
+        locale: document.querySelector('meta[property="og:locale"]').content,
+        links: document.head.querySelectorAll('link[hreflang]').length,
+      }))
+      expect(head.title === texts.es.titles.magnis, `the title is "${head.title}"`)
+      expect(head.canonical === `${SITE_URL}/es/projects/magnis`, `the canonical address is ${head.canonical}`)
+      expect(head.locale === LOCALES.es && head.links === 3, 'og:locale or the hreflang links are wrong')
       await page.reload({ waitUntil: 'load' })
-      await headline('es')
+      await shown(page, 'es', '/es/projects/magnis', texts.es.magnis.hero.back)
+      await clickLanguage(page, 'es')
+      await shown(page, 'en', '/projects/magnis', texts.en.magnis.hero.back)
+      expect(await page.evaluate(() => localStorage.getItem('lang')) === 'en', 'English was not stored')
     })),
+
+  () => check('links in Spanish lead to Spanish pages and sections', () =>
+    visit(browser, '/projects/magnis', { lang: 'es', width: 1440 }, async (page) => {
+      await page.locator('a.back-link').click()
+      await shown(page, 'es', '/es', texts.es.hero.headline)
+      await page.waitForFunction(() => location.hash === '#more-projects' && window.scrollY > 300, { timeout: 5000 })
+        .catch(() => { throw new Error('the section in the link was not reached') })
+      await page.locator('a.entry[href="/es/projects/radar"]').click()
+      await shown(page, 'es', '/es/projects/radar', texts.es.radar.hero.back)
+      // From a project page the menu goes to a section of the home page
+      await page.evaluate((label) => [...document.querySelectorAll('header button')].find((b) => b.textContent.trim() === label).click(), texts.es.nav.about)
+      await page.waitForFunction(() => location.pathname === '/es' && location.hash === '#about', { timeout: 5000 })
+        .catch(() => { throw new Error('the menu did not go to a section of /es') })
+    })),
+
+  () => check('Back and Forward cross from one language to the other', () =>
+    visit(browser, '/', { lang: 'en', width: 1440 }, async (page) => {
+      await page.locator('a.entry[href="/projects/magnis"]').click()
+      await shown(page, 'en', '/projects/magnis', texts.en.magnis.hero.back)
+      await clickLanguage(page, 'en')
+      await shown(page, 'es', '/es/projects/magnis', texts.es.magnis.hero.back)
+      await page.goBack()
+      await shown(page, 'en', '/', texts.en.hero.headline)
+      await page.goForward()
+      await shown(page, 'es', '/es/projects/magnis', texts.es.magnis.hero.back)
+      // After a reload the Spanish texts are not in memory when Back asks for them
+      await page.goBack()
+      await page.reload({ waitUntil: 'load' })
+      await page.goForward()
+      await shown(page, 'es', '/es/projects/magnis', texts.es.magnis.hero.back)
+    })),
+
+  () => check('a Spanish address is in Spanish even after choosing English', () =>
+    visit(browser, '/projects/magnis', { lang: 'es', stored: 'en', width: 1440 }, (page) =>
+      shown(page, 'es', '/es/projects/magnis', texts.es.magnis.hero.back))),
 
   () => check('Back returns to where the visitor was', () =>
     visit(browser, '/', { lang: 'en', width: 1440 }, async (page) => {

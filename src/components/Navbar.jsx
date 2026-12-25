@@ -1,12 +1,14 @@
 import { useState, useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
-import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { Link as RouterLink, useLocation, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { AnimatePresence } from 'framer-motion'
 import * as m from 'framer-motion/m'
+import Link from './Link'
 import { focusTarget } from '../utils/focusTarget'
 import { writeStored } from '../utils/storage'
 import { setLanguage } from '../i18n'
+import { pathIn, splitPath } from '../seo/routes'
 import {
   Cpu, Radio, Rocket, Bot, Home, Trophy,
   ChevronDown, SatelliteDish, Radar,
@@ -228,7 +230,8 @@ export default function Navbar() {
   const menuRef      = useRef(null)
   const toggleRef    = useRef(null)
 
-  const isHome = location.pathname === '/'
+  const { path } = splitPath(location.pathname) // the page, whatever its language
+  const isHome = path === '/'
 
   // The home hero has its own Download CV button, so the header one stays
   // hidden while that button is on screen.
@@ -271,9 +274,9 @@ export default function Navbar() {
 
   // Close everything on route change (reset during render, as React recommends
   // for state derived from a changing value, instead of in an effect)
-  const [lastPath, setLastPath] = useState(location.pathname)
-  if (lastPath !== location.pathname) {
-    setLastPath(location.pathname)
+  const [lastPath, setLastPath] = useState(path)
+  if (lastPath !== path) {
+    setLastPath(path)
     setMenuOpen(false)
     setDropOpen(false)
     setVolDropOpen(false)
@@ -281,15 +284,25 @@ export default function Navbar() {
     setMobileVolunteering(false)
   }
 
-  const toggleLang = () => {
-    const next = i18n.language === 'en' ? 'es' : 'en'
-    setLanguage(next).catch(() => {
+  // The language button is a link to this page in the other language. Clicked, it
+  // changes the texts in place; `replace` keeps Back going to the previous page.
+  const nextLang = i18n.language === 'en' ? 'es' : 'en'
+  const otherPage = pathIn(nextLang, path)
+  const switchLang = async (e) => {
+    writeStored('localStorage', 'lang', nextLang)
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return // opens in a new tab
+    e.preventDefault()
+    const target = otherPage + window.location.search + window.location.hash
+    try {
+      await setLanguage(nextLang)
+      navigate(target, { replace: true })
+    } catch {
       // The texts did not download, usually because the site was updated while this
-      // tab was open. A reload gets the new version, in the chosen language.
-      writeStored('localStorage', 'lang', next)
-      window.location.reload()
-    })
+      // tab was open. Loading the page gets the new version.
+      window.location.assign(target)
+    }
   }
+  const langLink = { to: otherPage, hrefLang: nextLang, 'aria-label': t('nav.switchLang'), onClick: switchLang }
 
   const handleNavClick = (sectionId) => {
     if (isHome) {
@@ -297,7 +310,7 @@ export default function Navbar() {
       section?.scrollIntoView({ behavior: scrollBehavior() })
       focusTarget(section)
     } else {
-      navigate('/#' + sectionId)
+      navigate(pathIn(i18n.language, '/#' + sectionId))
     }
     setMenuOpen(false)
   }
@@ -361,7 +374,7 @@ export default function Navbar() {
               if (isHome) {
                 e.preventDefault()
                 window.scrollTo({ top: 0, behavior: scrollBehavior() })
-                if (window.location.hash) window.history.replaceState(null, '', '/')
+                if (window.location.hash) window.history.replaceState(null, '', pathIn(i18n.language, '/'))
               }
             }}
           >
@@ -609,14 +622,14 @@ export default function Navbar() {
               </AnimatePresence>
             </div>
 
-            <button
-              onClick={toggleLang}
-              aria-label={t('nav.switchLang')}
+            <RouterLink
+              {...langLink}
               style={{
                 background: 'none',
                 border: '1px solid #242424',
                 padding: '5px 10px',
                 fontFamily: "'JetBrains Mono', monospace",
+                lineHeight: 'normal',
                 fontSize: 12, fontWeight: 500, letterSpacing: '0.08em',
                 color: '#8a8a8a', cursor: 'pointer',
                 transition: 'border-color 0.15s ease, color 0.15s ease',
@@ -626,7 +639,7 @@ export default function Navbar() {
               onMouseLeave={(e) => { e.currentTarget.style.borderColor = '#242424'; e.currentTarget.style.color = '#8a8a8a' }}
             >
               {i18n.language === 'en' ? 'EN' : 'ES'}
-            </button>
+            </RouterLink>
           </div>
 
           {/* ── Mobile hamburger */}
@@ -719,21 +732,22 @@ export default function Navbar() {
           display: 'flex',
           gap: 12,
         }}>
-          <button
-            onClick={toggleLang}
-            aria-label={t('nav.switchLang')}
+          <RouterLink
+            {...langLink}
             style={{
               background: 'none',
               border: '1px solid #242424',
               padding: '9px 16px',
               fontFamily: "'JetBrains Mono', monospace",
+              lineHeight: 'normal',
+              display: 'flex', alignItems: 'center',
               fontSize: 12, letterSpacing: '0.08em',
               color: '#8a8a8a', cursor: 'pointer',
               borderRadius: 'var(--radius-sm)',
             }}
           >
             {i18n.language === 'en' ? 'EN' : 'ES'}
-          </button>
+          </RouterLink>
           <a
             href="/brand_assets/Emilio_Guadarrama_Electronics_Semiconductor_CV_EN.pdf"
             target="_blank" rel="noopener noreferrer"
