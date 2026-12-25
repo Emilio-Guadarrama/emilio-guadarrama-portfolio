@@ -499,7 +499,8 @@ Originals live in `brand_assets/photos/`. The site serves resized copies from
 
 ## 9. Pending Assets
 
-- [x] Spanish CV with the new degree (the served ES and EN CVs match brand_assets/CV_2027/, updated 23 Dec 2026)
+- [x] Spanish CV with the new degree (the served ES and EN CVs match brand_assets/CV_2027/, updated 25 Dec 2026)
+- [x] ATS CVs: the text lives in `scripts/make-ats-cv.mjs`; run `node scripts/make-ats-cv.mjs` to remake both PDFs
 - [ ] IGNIS v5 render or photo
 - [x] Ignitia Rocket Lab LinkedIn URL (added 14 Dec 2026)
 - [x] FIL talk year: 2026, confirmed by Emilio (the 2025 FIL exhibition entry is kept)
