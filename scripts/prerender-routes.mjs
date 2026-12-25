@@ -19,6 +19,13 @@ const template = readFileSync(join(dist, 'index.html'), 'utf-8')
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
+// Only the home page is the profile page; the rest keep the site and person entries
+const schemaPattern = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/
+const schema = JSON.parse(template.match(schemaPattern)?.[1] ?? 'null')
+if (!schema) throw new Error('Template tag not found: application/ld+json')
+schema['@graph'] = schema['@graph'].filter((entry) => entry['@type'] !== 'ProfilePage')
+const innerSchema = `<script type="application/ld+json">${JSON.stringify(schema)}</script>`
+
 // Each rule replaces exactly one tag of the template; a missing tag fails the build
 const rules = (title, description, url, image) => [
   [/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`],
@@ -32,6 +39,7 @@ const rules = (title, description, url, image) => [
   [/<meta name="twitter:image" content="[^"]*" \/>/, `<meta name="twitter:image" content="${image}" />`],
   [/<meta name="twitter:title" content="[^"]*" \/>/, `<meta name="twitter:title" content="${esc(title)}" />`],
   [/<meta name="twitter:description" content="[^"]*" \/>/, `<meta name="twitter:description" content="${esc(description)}" />`],
+  [schemaPattern, innerSchema],
 ]
 
 process.env.NODE_ENV = 'production'

@@ -33,19 +33,43 @@
     <meta name="twitter:description" content="Electronics and Semiconductor Engineering student at Tec de Monterrey. Lead designer of IGNIS, an open-source rocket flight computer flown at LASC 2026." />
     <meta name="twitter:image" content="https://emilioguadarrama.com/og-image.png" />
 
+    <!-- Tells search engines the site's name and that the home page is Emilio's
+         profile. The other pages get it without the ProfilePage entry
+         (scripts/prerender-routes.mjs). -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Emilio Guadarrama",
-        "url": "https://emilioguadarrama.com/",
-        "image": "https://emilioguadarrama.com/og-image.png",
-        "jobTitle": "Electronics and Semiconductor Engineering student",
-        "description": "Lead designer of IGNIS, an open-source rocket flight computer flown at LASC 2026.",
-        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Tecnológico de Monterrey" },
-        "sameAs": [
-          "https://github.com/Emilio-Guadarrama",
-          "https://www.linkedin.com/in/emilioguadarrama/"
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://emilioguadarrama.com/#website",
+            "name": "Emilio Guadarrama",
+            "alternateName": "emilioguadarrama.com",
+            "url": "https://emilioguadarrama.com/",
+            "publisher": { "@id": "https://emilioguadarrama.com/#person" }
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "https://emilioguadarrama.com/#profile",
+            "url": "https://emilioguadarrama.com/",
+            "name": "Emilio Guadarrama — Electronics and Semiconductor Engineering",
+            "isPartOf": { "@id": "https://emilioguadarrama.com/#website" },
+            "mainEntity": { "@id": "https://emilioguadarrama.com/#person" }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://emilioguadarrama.com/#person",
+            "name": "Emilio Guadarrama",
+            "url": "https://emilioguadarrama.com/",
+            "image": "https://emilioguadarrama.com/photos/hero-studio.jpg",
+            "jobTitle": "Electronics and Semiconductor Engineering student",
+            "description": "Lead designer of IGNIS, an open-source rocket flight computer flown at LASC 2026.",
+            "affiliation": { "@type": "CollegeOrUniversity", "name": "Tecnológico de Monterrey" },
+            "sameAs": [
+              "https://github.com/Emilio-Guadarrama",
+              "https://www.linkedin.com/in/emilioguadarrama/"
+            ]
+          }
         ]
       }
     </script>
