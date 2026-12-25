@@ -8,6 +8,7 @@ import Link from './Link'
 import { focusTarget } from '../utils/focusTarget'
 import { writeStored } from '../utils/storage'
 import { setLanguage } from '../i18n'
+import { CvMenuItems, CvMobileButtons } from './CvMenu'
 import { pathIn, splitPath } from '../seo/routes'
 import {
   Cpu, Radio, Rocket, Bot, Home, Trophy,
@@ -581,7 +582,7 @@ export default function Navbar() {
                       position: 'absolute',
                       top: 'calc(100% + 10px)',
                       right: 0,
-                      width: 180,
+                      width: 240,
                       background: '#0d0d0d',
                       border: '1px solid #242424',
                       zIndex: 200,
@@ -589,36 +590,7 @@ export default function Navbar() {
                       borderRadius: 'var(--radius-md)',
                     }}
                   >
-                    {[
-                      { label: 'English', file: 'Emilio_Guadarrama_Electronics_Semiconductor_CV_EN.pdf' },
-                      { label: 'Español', file: 'Emilio_Guadarrama_Electronica_Semiconductores_CV_ES.pdf' },
-                    ].map(({ label, file }, i) => (
-                      <a
-                        key={file}
-                        href={`/brand_assets/${file}`}
-                        target="_blank" rel="noopener noreferrer"
-                        onClick={() => setCvDropOpen(false)}
-                        style={{
-                          display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-                          padding: '11px 14px',
-                          borderBottom: i === 0 ? '1px solid #1a1a1a' : 'none',
-                          textDecoration: 'none',
-                          fontSize: 13, color: '#c8c8c8',
-                          fontFamily: 'Inter, sans-serif',
-                          transition: 'background 0.1s ease, color 0.1s ease',
-                        }}
-                        onMouseEnter={(e) => { e.currentTarget.style.background = '#141414'; e.currentTarget.style.color = '#f0f0f0' }}
-                        onMouseLeave={(e) => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = '#c8c8c8' }}
-                      >
-                        {label}
-                        <span style={{
-                          fontFamily: "'JetBrains Mono', monospace",
-                          fontSize: 12, color: '#8a8a8a', letterSpacing: '0.06em',
-                        }}>
-                          PDF ↗
-                        </span>
-                      </a>
-                    ))}
+                    <CvMenuItems onPick={() => setCvDropOpen(false)} />
                   </m.div>
                 )}
               </AnimatePresence>
@@ -731,53 +703,25 @@ export default function Navbar() {
         <div style={{
           padding: '16px 24px 32px',
           borderTop: '1px solid #1a1a1a',
-          display: 'flex',
-          gap: 12,
         }}>
-          <RouterLink
-            {...langLink}
-            style={{
-              background: 'none',
-              border: '1px solid #242424',
-              padding: '9px 16px',
-              fontFamily: "'JetBrains Mono', monospace",
-              lineHeight: 'normal',
-              display: 'flex', alignItems: 'center',
-              fontSize: 12, letterSpacing: '0.08em',
-              color: '#8a8a8a', cursor: 'pointer',
-              borderRadius: 'var(--radius-sm)',
-            }}
-          >
-            {i18n.language === 'en' ? 'EN' : 'ES'}
-          </RouterLink>
-          <a
-            href="/brand_assets/Emilio_Guadarrama_Electronics_Semiconductor_CV_EN.pdf"
-            target="_blank" rel="noopener noreferrer"
-            style={{
-              flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6,
-              border: '1px solid #d8d8d8',
-              padding: '9px 12px',
-              fontSize: 13, fontWeight: 500, color: '#d8d8d8',
-              textDecoration: 'none', textAlign: 'center',
-              borderRadius: 'var(--radius-sm)',
-            }}
-          >
-            CV EN <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 12, color: '#8a8a8a' }}>PDF ↗</span>
-          </a>
-          <a
-            href="/brand_assets/Emilio_Guadarrama_Electronica_Semiconductores_CV_ES.pdf"
-            target="_blank" rel="noopener noreferrer"
-            style={{
-              flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6,
-              border: '1px solid #d8d8d8',
-              padding: '9px 12px',
-              fontSize: 13, fontWeight: 500, color: '#d8d8d8',
-              textDecoration: 'none', textAlign: 'center',
-              borderRadius: 'var(--radius-sm)',
-            }}
-          >
-            CV ES <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 12, color: '#8a8a8a' }}>PDF ↗</span>
-          </a>
+          <CvMobileButtons>
+            <RouterLink
+              {...langLink}
+              style={{
+                background: 'none',
+                border: '1px solid #242424',
+                padding: '9px 16px',
+                fontFamily: "'JetBrains Mono', monospace",
+                lineHeight: 'normal',
+                display: 'flex', alignItems: 'center',
+                fontSize: 12, letterSpacing: '0.08em',
+                color: '#8a8a8a', cursor: 'pointer',
+                borderRadius: 'var(--radius-sm)',
+              }}
+            >
+              {i18n.language === 'en' ? 'EN' : 'ES'}
+            </RouterLink>
+          </CvMobileButtons>
         </div>
       </MobileMenu>
     </>

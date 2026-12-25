@@ -8,6 +8,7 @@ import { Reveal, Stagger } from '../components/Reveal'
 import { staggerItem } from '../components/variants'
 import { SectionHeading } from '../components/ui'
 import { GitHubIcon, LinkedInIcon, EmailIcon } from '../components/icons'
+import { CvMenuItems } from '../components/CvMenu'
 import ContactForm from '../components/ContactForm'
 import PhotoStrip from '../components/PhotoStrip'
 import Experience from '../components/Experience'
@@ -484,7 +485,7 @@ function CVDropdown({ label }) {
               position: 'absolute',
               top: 'calc(100% + 8px)',
               left: 0,
-              minWidth: '100%',
+              minWidth: '100%', width: 240,
               background: '#0d0d0d',
               border: '1px solid #242424',
               zIndex: 50,
@@ -492,37 +493,7 @@ function CVDropdown({ label }) {
               borderRadius: 'var(--radius-md)',
             }}
           >
-            {[
-              { label: 'English', file: 'Emilio_Guadarrama_Electronics_Semiconductor_CV_EN.pdf' },
-              { label: 'Español', file: 'Emilio_Guadarrama_Electronica_Semiconductores_CV_ES.pdf' },
-            ].map(({ label: lang, file }, i) => (
-              <a
-                key={file}
-                href={`/brand_assets/${file}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setOpen(false)}
-                style={{
-                  display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-                  padding: '11px 16px',
-                  borderBottom: i === 0 ? '1px solid #1a1a1a' : 'none',
-                  textDecoration: 'none',
-                  fontSize: 13, color: '#c8c8c8',
-                  fontFamily: 'Inter, sans-serif',
-                  transition: 'background 0.1s ease, color 0.1s ease',
-                }}
-                onMouseEnter={(e) => { e.currentTarget.style.background = '#141414'; e.currentTarget.style.color = '#f0f0f0' }}
-                onMouseLeave={(e) => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = '#c8c8c8' }}
-              >
-                {lang}
-                <span style={{
-                  fontFamily: "'JetBrains Mono', monospace",
-                  fontSize: 12, color: '#8a8a8a', letterSpacing: '0.04em',
-                }}>
-                  PDF ↗
-                </span>
-              </a>
-            ))}
+            <CvMenuItems onPick={() => setOpen(false)} />
           </m.div>
         )}
       </AnimatePresence>
