@@ -125,7 +125,7 @@ The visual identity is deliberately plain: a flat near-black background (`#07070
 
 ## Languages
 
-Every page has English and Spanish versions. English pages keep the short addresses (`/projects/ignis`) and Spanish ones live under `/es` (`/es/projects/ignis`), each with its own HTML file, title, description and `hreflang` links. The language toggle in the navbar opens the same page in the other language and remembers the choice. Technical terms (ESP32-S3, LoRa, MOSFET, UART) and competition names (LASC, ENMICE, FIRST) stay in English in both languages.
+Every page has English and Spanish versions. English pages keep the short addresses (`/projects/ignis`) and Spanish ones live under `/es` (`/es/projects/ignis`), each with its own HTML file, title, description and `hreflang` links. The language toggle in the navbar opens the same page in the other language and remembers the choice. A visitor who chose Spanish and later opens an English address moves to its Spanish page. Technical terms (ESP32-S3, LoRa, MOSFET, UART) and competition names (LASC, ENMICE, FIRST) stay in English in both languages.
 
 ## Deployment
 

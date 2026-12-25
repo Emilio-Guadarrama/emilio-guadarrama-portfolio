@@ -418,21 +418,56 @@ const otherJobs = (browser) => [
     })),
 
   () => check('Back and Forward cross from one language to the other', () =>
+    visit(browser, '/', { lang: 'es', width: 1440 }, async (page) => {
+      await page.locator('a.entry[href="/es/projects/magnis"]').click()
+      await shown(page, 'es', '/es/projects/magnis', texts.es.magnis.hero.back)
+      await clickLanguage(page, 'es')
+      await shown(page, 'en', '/projects/magnis', texts.en.magnis.hero.back)
+      await page.goBack()
+      await shown(page, 'es', '/es', texts.es.hero.headline)
+      await page.goForward()
+      await shown(page, 'en', '/projects/magnis', texts.en.magnis.hero.back)
+      // After a reload the Spanish texts are not in memory when Back asks for them
+      await page.reload({ waitUntil: 'load' })
+      await shown(page, 'en', '/projects/magnis', texts.en.magnis.hero.back)
+      await page.goBack()
+      await shown(page, 'es', '/es', texts.es.hero.headline)
+    })),
+
+  () => check('Back stays in Spanish after choosing it', () =>
     visit(browser, '/', { lang: 'en', width: 1440 }, async (page) => {
-      await page.locator('a.entry[href="/projects/magnis"]').click()
+      const card = 'a.entry[href="/projects/magnis"]'
+      await page.$eval(card, (el) => el.scrollIntoView({ behavior: 'instant', block: 'center' }))
+      const before = await page.evaluate(() => window.scrollY)
+      await page.locator(card).click()
       await shown(page, 'en', '/projects/magnis', texts.en.magnis.hero.back)
       await clickLanguage(page, 'en')
       await shown(page, 'es', '/es/projects/magnis', texts.es.magnis.hero.back)
       await page.goBack()
-      await shown(page, 'en', '/', texts.en.hero.headline)
-      await page.goForward()
-      await shown(page, 'es', '/es/projects/magnis', texts.es.magnis.hero.back)
-      // After a reload the Spanish texts are not in memory when Back asks for them
-      await page.goBack()
-      await page.reload({ waitUntil: 'load' })
-      await page.goForward()
-      await shown(page, 'es', '/es/projects/magnis', texts.es.magnis.hero.back)
+      await shown(page, 'es', '/es', texts.es.hero.headline)
+      const after = await page.evaluate(() => window.scrollY)
+      expect(Math.abs(after - before) < 5, `the home page did not return to the same place (${after} instead of ${before})`)
     })),
+
+  ...[['/projects/magnis?a=1#top', '/es/projects/magnis', (t) => t.magnis.hero.back], ['/', '/es', (t) => t.hero.headline], ['/nope', '/es/nope', (t) => t.notFound.title]]
+    .map(([from, to, text]) => () => check(`someone who chose Spanish moves from ${from} to ${to}`, () =>
+      visit(browser, '/volunteering/techo', { lang: 'es', stored: 'es', width: 1440 }, async (page) => {
+        const entries = await page.evaluate(() => history.length)
+        await page.goto(base + from, { waitUntil: 'load' })
+        await shown(page, 'es', to, text(texts.es))
+        const now = await page.evaluate(() => ({ rest: location.search + location.hash, entries: history.length }))
+        expect(now.rest === from.replace(/^[^?#]*/, ''), `the end of the address became "${now.rest}"`)
+        expect(now.entries === entries + 1, 'the English address stayed in the history, so Back would bounce')
+        await page.goBack()
+        expect(new URL(page.url()).pathname === '/es/volunteering/techo', `Back went to ${page.url()}`)
+        // Choosing English again, the English addresses stay in English
+        await page.goForward()
+        await shown(page, 'es', to, text(texts.es))
+        await clickLanguage(page, 'es')
+        await shown(page, 'en', from.split('?')[0], text(texts.en))
+        await page.reload({ waitUntil: 'load' })
+        await shown(page, 'en', from.split('?')[0], text(texts.en))
+      }))),
 
   () => check('a Spanish address is in Spanish even after choosing English', () =>
     visit(browser, '/projects/magnis', { lang: 'es', stored: 'en', width: 1440 }, (page) =>

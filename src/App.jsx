@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect } from 'react'
-import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
+import { Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import BootScreen from './components/BootScreen'
@@ -22,15 +22,27 @@ const FIFAWC    = lazy(() => import('./pages/FIFAWC'))
 const NotFound  = lazy(() => import('./pages/NotFound'))
 import { setLanguage } from './i18n'
 import { pathIn, splitPath } from './seo/routes'
+import { readStored } from './utils/storage'
 import './App.css'
 
 export default function App() {
   const location = useLocation()
   const { lang, path } = splitPath(location.pathname)
 
-  // Back and Forward can lead to a page in the other language. If its texts do not
-  // download, the page stays in the language it is in.
-  useEffect(() => { setLanguage(lang).catch(() => {}) }, [lang])
+  const navigate = useNavigate()
+
+  // Back and Forward can lead to a page in the other language. A visitor who chose
+  // Spanish gets the Spanish one, like when opening an English address (the script in
+  // scripts/prerender-routes.mjs). If the texts do not download, the page stays in the
+  // language it is in.
+  useEffect(() => {
+    if (lang === 'en' && readStored('localStorage', 'lang') === 'es') {
+      const { pathname, search, hash } = window.location
+      navigate(pathIn('es', pathname) + search + hash, { replace: true })
+      return
+    }
+    setLanguage(lang).catch(() => {})
+  }, [lang, navigate])
 
   return (
     <>

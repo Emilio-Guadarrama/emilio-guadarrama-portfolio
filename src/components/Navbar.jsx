@@ -302,7 +302,9 @@ export default function Navbar() {
       window.location.assign(target)
     }
   }
-  const langLink = { to: otherPage, hrefLang: nextLang, 'aria-label': t('nav.switchLang'), onClick: switchLang }
+  // The middle button opens a new tab without a click event; store the choice there too
+  const storeLang = (e) => { if (e.button === 1) writeStored('localStorage', 'lang', nextLang) }
+  const langLink = { to: otherPage, hrefLang: nextLang, 'aria-label': t('nav.switchLang'), onClick: switchLang, onAuxClick: storeLang }
 
   const handleNavClick = (sectionId) => {
     if (isHome) {

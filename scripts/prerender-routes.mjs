@@ -81,6 +81,23 @@ function preloads(key) {
 const spanish = assets.find((f) => /^es-.*\.js$/.test(f))
 if (!spanish) throw new Error('No built file found for the Spanish texts')
 
+// A visitor who chose Spanish on an earlier visit and opens an English address moves to
+// the same page under /es before anything is painted. Search engines have no stored
+// choice, so they always get the page they asked for. First in the head, so nothing
+// else is downloaded for a page that will not be shown.
+const charset = '<meta charset="UTF-8" />'
+if (!template.includes(charset)) throw new Error('Template tag not found: charset')
+const moveToSpanish = (html) => html.replace(charset, () => `${charset}
+    <script>
+      try {
+        if (localStorage.getItem('lang') === 'es' && !/^\\/es(\\/|$)/.test(location.pathname)) {
+          document.documentElement.classList.add('moving')
+          location.replace('/es' + (location.pathname === '/' ? '' : location.pathname) + location.search + location.hash)
+        }
+      } catch (e) { /* storage blocked */ }
+    </script>
+    <style>.moving #root { display: none; }</style>`)
+
 // Puts the page's content and the files it needs into the template
 function page(html, key, lang, content) {
   const spanishTexts = lang === 'es' ? `<link rel="modulepreload" crossorigin href="/assets/${spanish}">` : ''
@@ -124,6 +141,7 @@ for (const lang of LANGS) {
     const dir = join(dist, address)
     mkdirSync(dir, { recursive: true })
     html = page(html, key, lang, content)
+    if (lang === 'en') html = moveToSpanish(html)
     writeFileSync(join(dir, 'index.html'), html)
     console.log(`prerendered ${address} (${Math.round(html.length / 1024)} KB)`)
   }
@@ -148,5 +166,5 @@ for (const [pattern, replacement] of changes) {
   if (!pattern.test(notFoundHtml)) throw new Error(`Template tag not found for 404.html: ${pattern}`)
   notFoundHtml = notFoundHtml.replace(pattern, () => replacement)
 }
-writeFileSync(join(dist, '404.html'), notFoundHtml)
+writeFileSync(join(dist, '404.html'), moveToSpanish(notFoundHtml))
 console.log('wrote 404.html')
