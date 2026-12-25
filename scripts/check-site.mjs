@@ -352,6 +352,17 @@ const otherJobs = (browser) => [
         .catch(() => { throw new Error('it still covers the page after 10 s') })
     })),
 
+  // The links are only on the page while a menu is open
+  ...[['navbar', '/projects/magnis', 1440, 'div.navbar-desktop button[aria-expanded]'], ['hero', '/', 1440, '#hero-cv button'], ['mobile', '/', 375, '.navbar-mobile-btn']].map(([menu, path, width, button]) => () =>
+    check(`CV downloads in the ${menu} menu`, () =>
+      visit(browser, path, { lang: 'en', width }, async (page) => {
+        await page.locator(button).click()
+        await page.waitForSelector('.cv-item, .cv-btn', { visible: true, timeout: 5000 })
+        const files = await page.$$eval('.cv-item, .cv-btn', (links) => links.map((a) => a.getAttribute('href')))
+        expect(new Set(files).size === 4, `4 different CVs expected, found: ${files.join(', ')}`)
+        for (const file of files) expect(await status(file) === 200, `${file} does not exist`)
+      }))),
+
   ...[['en', 1440], ['es', 375]].map(([lang, width]) => () =>
     check(`contact form in ${lang.toUpperCase()} at ${width}px`, () => contactForm(browser, lang, width))),
 ]

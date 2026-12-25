@@ -1445,3 +1445,28 @@ a:focus-visible .card-cta { color: var(--text-primary); }
   .chain { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .chain li + li::before { left: auto; right: calc(100% + 1px); bottom: auto; top: 22px; height: 0; width: 20px; border-left: 0; border-top: 1px solid var(--text-muted); }
 }
+
+/* CV download menus */
+.cv-item, .cv-btn {
+  display: flex; align-items: center;
+  font-family: var(--font-body); font-size: 13px; text-decoration: none;
+  transition: background 0.1s ease, color 0.1s ease, border-color 0.1s ease;
+}
+.cv-item { justify-content: space-between; padding: 11px 14px; color: var(--text-secondary); }
+.cv-item + .cv-item { border-top: 1px solid var(--divider); }
+.cv-item:hover { background: #141414; color: var(--text-primary); }
+.cv-item:focus-visible { outline: 2px solid var(--text-primary); outline-offset: -2px; border-radius: var(--radius-md); }
+.cv-item:active { background: var(--divider); color: var(--accent-white); }
+.cv-file { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); letter-spacing: 0.04em; }
+.cv-note { margin: 0; font-size: 12px; line-height: 1.4; color: var(--text-muted); }
+.cv-item + .cv-note { padding: 12px 14px 4px; border-top: 1px solid var(--border); }
+.cv-row { display: flex; gap: 12px; }
+.cv-row + .cv-note { margin: 16px 0 8px; }
+.cv-btn {
+  flex: 1; justify-content: center; gap: 6px; padding: 9px 12px;
+  border: 1px solid var(--accent-white); border-radius: var(--radius-sm);
+  font-weight: 500; color: var(--accent-white); white-space: nowrap;
+}
+.cv-btn:hover { border-color: var(--text-primary); color: var(--text-primary); }
+.cv-btn:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 2px; }
+.cv-btn:active { background: var(--divider); }
