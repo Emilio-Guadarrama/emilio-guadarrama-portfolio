@@ -2,7 +2,8 @@
  * A photo can fail for a moment (dropped connection, a request cancelled
  * during a redeploy, a flaky mobile network). The browser then keeps the
  * broken image until the page reloads. This retries twice, after 1 s and 3 s,
- * with a throwaway query string so the failed response is not reused. The
+ * with a throwaway query string so the failed response is not reused, and
+ * without srcset, so the retry asks for the original photo. The
  * `key` makes the retry count start again whenever the photo changes.
  * ─────────────────────────────────────────────────────────────────── */
 
@@ -10,7 +11,7 @@ import { useEffect, useRef, useState } from 'react'
 
 const DELAYS = [1000, 3000]
 
-function Inner({ src, onError, ...rest }) {
+function Inner({ src, srcSet, sizes, onError, ...rest }) {
   const [attempt, setAttempt] = useState(0)
   const timer = useRef(null)
 
@@ -23,7 +24,7 @@ function Inner({ src, onError, ...rest }) {
   }
 
   const url = attempt && src ? `${src}${src.includes('?') ? '&' : '?'}retry=${attempt}` : src
-  return <img src={url} onError={handleError} {...rest} />
+  return <img sizes={attempt ? undefined : sizes} srcSet={attempt ? undefined : srcSet} src={url} onError={handleError} {...rest} />
 }
 
 export default function RetryImg(props) {

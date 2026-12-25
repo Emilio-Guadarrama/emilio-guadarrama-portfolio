@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { SectionHeading } from '../components/ui'
 import Gallery from '../components/Gallery'
+import { photo } from '../components/photo'
+import PageEnd from '../components/PageEnd'
 import { usePageTitle } from '../hooks/usePageTitle'
 
 const wrap = { maxWidth: 1100, margin: '0 auto', padding: '0 24px' }
@@ -24,7 +26,7 @@ export default function Satellite() {
       {/* ── HERO ── */}
       <section style={{ padding: '64px 0', borderBottom: '1px solid var(--divider)' }}>
         <div style={wrap}>
-          <Link to="/" className="back-link">{t('satellite.hero.back')}</Link>
+          <Link to="/#more-projects" className="back-link">{t('satellite.hero.back')}</Link>
           <div className="sat-hero">
           <div>
           <h1 style={{ fontSize: 'clamp(32px, 5vw, 52px)', fontWeight: 700, color: 'var(--text-primary)', letterSpacing: '-0.03em', lineHeight: 1.05, marginBottom: 12 }}>
@@ -40,7 +42,7 @@ export default function Satellite() {
           </div>
           </div>
           <figure style={{ margin: 0 }}>
-            <img src="/photos/lasc/patch-cansat.png" alt={t('ignitia.lasc.patchCansat')} className="sat-patch" />
+            <img {...photo('/photos/lasc/patch-cansat.png', '(max-width: 760px) calc(100vw - 48px), 360px')} fetchPriority="high" alt={t('ignitia.lasc.patchCansat')} className="sat-patch" />
             <figcaption className="gallery-caption" style={{ textAlign: 'center', margin: '12px auto 0' }}>{t('ignitia.lasc.patchCansat')}</figcaption>
           </figure>
           </div>
@@ -84,6 +86,8 @@ export default function Satellite() {
           <Gallery items={photos} columns={3} />
         </div>
       </section>
+
+      <PageEnd current="satellite" />
     </div>
   )
 }

@@ -13,7 +13,7 @@ import { AnimatePresence, useReducedMotion } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import { Pause, Play } from 'lucide-react'
 import { Lightbox } from './Gallery'
-import { thumb } from './thumb'
+import { thumb } from './photo'
 import RetryImg from './RetryImg'
 import { useBrowserValue } from '../hooks/useBrowserValue'
 

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { focusTarget } from '../utils/focusTarget'
+import { jumpTo } from '../utils/jumpTo'
 
 /* ── Section bar ──────────────────────────────────────────────────────
  * One line of in-page links that stays under the navbar and marks the
@@ -45,25 +45,12 @@ export default function SectionNav({ label, items }) {
     bar.scrollLeft = link ? link.offsetLeft - (bar.clientWidth - link.offsetWidth) / 2 : 0
   }, [active])
 
-  // One scroll, done here. Left to the link, the browser and ScrollManager both
-  // scroll to the hash and the page lands off target. replaceState keeps the
-  // address shareable without setting off ScrollManager.
-  const jump = (e, id) => {
-    const section = document.getElementById(id)
-    if (!section || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
-    e.preventDefault()
-    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    section.scrollIntoView({ behavior: calm ? 'instant' : 'smooth' })
-    focusTarget(section)
-    window.history.replaceState(window.history.state, '', `#${id}`)
-  }
-
   return (
     <nav className="section-nav" aria-label={label}>
       <ul ref={list}>
         {items.map(({ id, text }) => (
           <li key={id}>
-            <a href={`#${id}`} onClick={(e) => jump(e, id)} aria-current={active === id ? 'location' : undefined}>{text}</a>
+            <a href={`#${id}`} onClick={(e) => jumpTo(e, id)} aria-current={active === id ? 'location' : undefined}>{text}</a>
           </li>
         ))}
       </ul>

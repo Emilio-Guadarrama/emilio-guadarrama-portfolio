@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { SectionHeading } from '../components/ui'
 import Gallery from '../components/Gallery'
 import { GitHubIcon } from '../components/icons'
+import PageEnd from '../components/PageEnd'
 import { usePageTitle } from '../hooks/usePageTitle'
 
 const P = '/photos/magnis'
@@ -19,7 +20,7 @@ function Table({ rows }) {
     <dl className="hw-table">
       {rows.map((r) => (
         <div key={r.k} className="hw-row">
-          <dt style={{ ...mono, fontSize: 11, color: 'var(--text-secondary)', paddingTop: 2 }}>{r.k}</dt>
+          <dt style={{ ...mono, fontSize: 12, color: 'var(--text-secondary)', paddingTop: 2 }}>{r.k}</dt>
           <dd style={{ ...mono, fontSize: 12, color: 'var(--text-primary)', lineHeight: 1.6 }}>{r.v}</dd>
         </div>
       ))}
@@ -51,7 +52,7 @@ export default function MAGNIS() {
       {/* ── HERO ── */}
       <section style={{ padding: '64px 0', borderBottom: '1px solid var(--divider)' }}>
         <div style={wrap}>
-          <Link to="/" className="back-link">{t('magnis.hero.back')}</Link>
+          <Link to="/#more-projects" className="back-link">{t('magnis.hero.back')}</Link>
           <h1 style={{ fontSize: 'clamp(32px, 5vw, 52px)', fontWeight: 700, color: 'var(--text-primary)', letterSpacing: '-0.03em', lineHeight: 1.05, marginBottom: 12 }}>
             {t('magnis.hero.title')}
           </h1>
@@ -59,7 +60,7 @@ export default function MAGNIS() {
           <p style={{ fontSize: 17, color: 'var(--text-primary)', lineHeight: 1.7, maxWidth: '62ch', marginBottom: 16 }}>{t('magnis.hero.intro')}</p>
           <p style={{ ...mono, fontSize: 12, color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: 40 }}>{t('magnis.hero.status')}</p>
 
-          <Gallery items={boardPhoto} variant="carousel" stageAspect="2000 / 1040" mobileAspect="2000 / 1040" />
+          <Gallery items={boardPhoto} priority variant="carousel" stageAspect="2000 / 1040" mobileAspect="2000 / 1040" />
         </div>
       </section>
 
@@ -72,7 +73,7 @@ export default function MAGNIS() {
           <div className="split-2" style={{ marginBottom: 48 }}>
             {antennas.map((a) => (
               <article key={a.name} style={{ borderTop: '1px solid var(--border)', padding: '20px 0 0' }}>
-                <div style={{ ...mono, fontSize: 11, color: 'var(--text-secondary)', marginBottom: 10 }}>{a.port}</div>
+                <div style={{ ...mono, fontSize: 12, color: 'var(--text-secondary)', marginBottom: 10 }}>{a.port}</div>
                 <h3 style={{ ...h3, fontSize: 18, marginBottom: 12 }}>{a.name}</h3>
                 <p style={{ fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.65, marginBottom: 12 }}>{a.does}</p>
                 <p style={{ fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.65 }}>{a.cost}</p>
@@ -127,6 +128,8 @@ export default function MAGNIS() {
           </div>
         </div>
       </section>
+
+      <PageEnd current="magnis" />
     </div>
   )
 }

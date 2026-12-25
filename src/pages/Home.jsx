@@ -2,7 +2,8 @@ import { useState, useRef, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { Link } from 'react-router-dom'
-import { motion, AnimatePresence } from 'framer-motion'
+import { AnimatePresence } from 'framer-motion'
+import * as m from 'framer-motion/m'
 import { Reveal, Stagger } from '../components/Reveal'
 import { staggerItem } from '../components/variants'
 import { SectionHeading } from '../components/ui'
@@ -11,8 +12,14 @@ import ContactForm from '../components/ContactForm'
 import PhotoStrip from '../components/PhotoStrip'
 import Experience from '../components/Experience'
 import MobileCollapse from '../components/MobileCollapse'
-import { thumb } from '../components/thumb'
+import { photo, thumb } from '../components/photo'
 import { ChevronDown } from 'lucide-react'
+
+// A 1 px transparent image, for screens where a photo is hidden
+const EMPTY = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
+
+// A <source> takes sizes and srcset, but no src
+const pick = ({ sizes, srcSet }) => ({ sizes, srcSet })
 
 /* ── Hero entrance variants ─────────────────────────────────────────── */
 const fadeUp = {
@@ -59,39 +66,39 @@ export default function Home() {
           <div>
             {/* Phones: small photo next to the name (the photo column is hidden below 768px) */}
             <div className="hero-id">
-            <img src="/photos/hero-studio.jpg" alt="Emilio Guadarrama" className="hero-avatar" width={72} height={72} />
-            <motion.h1 initial={enter} animate="visible" variants={fadeUp} custom={0} className="hero-name"
+            <img src="/photos/hero-studio-thumb.webp" alt="Emilio Guadarrama" className="hero-avatar" width={72} height={72} />
+            <m.h1 initial={enter} animate="visible" variants={fadeUp} custom={0} className="hero-name"
               style={{ fontSize: 'clamp(42px, 6.4vw, 76px)', fontWeight: 700, color: '#f0f0f0',
                 letterSpacing: '-0.04em', lineHeight: 1, marginBottom: 20 }}>
               Emilio Guadarrama
-            </motion.h1>
+            </m.h1>
             </div>
 
-            <motion.p initial={enter} animate="visible" variants={fadeUp} custom={1} className="hero-headline">
+            <m.p initial={enter} animate="visible" variants={fadeUp} custom={1} className="hero-headline">
               {t('hero.headline')}
-            </motion.p>
+            </m.p>
 
-            <motion.p initial={enter} animate="visible" variants={fadeUp} custom={2} className="hero-who">
+            <m.p initial={enter} animate="visible" variants={fadeUp} custom={2} className="hero-who">
               {t('hero.who')}
-            </motion.p>
+            </m.p>
 
-            <motion.p initial={enter} animate="visible" variants={fadeUp} custom={3} className="hero-desc">
+            <m.p initial={enter} animate="visible" variants={fadeUp} custom={3} className="hero-desc">
               {t('hero.description')}
-            </motion.p>
+            </m.p>
 
-            <motion.p initial={enter} animate="visible" variants={fadeUp} custom={4} className="hero-open">
+            <m.p initial={enter} animate="visible" variants={fadeUp} custom={4} className="hero-open">
               {t('hero.openTo')}
-            </motion.p>
+            </m.p>
 
-            <motion.div initial={enter} animate="visible" variants={fadeUp} custom={5} className="hero-actions">
+            <m.div initial={enter} animate="visible" variants={fadeUp} custom={5} className="hero-actions">
               <CVDropdown label={t('hero.downloadCV')} />
               <Link to="/projects/ignis" className="hero-btn hero-btn-secondary">
                 <span className="hero-label-long">{t('hero.ignis')}</span>
                 <span className="hero-label-short">{t('hero.ignisShort')}</span>
               </Link>
-            </motion.div>
+            </m.div>
 
-            <motion.ul initial={enter} animate="visible" variants={fadeUp} custom={6} className="hero-links">
+            <m.ul initial={enter} animate="visible" variants={fadeUp} custom={6} className="hero-links">
               <li>
                 <a href="mailto:emilio@emilioguadarrama.com" className="hero-link">
                   <EmailIcon /> {t('hero.email')}
@@ -107,26 +114,30 @@ export default function Home() {
                   <GitHubIcon /> GitHub
                 </a>
               </li>
-            </motion.ul>
+            </m.ul>
 
             {/* Phones: Emilio at work on real hardware, on the first screen. Phones get a small file,
                 tablets the full one, and wider screens only the empty placeholder. */}
             <picture className="hero-shot">
-              <source media="(max-width: 500px)" srcSet="/photos/lasc/avionics-bay-phone.jpg" width={800} height={600} />
-              <source media="(max-width: 768px)" srcSet="/photos/lasc/avionics-bay.jpg" width={1280} height={853} />
-              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+              <source media="(max-width: 500px)" srcSet="/photos/lasc/avionics-bay-phone-800.webp" width={800} height={600} />
+              <source media="(max-width: 768px)" {...pick(photo('/photos/lasc/avionics-bay.jpg', 'calc(100vw - 48px)'))} width={1280} height={853} />
+              <img src={EMPTY}
                 alt={t('hero.shotAlt')} width={1280} height={853} fetchPriority="high" />
             </picture>
           </div>
 
-          <motion.div initial={enter && { opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }}
+          <m.div initial={enter && { opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
             className="hero-photo-wrap" style={{ flexShrink: 0 }}>
             <div style={{ width: 240, height: 300, border: '1px solid #242424', overflow: 'hidden', borderRadius: 'var(--radius-md)' }}>
-              <img src="/photos/hero-studio.jpg" alt="Emilio Guadarrama" width={240} height={300} fetchPriority="high"
-                style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top', display: 'block' }} />
+              {/* Phones hide this column, so they get only the empty placeholder */}
+              <picture>
+                <source media="(min-width: 769px)" srcSet="/photos/hero-studio-800.webp" />
+                <img src={EMPTY} alt="Emilio Guadarrama" width={240} height={300} fetchPriority="high"
+                  style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top', display: 'block' }} />
+              </picture>
             </div>
-          </motion.div>
+          </m.div>
         </div>
 
       </section>
@@ -143,14 +154,14 @@ export default function Home() {
           delayChildren={0.1}
         >
           {Array.isArray(stats) && stats.map((stat, i) => (
-            <motion.div key={i} variants={staggerItem} className="stat"
+            <m.div key={i} variants={staggerItem} className="stat"
               style={{
                 borderRight: i < stats.length - 1 ? '1px solid #1a1a1a' : 'none',
                 paddingLeft: i > 0 ? 24 : 0,
               }}>
               <div className="stat-value">{stat.value}</div>
               <div className="stat-label">{stat.label}</div>
-            </motion.div>
+            </m.div>
           ))}
         </Stagger>
       </section>
@@ -165,9 +176,9 @@ export default function Home() {
 
           <Reveal>
             <Link to="/projects/ignis" className="feature-media" aria-label={t('hero.ignis')}>
-              <img src="/photos/ignis/v2-bench.jpg" alt={t('featured.benchAlt')} loading="lazy" decoding="async"
+              <img {...photo('/photos/ignis/v2-bench.jpg', '(max-width: 1100px) 65vw, 700px')} alt={t('featured.benchAlt')} loading="lazy" decoding="async"
                 width={1600} height={1200} className="feature-img feature-img-main" />
-              <img src="/photos/lasc/ignis1-on-rail.jpg" alt={t('featured.railAlt')} loading="lazy" decoding="async"
+              <img {...photo('/photos/lasc/ignis1-on-rail.jpg', '(max-width: 1100px) 40vw, 350px')} alt={t('featured.railAlt')} loading="lazy" decoding="async"
                 className="feature-img feature-img-side" />
             </Link>
           </Reveal>
@@ -273,7 +284,7 @@ export default function Home() {
             const grid = (
               <Stagger className={`ach-grid ach-grid-${group}`} stagger={0.06}>
                 {Array.isArray(achievements) && achievements.filter((a) => a.group === group).map((ach) => (
-                  <motion.div key={ach.title} variants={staggerItem} className="ach-card">
+                  <m.div key={ach.title} variants={staggerItem} className="ach-card">
                     <div style={{ minWidth: 0 }}>
                       <h4 style={{ fontSize: 16, fontWeight: 600, color: '#f0f0f0', marginBottom: 6, lineHeight: 1.35 }}>
                         {ach.to ? <Link to={ach.to} className="ach-link">{ach.title}</Link> : ach.title}
@@ -283,7 +294,7 @@ export default function Home() {
                     {ach.logo && (
                       <img src={`/logos/${ach.logo}.png`} alt={ach.org} loading="lazy" className="ach-logo" />
                     )}
-                  </motion.div>
+                  </m.div>
                 ))}
               </Stagger>
             )
@@ -352,7 +363,7 @@ export default function Home() {
                           position: 'relative',
                           overflow: 'hidden',
                         }}>
-                          <motion.div
+                          <m.div
                             initial={{ width: 0 }}
                             whileInView={{ width: `${lang.percent}%` }}
                             viewport={{ once: true, margin: '-40px' }}
@@ -394,7 +405,7 @@ export default function Home() {
    thumbnail before it. `row` is a text row under a rule, for no photo. */
 function ProjectEntry({ project, cta, feature, media, row, compact }) {
   return (
-    <motion.div variants={staggerItem}>
+    <m.div variants={staggerItem}>
       <Link to={project.link} className={`entry${feature ? ' entry-feature' : ''}${media ? ' entry-media' : ''}${row ? ' entry-row' : ''}${compact ? ' entry-compact' : ''}`}>
         <div className="entry-text">
           <h3>{project.name}</h3>
@@ -402,14 +413,13 @@ function ProjectEntry({ project, cta, feature, media, row, compact }) {
           <span className="card-cta">{cta}</span>
         </div>
         {project.image && (
-          <img src={feature ? project.image : thumb(project.image)} alt="" loading="lazy" decoding="async"
-            srcSet={media && thumb(project.image) !== project.image ? `${thumb(project.image)} 480w, ${project.image} 1280w` : undefined}
-            sizes={media ? '(max-width: 760px) 88px, 250px' : undefined}
+          <img {...(feature || media ? photo(project.image, feature ? '(max-width: 760px) 88px, 380px' : '(max-width: 760px) 88px, 250px') : { src: thumb(project.image) })}
+            alt="" loading="lazy" decoding="async"
             width={feature ? 1216 : 480} height={feature ? 1320 : 360}
             className={`entry-img${project.imageFit === 'contain' ? ' is-contain' : ''}`} />
         )}
       </Link>
-    </motion.div>
+    </m.div>
   )
 }
 
@@ -465,7 +475,7 @@ function CVDropdown({ label }) {
 
       <AnimatePresence>
         {open && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 6, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 6, scale: 0.98 }}
@@ -507,13 +517,13 @@ function CVDropdown({ label }) {
                 {lang}
                 <span style={{
                   fontFamily: "'JetBrains Mono', monospace",
-                  fontSize: 11, color: '#8a8a8a', letterSpacing: '0.04em',
+                  fontSize: 12, color: '#8a8a8a', letterSpacing: '0.04em',
                 }}>
                   PDF ↗
                 </span>
               </a>
             ))}
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </div>

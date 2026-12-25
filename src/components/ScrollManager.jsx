@@ -1,16 +1,26 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
-import { useLocation } from 'react-router-dom'
+import { useLocation, useNavigationType } from 'react-router-dom'
 import { focusTarget } from '../utils/focusTarget'
 
 /* ── Scroll on navigation ─────────────────────────────────────────────
- * New page → start at the top. URL with a hash (/#projects) → scroll to
+ * New page → start at the top. Back and Forward → where the visitor left that
+ * page. URL with a hash (/#projects) → scroll to
  * that section once it has rendered. After a route change or a section jump,
  * keyboard focus moves to the new content so it does not stay behind in the
  * navigation.
  * ─────────────────────────────────────────────────────────────────── */
 export default function ScrollManager() {
-  const { pathname, hash } = useLocation()
+  const { pathname, hash, key } = useLocation()
+  const back = useNavigationType() === 'POP'
   const firstRender = useRef(true)
+  const shown = useRef(null) // the history entry on screen, and its page
+  const positions = useRef(new Map()) // history entry → how far down it was
+
+  useEffect(() => {
+    const save = () => { if (shown.current) positions.current.set(shown.current.entry, window.scrollY) }
+    window.addEventListener('scroll', save, { passive: true })
+    return () => window.removeEventListener('scroll', save)
+  }, [])
 
   useEffect(() => {
     if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual'
@@ -19,6 +29,26 @@ export default function ScrollManager() {
   useLayoutEffect(() => {
     const initial = firstRender.current
     firstRender.current = false
+    const entry = `${key} ${pathname}`
+    // Links inside a page also count as "back"; only another page is a real one
+    const otherPage = shown.current?.pathname !== pathname
+    shown.current = { entry, pathname }
+    const saved = positions.current.get(entry)
+    if (!initial && back && otherPage && saved !== undefined) {
+      const restore = () => window.scrollTo({ top: saved, left: 0, behavior: 'instant' })
+      const tallEnough = () => document.documentElement.scrollHeight >= saved + window.innerHeight
+      focusTarget(document.getElementById('main-content'))
+      restore()
+      if (tallEnough()) return
+      // The page's own file may still be loading; try until it is there
+      let tries = 0
+      const timer = setInterval(() => {
+        if (!tallEnough() && ++tries <= 60) return
+        clearInterval(timer)
+        restore()
+      }, 50)
+      return () => clearInterval(timer)
+    }
     if (!hash) {
       // Pages are readable before the script runs: do not undo an early scroll
       if (initial) return
@@ -40,7 +70,7 @@ export default function ScrollManager() {
       }
     }, 50)
     return () => clearInterval(timer)
-  }, [pathname, hash])
+  }, [pathname, hash, key, back])
 
   return null
 }

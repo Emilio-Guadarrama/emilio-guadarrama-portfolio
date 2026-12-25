@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import Gallery from '../components/Gallery'
+import PageEnd from '../components/PageEnd'
 import { usePageTitle } from '../hooks/usePageTitle'
 
 const P = '/photos/frc'
@@ -48,7 +49,7 @@ export default function FRC() {
               [t('frc.hero.locationLabel'), t('frc.hero.location')],
             ].map(([k, v]) => (
               <div key={k}>
-                <dt style={{ ...mono, fontSize: 11, color: 'var(--text-secondary)', marginBottom: 4 }}>{k}</dt>
+                <dt style={{ ...mono, fontSize: 12, color: 'var(--text-secondary)', marginBottom: 4 }}>{k}</dt>
                 <dd style={{ fontSize: 15, color: 'var(--text-primary)' }}>{v}</dd>
               </div>
             ))}
@@ -56,7 +57,7 @@ export default function FRC() {
 
           <div style={{ borderTop: '1px solid var(--border)', paddingTop: 20, maxWidth: 760 }}>
             <div>
-              <div style={{ ...mono, fontSize: 11, color: 'var(--text-secondary)', marginBottom: 6 }}>{t('frc.achievementLabel')}</div>
+              <div style={{ ...mono, fontSize: 12, color: 'var(--text-secondary)', marginBottom: 6 }}>{t('frc.achievementLabel')}</div>
               <div style={{ fontSize: 16, color: 'var(--text-primary)', fontWeight: 500, lineHeight: 1.5 }}>{t('frc.achievement')}</div>
             </div>
           </div>
@@ -72,7 +73,7 @@ export default function FRC() {
                 {s.year}
               </div>
               <div>
-                <div style={{ ...mono, fontSize: 11, color: 'var(--text-secondary)', marginBottom: 6 }}>{s.game}</div>
+                <div style={{ ...mono, fontSize: 12, color: 'var(--text-secondary)', marginBottom: 6 }}>{s.game}</div>
                 <h2 style={{ fontSize: 22, fontWeight: 600, color: 'var(--text-primary)', letterSpacing: '-0.01em', marginBottom: 10 }}>{s.role}</h2>
                 <p style={{ fontSize: 15, color: 'var(--text-secondary)', lineHeight: 1.7, maxWidth: '64ch' }}>{s.highlights}</p>
                 {s.featured && (
@@ -90,6 +91,8 @@ export default function FRC() {
           </div>
         </section>
       ))}
+
+      <PageEnd current="frc" />
     </div>
   )
 }

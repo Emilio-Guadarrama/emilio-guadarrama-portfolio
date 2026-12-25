@@ -9,10 +9,10 @@
  * ─────────────────────────────────────────────────────────────────── */
 
 import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
+import * as m from 'framer-motion/m'
 import { Stagger } from './Reveal'
 import { staggerItem } from './variants'
-import { thumb } from './thumb'
+import { thumb } from './photo'
 
 const mono = { fontFamily: 'var(--font-mono)' }
 
@@ -39,7 +39,7 @@ export default function Experience({ items }) {
   return (
     <Stagger stagger={0.1}>
       {items.map((org) => (
-        <motion.article key={org.org} variants={staggerItem} className="exp-org">
+        <m.article key={org.org} variants={staggerItem} className="exp-org">
           <header className="exp-org-head">
             {org.logo ? (
               <img src={org.logo} alt="" loading="lazy" className="exp-logo" />
@@ -49,7 +49,7 @@ export default function Experience({ items }) {
             <div style={{ minWidth: 0 }}>
               <h3 style={{ fontSize: 18, fontWeight: 600, color: 'var(--text-primary)', letterSpacing: '-0.01em', lineHeight: 1.3 }}>{org.org}</h3>
               {org.sub && <div style={{ fontSize: 14, color: 'var(--text-secondary)', marginTop: 2 }}>{org.sub}</div>}
-              <div style={{ ...mono, fontSize: 11, color: 'var(--text-secondary)', marginTop: 6, display: 'flex', flexWrap: 'wrap', columnGap: 16 }}>
+              <div style={{ ...mono, fontSize: 12, color: 'var(--text-secondary)', marginTop: 6, display: 'flex', flexWrap: 'wrap', columnGap: 16 }}>
                 <span>{org.period}</span><span>{org.location}</span>
               </div>
             </div>
@@ -65,7 +65,7 @@ export default function Experience({ items }) {
                     <span className="exp-dot" aria-hidden="true" />
                     <div style={{ minWidth: 0 }}>
                       <h4 style={{ fontSize: 16, fontWeight: 600, color: 'var(--text-primary)', lineHeight: 1.35 }}>{r.title}</h4>
-                      <div style={{ ...mono, fontSize: 11, color: 'var(--text-secondary)', marginTop: 6 }}>{r.period}</div>
+                      <div style={{ ...mono, fontSize: 12, color: 'var(--text-secondary)', marginTop: 6 }}>{r.period}</div>
                       {!org.compact && (
                         <>
                           <ul className="exp-bullets" style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 8, marginTop: 12 }}>
@@ -89,7 +89,7 @@ export default function Experience({ items }) {
             </div>
             {org.compact && org.image && <img src={thumb(org.image)} alt={org.imageAlt || ''} loading="lazy" decoding="async" width={260} height={195} className="exp-role-img" />}
           </div>
-        </motion.article>
+        </m.article>
       ))}
     </Stagger>
   )

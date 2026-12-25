@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import Gallery from '../components/Gallery'
+import PageEnd from '../components/PageEnd'
 import { usePageTitle } from '../hooks/usePageTitle'
 
 const P = '/photos/fifa'
@@ -36,13 +37,13 @@ export default function FIFAWC() {
               <dl className="hw-table">
                 {facts.map((f) => (
                   <div key={f.k} className="hw-row">
-                    <dt style={{ ...mono, fontSize: 11, color: 'var(--text-secondary)', paddingTop: 2 }}>{f.k}</dt>
+                    <dt style={{ ...mono, fontSize: 12, color: 'var(--text-secondary)', paddingTop: 2 }}>{f.k}</dt>
                     <dd style={{ fontSize: 14, color: 'var(--text-primary)', lineHeight: 1.6 }}>{f.v}</dd>
                   </div>
                 ))}
               </dl>
             </div>
-            <Gallery items={[{ src: `${P}/stadium.jpg`, caption: c('stadium'), focus: 'center 30%' }]} columns={1} aspect="4 / 5" />
+            <Gallery items={[{ src: `${P}/stadium.jpg`, caption: c('stadium'), focus: 'center 30%' }]} priority columns={1} aspect="4 / 5" />
           </div>
         </div>
       </section>
@@ -52,6 +53,8 @@ export default function FIFAWC() {
           <Gallery items={photos} columns={3} />
         </div>
       </section>
+
+      <PageEnd current="fifa" />
     </div>
   )
 }

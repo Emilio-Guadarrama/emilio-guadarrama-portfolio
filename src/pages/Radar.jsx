@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { SectionHeading } from '../components/ui'
 import Gallery from '../components/Gallery'
 import { GitHubIcon } from '../components/icons'
+import PageEnd from '../components/PageEnd'
 import { usePageTitle } from '../hooks/usePageTitle'
 
 const P = '/photos/radar'
@@ -20,7 +21,7 @@ function Table({ rows }) {
     <dl className="hw-table">
       {rows.map((r) => (
         <div key={r.k} className="hw-row">
-          <dt style={{ ...mono, fontSize: 11, color: 'var(--text-secondary)', paddingTop: 2 }}>{r.k}</dt>
+          <dt style={{ ...mono, fontSize: 12, color: 'var(--text-secondary)', paddingTop: 2 }}>{r.k}</dt>
           <dd style={{ ...mono, fontSize: 12, color: 'var(--text-primary)', lineHeight: 1.6 }}>{r.v}</dd>
         </div>
       ))}
@@ -51,7 +52,7 @@ export default function Radar() {
       {/* ── HERO ── */}
       <section style={{ padding: '64px 0', borderBottom: '1px solid var(--divider)' }}>
         <div style={wrap}>
-          <Link to="/" className="back-link">{t('radar.hero.back')}</Link>
+          <Link to="/#more-projects" className="back-link">{t('radar.hero.back')}</Link>
           <h1 style={{ fontSize: 'clamp(32px, 5vw, 52px)', fontWeight: 700, color: 'var(--text-primary)', letterSpacing: '-0.03em', lineHeight: 1.05, marginBottom: 12 }}>
             {titleStart}<span style={{ whiteSpace: 'nowrap' }}>SPECULA-1</span>{titleEnd}
           </h1>
@@ -59,7 +60,7 @@ export default function Radar() {
           <p style={{ fontSize: 17, color: 'var(--text-primary)', lineHeight: 1.7, maxWidth: '62ch', marginBottom: 16 }}>{t('radar.hero.intro')}</p>
           <p style={{ ...mono, fontSize: 12, color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: 40 }}>{t('radar.hero.status')}</p>
 
-          <Gallery items={display} variant="carousel" stageAspect="16 / 9" mobileAspect="16 / 9" />
+          <Gallery items={display} priority variant="carousel" stageAspect="16 / 9" mobileAspect="16 / 9" />
         </div>
       </section>
 
@@ -121,7 +122,7 @@ export default function Radar() {
               <li key={g.name} style={{ display: 'grid', gridTemplateColumns: '40px minmax(0, 1fr) auto', gap: 8, fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.65, padding: '12px 0', borderBottom: '1px solid var(--divider)' }}>
                 <span style={{ ...mono, color: 'var(--text-muted)' }}>G{i}</span>
                 <span>{g.name}</span>
-                {g.state && <span style={{ ...mono, fontSize: 11, color: 'var(--text-primary)', alignSelf: 'center' }}>{g.state}</span>}
+                {g.state && <span style={{ ...mono, fontSize: 12, color: 'var(--text-primary)', alignSelf: 'center' }}>{g.state}</span>}
               </li>
             ))}
           </ol>
@@ -136,6 +137,8 @@ export default function Radar() {
           </div>
         </div>
       </section>
+
+      <PageEnd current="radar" />
     </div>
   )
 }
