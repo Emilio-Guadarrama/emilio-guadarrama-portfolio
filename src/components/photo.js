@@ -1,13 +1,20 @@
 // Picks the small copies of a site photo, made by scripts/make-photos.mjs:
-// "<name>-thumb.webp" and "<name>-800.webp" next to every photo in /photos.
+// "<name>-mini.webp", "<name>-thumb.webp" and "<name>-800.webp" next to every photo in /photos.
 // Anything else (logos, brand assets, outside addresses) is returned unchanged.
 import SIZES from '../data/photoSizes.json'
 
 const isPhoto = (src) => !!src && src.startsWith('/photos/') && /\.(jpg|png)$/.test(src)
 const copy = (src, suffix) => src.replace(/\.(jpg|png)$/, `${suffix}.webp`)
 
-/** Address of the smallest copy, for spots that are never shown large */
+/** Address of the small copy, for spots that are never shown large */
 export const thumb = (src) => (isPhoto(src) ? copy(src, '-thumb') : src)
+
+/** Attributes for a carousel thumbnail, about 70 to 110 px wide */
+export function mini(src) {
+  if (!isPhoto(src)) return { src }
+  const small = copy(src, '-mini')
+  return { src: small, srcSet: `${small} 2x, ${thumb(src)} 3x` }
+}
 
 /**
  * Attributes for a photo whose size on screen varies: the browser picks the

@@ -7,7 +7,7 @@
 //          EN and ES versions, sitemap, EN/ES texts
 // Browser: every page in EN and ES at phone and desktop width (script errors, missing
 //          files, broken images, sideways scroll), the 404 page, the language button,
-//          links staying in one language, the Back button and the contact form
+//          links staying in one language, the Back button, the menu, printing and the contact form
 //
 // Nothing leaves this computer: outside requests get an empty answer, and the
 // contact form talks to a fake endpoint, so no message is ever sent.
@@ -182,10 +182,21 @@ async function fileChecks() {
       seen.set(lang + title, path)
       if (read(/<meta property="og:url" content="([^"]*)"/) !== SITE_URL + path) problems.push(`${path} is shared with the wrong address`)
       if (read(/<link rel="canonical" href="([^"]*)"/) !== SITE_URL + path) problems.push(`${path} has the wrong canonical address`)
+      if (decode(description).length > 165) problems.push(`${path} has a description of ${decode(description).length} characters; search results cut it after about 160`)
       if (/<meta name="robots" content="noindex"/.test(html)) problems.push(`${path} is hidden from search engines`)
       if (!fileFor(image)) problems.push(`${path} uses the share image ${image}, which does not exist`)
     }
     if (!/<meta name="robots" content="noindex"/.test(htmlOf('/404'))) problems.push('404.html can be indexed')
+    return problems
+  })
+
+  await check('every page only allows its own scripts', () => {
+    const problems = []
+    for (const path of [...PAGES.map((p) => p.path), '/404']) {
+      const policy = htmlOf(path).match(/<meta http-equiv="Content-Security-Policy" content="([^"]*)"/)?.[1] ?? ''
+      if (!policy.includes("script-src 'self'")) problems.push(`${path} has no security policy for scripts`)
+      if (/unsafe-/.test(policy)) problems.push(`${path} allows unsafe scripts`)
+    }
     return problems
   })
 
@@ -412,7 +423,7 @@ const otherJobs = (browser) => [
       await page.locator('a.entry[href="/es/projects/radar"]').click()
       await shown(page, 'es', '/es/projects/radar', texts.es.radar.hero.back)
       // From a project page the menu goes to a section of the home page
-      await page.evaluate((label) => [...document.querySelectorAll('header button')].find((b) => b.textContent.trim() === label).click(), texts.es.nav.about)
+      await page.evaluate((label) => [...document.querySelectorAll('header nav a')].find((a) => a.textContent.trim() === label).click(), texts.es.nav.about)
       await page.waitForFunction(() => location.pathname === '/es' && location.hash === '#about', { timeout: 5000 })
         .catch(() => { throw new Error('the menu did not go to a section of /es') })
     })),
@@ -504,6 +515,30 @@ const otherJobs = (browser) => [
         .catch(() => { throw new Error('the home page did not return to the same place') })
     })),
 
+  ...LANGS.map((lang) => () => check(`printing the ${lang.toUpperCase()} home page shows all its text`, () =>
+    visit(browser, '/', { lang, width: 1440 }, async (page, problems) => {
+      // Compared with what the page shows on a screen, scrolled to or not
+      await page.evaluate(() => { window.onScreen = new Set([...document.querySelectorAll('main *')].filter((el) => el.checkVisibility())) })
+      await page.emulateMediaType('print')
+      const hidden = await page.evaluate(() => [...document.querySelectorAll('main section')]
+        .filter((section) => !section.matches('.photo-strip'))
+        .flatMap((section) => [...section.querySelectorAll('h2, h3, p, li, dd')])
+        // The form is left out on purpose, and some texts are only for phones
+        .filter((el) => el.textContent.trim() && !el.closest('.contact-panel') && window.onScreen.has(el))
+        .filter((el) => !el.checkVisibility({ opacityProperty: true }))
+        .map((el) => el.textContent.trim().slice(0, 40)))
+      if (hidden.length) problems.push(`${hidden.length} texts are missing on paper, like "${hidden[0]}"`)
+    }))),
+
+  () => check('menu entries are links that open the right section', () =>
+    visit(browser, '/projects/magnis', { lang: 'es', width: 1440 }, async (page) => {
+      const links = await page.$$eval('header nav a[href*="#"]', (all) => all.map((a) => a.getAttribute('href')))
+      expect(links.length === 4 && links.every((href) => href.startsWith('/es')), `the menu links to ${links.join(', ') || 'nothing'}`)
+      await page.locator('header nav a[href$="#experience"]').click()
+      await page.waitForFunction(() => location.pathname === '/es' && Math.abs(document.getElementById('experience')?.getBoundingClientRect().top) < 120, { timeout: 5000 })
+        .catch(() => { throw new Error('the Experience entry did not open that section') })
+    })),
+
   () => check('the IGNIS boot screen ends by itself', () =>
     visit(browser, '/projects/ignis', { lang: 'en', width: 1440 }, async (page) => {
       await page.waitForFunction(() => !document.querySelector('.boot-screen'), { timeout: 10000 })
@@ -549,6 +584,9 @@ async function contactForm(browser, lang, width) {
     await page.$eval('#contact', (el) => el.scrollIntoView({ behavior: 'instant' }))
     if (width < 768) await page.locator('.contact-toggle').click()
     await page.waitForSelector(input('name'), { visible: true, timeout: 5000 })
+
+    const autofill = await page.$$eval('#contact-name, #contact-email', (all) => all.map((el) => el.autocomplete).join())
+    expect(autofill === 'name,email', 'the browser cannot fill in the name and email')
 
     await submit()
     await shows(t.terminal.errors.required, 'empty form')

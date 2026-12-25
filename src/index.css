@@ -190,7 +190,7 @@ textarea::placeholder {
 
 @media (max-width: 768px) {
   .contact-form-grid {
-    grid-template-columns: 1fr !important;
+    grid-template-columns: minmax(0, 1fr) !important;
     gap: 40px !important;
   }
 }
@@ -1242,7 +1242,7 @@ a:focus-visible .card-cta { color: var(--text-primary); }
     object-fit: cover; object-position: center 15%;
     border: 1px solid var(--border);
   }
-  .hero-name { font-size: clamp(34px, 10vw, 44px) !important; margin-bottom: 0 !important; }
+  .hero-name { font-size: clamp(30px, 10vw, 44px) !important; margin-bottom: 0 !important; min-width: 0; overflow-wrap: anywhere; }
   .hero-headline { font-size: 20px; margin-bottom: 10px; }
   .hero-who { font-size: 14px; margin-bottom: 16px; }
   .hero-desc { font-size: 14px; margin-bottom: 20px; }
@@ -1433,6 +1433,32 @@ a:focus-visible .card-cta { color: var(--text-primary); }
 @keyframes boot-cut { to { visibility: hidden; } }
 .skip-boot .boot-screen { display: none; }
 @media (prefers-reduced-motion: reduce) { .boot-screen { display: none; } }
+
+/* ── Printing and "Save as PDF" ────────────────────────────────────────
+ * Dark text on white paper. Sections wait to be scrolled to before they appear
+ * and phones start with some closed, so on paper all of them are shown. What only
+ * works on a screen (menus, buttons, the form, moving photos) is left out. */
+@media print {
+  :root { color-scheme: light; }
+  *, *::before, *::after {
+    background: transparent !important;
+    color: var(--bg) !important;
+    animation: none !important;
+    transition: none !important;
+  }
+  header:has(nav), .skip-link, .back-link, .section-nav, .photo-strip, .page-end, .hero-actions, .boot-screen,
+  .contact-toggle, .contact-panel, .carousel-side, .lightbox-btn, .carousel-expand, .video-play,
+  .m-collapse-chevron, .flight-chart-table { display: none !important; }
+  main [style*="opacity"] { opacity: 1 !important; transform: none !important; }
+  .ach-logo, .exp-logo { background: var(--bg) !important; print-color-adjust: exact; padding: 6px; border-radius: var(--radius-sm); } /* some logos are white */
+  .flight-chart-plot svg { max-width: 100%; height: auto; }
+  main svg text { fill: var(--bg) !important; }
+  details::details-content { display: block !important; height: auto !important; content-visibility: visible !important; }
+  main section { min-height: 0 !important; padding-top: 24px !important; padding-bottom: 24px !important; }
+  .carousel, .contact-form-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  h1, h2, h3, h4 { break-after: avoid; }
+  figure, img, .entry, tr, li { break-inside: avoid; }
+}
 
 /* ── Radar signal chain ────────────────────────────────────────────── */
 .chain-stage { border-top: 1px solid var(--border); padding: 20px 0 28px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }

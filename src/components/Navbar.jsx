@@ -306,16 +306,20 @@ export default function Navbar() {
   const storeLang = (e) => { if (e.button === 1) writeStored('localStorage', 'lang', nextLang) }
   const langLink = { to: otherPage, hrefLang: nextLang, 'aria-label': t('nav.switchLang'), onClick: switchLang, onAuxClick: storeLang }
 
-  const handleNavClick = (sectionId) => {
-    if (isHome) {
-      const section = document.getElementById(sectionId)
+  // A menu entry that goes to a section of the home page. It is a real link, so it can
+  // be opened in a new tab; on the home page itself it scrolls there.
+  const sectionLink = (id) => ({
+    to: `/#${id}`,
+    onClick: (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+      setMenuOpen(false)
+      if (!isHome) return
+      e.preventDefault()
+      const section = document.getElementById(id)
       section?.scrollIntoView({ behavior: scrollBehavior() })
       focusTarget(section)
-    } else {
-      navigate(pathIn(i18n.language, '/#' + sectionId))
-    }
-    setMenuOpen(false)
-  }
+    },
+  })
 
   const openDrop     = () => { clearTimeout(dropTimer.current);    setDropOpen(true) }
   const closeDrop    = () => { dropTimer.current    = setTimeout(() => setDropOpen(false), 140) }
@@ -339,7 +343,7 @@ export default function Navbar() {
       if (e.key === 'Escape') {
         e.currentTarget.dataset.escClosed = '1'
         setOpen(false)
-        e.currentTarget.querySelector('button')?.focus()
+        e.currentTarget.querySelector('[aria-expanded]')?.focus()
       }
     },
   })
@@ -389,7 +393,7 @@ export default function Navbar() {
             style={{ display: 'flex', alignItems: 'center', gap: 4, flex: 1 }}
           >
             {simpleLinks.map((lnk) => (
-              <NavPill key={lnk.id} onClick={() => handleNavClick(lnk.id)}>
+              <NavPill key={lnk.id} {...sectionLink(lnk.id)}>
                 {lnk.label}
               </NavPill>
             ))}
@@ -415,7 +419,7 @@ export default function Navbar() {
                     }}
                   />
                 }
-                onClick={() => handleNavClick('projects')}
+                {...sectionLink('projects')}
               >
                 {t('nav.projects')}
               </NavPill>
@@ -681,12 +685,11 @@ export default function Navbar() {
           {/* Simple links */}
           <div style={{ marginBottom: 8 }}>
             {simpleLinks.map((lnk) => (
-              <button
+              <Link
                 key={lnk.id}
-                onClick={() => handleNavClick(lnk.id)}
+                {...sectionLink(lnk.id)}
                 style={{
-                  display: 'block', width: '100%', textAlign: 'left',
-                  background: 'none', border: 'none',
+                  display: 'block', lineHeight: 'normal', textDecoration: 'none',
                   borderBottom: '1px solid #1a1a1a',
                   padding: '15px 0',
                   fontSize: 16, color: '#c8c8c8',
@@ -698,7 +701,7 @@ export default function Navbar() {
                 onMouseLeave={(e) => (e.currentTarget.style.color = '#c8c8c8')}
               >
                 {lnk.label}
-              </button>
+              </Link>
             ))}
           </div>
 
@@ -836,13 +839,14 @@ function MobileAccordion({ id, label, open, onToggle, children }) {
   )
 }
 
-/* ── Nav pill button / link ────────────────────────────────────────── */
-function NavPill({ children, onClick, active, trailingIcon, ...aria }) {
+/* ── Nav pill: a link when it has `to`, else a button ────────────────────────────────────────── */
+function NavPill({ children, to, onClick, active, trailingIcon, ...aria }) {
   const [hovered, setHovered] = useState(false)
   const lit = active || hovered
+  const Tag = to ? Link : 'button'
   return (
-    <button
-      type="button"
+    <Tag
+      {...(to ? { to } : { type: 'button' })}
       {...aria}
       onClick={onClick}
       onMouseEnter={() => setHovered(true)}
@@ -853,7 +857,8 @@ function NavPill({ children, onClick, active, trailingIcon, ...aria }) {
         border: '1px solid',
         borderColor: lit ? '#2a2a2a' : 'transparent',
         padding: '6px 12px',
-        fontSize: 14, color: lit ? '#f0f0f0' : '#c8c8c8',
+        fontSize: 14, lineHeight: 'normal', color: lit ? '#f0f0f0' : '#c8c8c8',
+        textDecoration: 'none',
         cursor: 'pointer',
         fontFamily: 'Inter, sans-serif',
         transition: 'background 0.12s ease, border-color 0.12s ease, color 0.12s ease',
@@ -863,6 +868,6 @@ function NavPill({ children, onClick, active, trailingIcon, ...aria }) {
     >
       {children}
       {trailingIcon}
-    </button>
+    </Tag>
   )
 }
