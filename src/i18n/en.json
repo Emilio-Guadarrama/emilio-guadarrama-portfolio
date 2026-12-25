@@ -829,7 +829,7 @@
       "title": "MAGNIS v1 Ground Station",
       "role": "Lead designer, Ignitia Rocket Lab",
       "intro": "The ground station for the IGNIS avionics family. It receives LoRa telemetry from the flight computer and the team CanSat on two radios at once, logs every packet to microSD and shows it live on a laptop over USB and on a phone over its own Wi-Fi.",
-      "status": "Status: PCB fabricated. Firmware is preliminary and not yet tested on hardware."
+      "status": "Status: finished, not yet fully tested in the field."
     },
     "antennas": {
       "title": "Why two antennas",

@@ -829,7 +829,7 @@
       "title": "Estación terrena MAGNIS v1",
       "role": "Diseñador principal, Ignitia Rocket Lab",
       "intro": "La estación terrena de la familia de aviónica IGNIS. Recibe la telemetría LoRa de la computadora de vuelo y del CanSat del equipo con dos radios a la vez, guarda cada paquete en microSD y lo muestra en vivo en una laptop por USB y en un teléfono por su propio Wi-Fi.",
-      "status": "Estado: PCB fabricada. El firmware es preliminar y aún no se ha probado en hardware."
+      "status": "Estado: terminada, aún sin probarse por completo en campo."
     },
     "antennas": {
       "title": "Por qué dos antenas",
