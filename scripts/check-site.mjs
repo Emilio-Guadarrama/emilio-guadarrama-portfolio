@@ -387,6 +387,9 @@ const otherJobs = (browser) => [
       await shown(page, 'es', '/es/projects/magnis', texts.es.magnis.hero.back)
       expect(await page.evaluate(() => window.scrollY) === 600, 'the page moved')
       expect(await page.evaluate(() => localStorage.getItem('lang')) === 'es', 'the choice was not stored')
+      // The head follows a moment after the text; the checks below name what is wrong if it never does
+      await page.waitForFunction((address) => document.querySelector('link[rel="canonical"]').href === address,
+        { timeout: 5000 }, `${SITE_URL}/es/projects/magnis`).catch(() => {})
       const head = await page.evaluate(() => ({
         title: document.title,
         canonical: document.querySelector('link[rel="canonical"]').href,
