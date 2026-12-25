@@ -1,8 +1,8 @@
 // Terminal-style contact form, delivered by Formspree (free tier: 50 submissions a month)
-import { useState, useRef } from 'react'
+import { Fragment, useState, useRef } from 'react'
 import { flushSync } from 'react-dom'
 import { useTranslation } from 'react-i18next'
-import { AnimatePresence } from 'framer-motion'
+import { AnimatePresence, useReducedMotion } from 'framer-motion'
 import * as m from 'framer-motion/m'
 import { Mail, MapPin } from 'lucide-react'
 import { GitHubIcon, LinkedInIcon } from './icons'
@@ -11,8 +11,8 @@ import { Reveal } from './Reveal'
 const ENDPOINT = 'https://formspree.io/f/xpqoveeo'
 
 const FIELDS = [
-  { key: 'name',    type: 'text',     maxLength: 100  },
-  { key: 'email',   type: 'email',    maxLength: 254  },
+  { key: 'name',    type: 'text',     maxLength: 100,  autoComplete: 'name'  },
+  { key: 'email',   type: 'email',    maxLength: 254,  autoComplete: 'email' },
   { key: 'message', type: 'textarea', maxLength: 5000 },
 ]
 
@@ -42,9 +42,10 @@ const contactInfo = [
 
 /* ── Blinking cursor ───────────────────────────────────────────────── */
 function Cursor() {
+  const still = useReducedMotion()
   return (
     <m.span
-      animate={{ opacity: [1, 0, 1] }}
+      animate={still ? undefined : { opacity: [1, 0, 1] }}
       transition={{ duration: 1, repeat: Infinity, ease: 'steps(1)' }}
       style={{
         display: 'inline-block',
@@ -134,7 +135,7 @@ export default function ContactForm() {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: '1fr 1fr',
+            gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)',
             gap: 48,
             alignItems: 'start',
           }}
@@ -308,6 +309,7 @@ export default function ContactForm() {
                               } : undefined}
                               name={field.key}
                               type={field.type}
+                              autoComplete={field.autoComplete}
                               value={form[field.key]}
                               onChange={handleChange}
                               onFocus={() => setFocused(field.key)}
@@ -395,9 +397,11 @@ function ContactInfoRow({ Icon, label, href, isLast }) {
         fontSize: 13,
         color: hovered ? '#f0f0f0' : '#c8c8c8',
         letterSpacing: '0.01em', lineHeight: 1.4,
+        minWidth: 0, overflowWrap: 'anywhere', // the longest address wraps on 320 px phones
         transition: 'color 0.15s ease',
       }}>
-        {label}
+        {/* On the narrowest phones an address breaks after a slash, not inside a name */}
+        {label.split(/(?<=\/)/).map((part, i) => <Fragment key={i}>{i > 0 && <wbr />}{part}</Fragment>)}
       </span>
     </div>
   )

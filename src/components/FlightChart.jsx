@@ -61,6 +61,9 @@ export default function FlightChart() {
 
   const p = hover !== null ? DATA[hover] : null
   const tipLeft = p ? Math.min(Math.max(x(p[0]), 70), w - 70) : 0
+  const apogee = t('ignis.flight.chart.apogee', { alt: num(APOGEE.alt), t: num(APOGEE.t) })
+  // Ends beside the apogee, but never starts left of the chart (7.3 px per character)
+  const apogeeEnd = Math.max(x(APOGEE.t) - 10, apogee.length * 7.3)
   const facts = t('ignis.flight.chart.facts', { returnObjects: true })
 
   return (
@@ -84,7 +87,7 @@ export default function FlightChart() {
         onKeyDown={onKeyDown}
       >
         {w > 0 && (
-          <svg width={w} height={h} aria-hidden="true">
+          <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} aria-hidden="true">
             {/* Grid and y labels */}
             {Y_TICKS.map((v) => (
               <g key={v}>
@@ -113,9 +116,7 @@ export default function FlightChart() {
 
             {/* Apogee */}
             <circle cx={x(APOGEE.t)} cy={y(APOGEE.alt)} r={4} className="fc-dot" />
-            <text x={x(APOGEE.t) - 10} y={y(APOGEE.alt) - 12} textAnchor="end" className="fc-note">
-              {t('ignis.flight.chart.apogee', { alt: num(APOGEE.alt), t: num(APOGEE.t) })}
-            </text>
+            <text x={apogeeEnd} y={y(APOGEE.alt) - 12} textAnchor="end" className="fc-note">{apogee}</text>
 
             {/* Crosshair */}
             {p && (
