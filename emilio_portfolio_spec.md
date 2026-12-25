@@ -95,7 +95,7 @@ Technical font:   JetBrains Mono
 > Source of truth for degree, experience, projects, skills and awards: Emilio's CV
 > (`brand_assets/Emilio_Guadarrama_Electronics_Semiconductor_CV_EN.pdf`). Hardware tables come from the public IGNIS repos.
 > Exception: LASC 2026 results were corrected by Emilio (Oct 2026), and the Rocket Challenge ranking again on 9 Dec 2026: 9th of 45 (the IGNIS-1 poster and the first correction said 25); Rocket Challenge 1 km: 9th of 45;
-> Satellite Challenge CanSat: 9th of 24 in the PocketQube/CanSat category (13th of 49 entries overall; source: official LASC 2026 Satellite scoreboard, mission 217). The CV still says 10th of 100 and is out of date on this point.
+> Satellite Challenge CanSat: 9th of 24 in the PocketQube/CanSat category (13th of 49 entries overall; source: official LASC 2026 Satellite scoreboard, mission 217).
 
 ---
 
@@ -499,7 +499,7 @@ Originals live in `brand_assets/photos/`. The site serves resized copies from
 
 ## 9. Pending Assets
 
-- [x] Spanish CV with the new degree (the served ES and EN CVs match brand_assets/CV_2027/, checked 14 Dec 2026)
+- [x] Spanish CV with the new degree (the served ES and EN CVs match brand_assets/CV_2027/, updated 23 Dec 2026)
 - [ ] IGNIS v5 render or photo
 - [x] Ignitia Rocket Lab LinkedIn URL (added 14 Dec 2026)
 - [x] FIL talk year: 2026, confirmed by Emilio (the 2025 FIL exhibition entry is kept)
