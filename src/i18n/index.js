@@ -6,12 +6,15 @@ import en from './en.json'
 const inBrowser = typeof window !== 'undefined'
 
 // Spanish is a separate file, downloaded only by visitors who use it
+let wanted
 export async function setLanguage(lng) {
+  wanted = lng
   if (!i18n.hasResourceBundle(lng, 'translation')) {
     const { default: texts } = await import('./es.json')
     i18n.addResourceBundle(lng, 'translation', texts)
   }
-  await i18n.changeLanguage(lng)
+  // A newer choice made while the texts were downloading wins
+  if (wanted === lng) await i18n.changeLanguage(lng)
 }
 
 i18n.use(initReactI18next).init({

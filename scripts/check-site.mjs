@@ -434,6 +434,24 @@ const otherJobs = (browser) => [
       await shown(page, 'es', '/es', texts.es.hero.headline)
     })),
 
+  () => check('Back works even before the script has started', async () => {
+    const problems = await visit(browser, '/', { lang: 'es', width: 1440 }, async (page) => {
+      await page.locator('a.entry[href="/es/projects/magnis"]').click()
+      await shown(page, 'es', '/es/projects/magnis', texts.es.magnis.hero.back)
+      await clickLanguage(page, 'es')
+      await shown(page, 'en', '/projects/magnis', texts.en.magnis.hero.back)
+      // A slow computer, so that Back arrives before React does
+      await page.emulateCPUThrottling(4)
+      await page.evaluateOnNewDocument(() => {
+        if (location.pathname === '/projects/magnis') document.addEventListener('DOMContentLoaded', () => history.back())
+      })
+      await page.reload({ waitUntil: 'load' })
+      await shown(page, 'es', '/es', texts.es.hero.headline)
+    })
+    // React says that the HTML was another page's (error 418) and draws the right one
+    return problems.filter((p) => !/React error #418/.test(p))
+  }),
+
   () => check('Back stays in Spanish after choosing it', () =>
     visit(browser, '/', { lang: 'en', width: 1440 }, async (page) => {
       const card = 'a.entry[href="/projects/magnis"]'

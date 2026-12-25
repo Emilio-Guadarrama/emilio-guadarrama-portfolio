@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from 'react'
+import { lazy, Suspense, useEffect, useRef } from 'react'
 import { Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
@@ -38,11 +38,19 @@ export default function App() {
   useEffect(() => {
     if (lang === 'en' && readStored('localStorage', 'lang') === 'es') {
       const { pathname, search, hash } = window.location
-      navigate(pathIn('es', pathname) + search + hash, { replace: true })
+      navigate(pathIn('es', splitPath(pathname).path) + search + hash, { replace: true })
       return
     }
     setLanguage(lang).catch(() => {})
   }, [lang, navigate])
+
+  // Back or Forward pressed before React had started changed the address without the
+  // router hearing it. Tell it, or the old page would stay under the new address.
+  const startedAt = useRef(location.pathname)
+  useEffect(() => {
+    if (window.location.pathname === startedAt.current) return
+    window.dispatchEvent(new PopStateEvent('popstate', { state: window.history.state }))
+  }, [])
 
   return (
     <>
