@@ -8,7 +8,7 @@
  *   links: [{ label, to }] on a role (or on a compact org) → related project pages
  * ─────────────────────────────────────────────────────────────────── */
 
-import { Link } from 'react-router-dom'
+import Link from './Link'
 import * as m from 'framer-motion/m'
 import { Stagger } from './Reveal'
 import { staggerItem } from './variants'

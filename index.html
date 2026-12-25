@@ -13,6 +13,10 @@
     <meta name="author" content="Emilio Guadarrama" />
     <meta name="theme-color" content="#070707" />
     <link rel="canonical" href="https://emilioguadarrama.com/" />
+    <!-- The same page in each language, for search engines -->
+    <link rel="alternate" hreflang="en" href="https://emilioguadarrama.com/" />
+    <link rel="alternate" hreflang="es" href="https://emilioguadarrama.com/es" />
+    <link rel="alternate" hreflang="x-default" href="https://emilioguadarrama.com/" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Emilio Guadarrama" />
@@ -97,13 +101,12 @@
         </div>
       </div>
       <script>
-        try {
-          if (localStorage.getItem('lang') === 'es') {
-            document.getElementById('boot-label').textContent = 'cargando…'
-            document.getElementById('boot-slow-text').textContent = 'Está tardando más de lo normal. Puede que tu conexión sea lenta.'
-            document.getElementById('boot-reload').textContent = 'Recargar página'
-          }
-        } catch (e) { /* storage blocked: stay in English */ }
+        if (/^\/es(\/|$)/.test(location.pathname)) {
+          document.documentElement.lang = 'es'
+          document.getElementById('boot-label').textContent = 'cargando…'
+          document.getElementById('boot-slow-text').textContent = 'Está tardando más de lo normal. Puede que tu conexión sea lenta.'
+          document.getElementById('boot-reload').textContent = 'Recargar página'
+        }
       </script>
     </div>
     <script type="module" src="/src/main.jsx"></script>

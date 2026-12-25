@@ -8,6 +8,7 @@
 import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import { pathIn } from '../seo/routes'
 
 const SHOW_MS = 300
 const SLOW_MS = 8000
@@ -15,7 +16,7 @@ const SLOW_MS = 8000
 export default function PageLoading() {
   const [phase, setPhase] = useState('quiet') // quiet | loading | slow
   const { pathname } = useLocation()
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
 
   useEffect(() => {
     const show = setTimeout(() => setPhase('loading'), SHOW_MS)
@@ -39,7 +40,7 @@ export default function PageLoading() {
               <button type="button" className="ext-link page-loading-reload" onClick={() => window.location.reload()}>
                 {t('routeError.reload')}
               </button>
-              <a href="/" className="ext-link">{t('notFound.home')}</a>
+              <a href={pathIn(i18n.language, '/')} className="ext-link">{t('notFound.home')}</a>
             </div>
           </>
         )}

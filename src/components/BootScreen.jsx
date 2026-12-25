@@ -12,6 +12,7 @@ import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useBrowserValue } from '../hooks/useBrowserValue'
+import { splitPath } from '../seo/routes'
 import { readStored, writeStored } from '../utils/storage'
 
 const LINES = [
@@ -30,7 +31,7 @@ export default function BootScreen() {
   const { pathname } = useLocation()
   const skip = useBrowserValue(alreadySeen, false)
   const [done, setDone] = useState(false)
-  if (done || skip || pathname.replace(/\/+$/, '') !== '/projects/ignis') return null
+  if (done || skip || splitPath(pathname).path.replace(/\/+$/, '') !== '/projects/ignis') return null
   return <Log onDone={() => { writeStored('sessionStorage', 'booted', '1'); setDone(true) }} />
 }
 
