@@ -1,6 +1,6 @@
 // Makes the small WebP copies of the photos in public/photos:
-//   <name>-thumb.webp  480 px wide (360 if upright), for grids, cards and
-//                      carousel thumbnails
+//   <name>-mini.webp   240 px wide, for carousel thumbnails
+//   <name>-thumb.webp  480 px wide (360 if upright), for grids and cards
 //   <name>-800.webp    800 px wide (or full size if smaller), for large slots on
 //                      phones and normal screens
 // and writes src/data/photoSizes.json, the real [width, height] of every photo
@@ -42,6 +42,7 @@ await Promise.all(sources.map(async ({ file, name }) => {
   const { autoOrient } = await sharp(file).metadata()
   const { width, height } = autoOrient
   const small = height > width ? 360 : 480
+  await copy(file, '-mini', 240, 70)
   await copy(file, '-thumb', small, 74)
   if (width <= small) return
   await copy(file, '-800', 800, 76)

@@ -21,7 +21,7 @@ import { useTranslation } from 'react-i18next'
 import { X, ChevronLeft, ChevronRight, Play, Maximize2 } from 'lucide-react'
 import VideoPlayer from './VideoPlayer'
 import RetryImg from './RetryImg'
-import { photo, still, thumb } from './photo'
+import { mini, photo, still, thumb } from './photo'
 
 // How wide a photo is drawn: the carousel slide, and a grid cell by column count
 const STAGE_SIZES = '(max-width: 760px) calc(100vw - 48px), 800px'
@@ -226,7 +226,7 @@ function Carousel({ items, stageAspect, mobileAspect, priority, onOpen, register
             >
               <span className="carousel-thumb-img">
                 <RetryImg
-                  src={thumb(it.video ? it.poster : it.src)}
+                  {...mini(it.video ? it.poster : it.src)}
                   alt=""
                   loading="lazy"
                   decoding="async"

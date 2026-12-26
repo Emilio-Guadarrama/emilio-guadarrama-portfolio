@@ -1223,12 +1223,12 @@
   "seo": {
     "radar": "SPECULA-1, un radar FMCW de 5.8 GHz y bajo costo en diseño: generador de chirp, captura con ESP32-S3 y procesamiento en Python. Simulaciones y pantalla en vivo.",
     "magnis": "MAGNIS v1, la estación terrena LoRa de IGNIS: dos receptores con una antena omni y una Yagi, registro en microSD y telemetría en vivo. ESP32, 915 MHz.",
-    "home": "Estudiante de Ingeniería en Electrónica y Semiconductores en el Tec de Monterrey. Diseñador principal de IGNIS, una computadora de vuelo de cohete de código abierto que voló en LASC 2026.",
-    "ignis": "IGNIS, una computadora de vuelo de cohete de código abierto para Ignitia Rocket Lab: ESP32-S3, telemetría LoRa, GNSS, IMU y dos canales pirotécnicos. La v2.2 voló en LASC 2026. Historial de revisiones, análisis de fallas y datos de vuelo.",
-    "satellite": "CanSat de Ignitia Rocket Lab para LASC 2026, derivado de IGNIS, con medición de vibraciones, telemetría LoRa y recuperación independiente con paracaídas. Emilio fue líder de misión.",
-    "ignitia": "Ignitia Rocket Lab, equipo de cohetería estudiantil de 30 integrantes del Tec de Monterrey. Emilio es Vicepresidente y Líder de Electrónica y Aviónica, y lidera el área de electrónica y aviónica de 9 integrantes.",
-    "frc": "Tres temporadas con el equipo Daedalus 7102 de FIRST Robotics Competition, incluido el Campeonato Mundial 2024 en Houston, al que clasificó ganando el Regional Hermosillo.",
-    "techo": "Construcción de vivienda de emergencia junto a familias de comunidades vulnerables de Jalisco con TECHO México, primero como voluntario y después liderando cuadrillas.",
+    "home": "Estudiante de Ingeniería en Electrónica y Semiconductores en el Tec de Monterrey. Diseñador principal de IGNIS, computadora de vuelo que voló en LASC 2026.",
+    "ignis": "IGNIS, computadora de vuelo de código abierto: ESP32-S3, LoRa, GNSS, IMU y dos canales pirotécnicos. La v2.2 voló en LASC 2026. Análisis de fallas y datos de vuelo.",
+    "satellite": "CanSat de Ignitia Rocket Lab para LASC 2026, derivado de IGNIS, con sensor de vibraciones, telemetría LoRa y recuperación independiente. Emilio fue líder de misión.",
+    "ignitia": "Ignitia Rocket Lab, equipo estudiantil de cohetería de 30 integrantes del Tec de Monterrey. Emilio es Vicepresidente y lidera el área de electrónica y aviónica.",
+    "frc": "Tres temporadas con el equipo Daedalus 7102 de FIRST Robotics Competition, incluido el Campeonato Mundial 2024 en Houston, tras ganar el Regional Hermosillo.",
+    "techo": "Vivienda de emergencia junto a familias de comunidades vulnerables de Jalisco con TECHO México, primero como voluntario y después liderando cuadrillas.",
     "fifawc": "Voluntario de elenco en las ceremonias previas a los partidos en el Estadio Guadalajara durante la Copa Mundial de la FIFA 2026, la primera con 48 equipos.",
     "notFound": "Esta página no existe."
   },

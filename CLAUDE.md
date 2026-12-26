@@ -39,5 +39,5 @@
 
 ## Bilingual (EN/ES)
 - Every visible string has EN and ES in `src/i18n/`. The address decides the language: Spanish pages are under `/es`. The language button stores the choice in localStorage.
-- Internal links use `src/components/Link.jsx`, not the router's `Link`, so they stay in the current language. New pages also go in `public/sitemap.xml`, once per language.
+- Internal links use `src/components/Link.jsx`, not the router's `Link`, so they stay in the current language. New pages also go in `public/sitemap.xml`, once per language; when a page's content changes, update its `lastmod` there.
 - Stay in English in both languages: technical terms (ESP32-S3, LoRa, MOSFET, UART), competition names (LASC, ENMICE, FIRST) and tagged labels (IGNIS, LASC 2026).

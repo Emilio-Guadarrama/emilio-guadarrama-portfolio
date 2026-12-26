@@ -8,6 +8,7 @@
 // that markup (src/main.jsx) and RouteMeta keeps the head correct.
 // Also writes dist/404.html, which Vercel sends with status 404 for any address
 // that has no file.
+import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
@@ -98,6 +99,20 @@ const moveToSpanish = (html) => html.replace(charset, () => `${charset}
     </script>
     <style>.moving #root { display: none; }</style>`)
 
+// Only this site's own scripts may run: its files, and the short ones written in the
+// page, which are recognised by their hash. Vercel adds its comment bar to previews.
+const scriptSources = ["'self'", ...(process.env.VERCEL_ENV === 'preview' ? ['https://vercel.live'] : [])]
+function withPolicy(page) {
+  const html = page.replace(/\r\n/g, '\n') // browsers hash the text with plain line ends
+  const hashes = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)]
+    .map(([, code]) => `'sha256-${createHash('sha256').update(code).digest('base64')}'`)
+  const policy = [
+    `script-src ${[...scriptSources, ...new Set(hashes)].join(' ')}`,
+    "object-src 'none'", "base-uri 'none'", "form-action 'self'",
+  ].join('; ')
+  return html.replace(charset, () => `${charset}\n    <meta http-equiv="Content-Security-Policy" content="${policy}" />`)
+}
+
 // Puts the page's content and the files it needs into the template
 function page(html, key, lang, content) {
   const spanishTexts = lang === 'es' ? `<link rel="modulepreload" crossorigin href="/assets/${spanish}">` : ''
@@ -142,6 +157,7 @@ for (const lang of LANGS) {
     mkdirSync(dir, { recursive: true })
     html = page(html, key, lang, content)
     if (lang === 'en') html = moveToSpanish(html)
+    html = withPolicy(html)
     writeFileSync(join(dir, 'index.html'), html)
     console.log(`prerendered ${address} (${Math.round(html.length / 1024)} KB)`)
   }
@@ -166,5 +182,5 @@ for (const [pattern, replacement] of changes) {
   if (!pattern.test(notFoundHtml)) throw new Error(`Template tag not found for 404.html: ${pattern}`)
   notFoundHtml = notFoundHtml.replace(pattern, () => replacement)
 }
-writeFileSync(join(dist, '404.html'), moveToSpanish(notFoundHtml))
+writeFileSync(join(dist, '404.html'), withPolicy(moveToSpanish(notFoundHtml)))
 console.log('wrote 404.html')
