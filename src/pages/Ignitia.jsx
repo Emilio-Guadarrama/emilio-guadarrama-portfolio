@@ -20,7 +20,7 @@ const LINKS = {
   instagram: 'https://www.instagram.com/ignitia.rocketlab',
   linkedin: 'https://www.linkedin.com/company/ignitia-rocket-lab',
   github: 'https://github.com/Ignitia-Rocket-Lab',
-  lasc: 'https://www.lasc.space/',
+  lasc: 'https://www.lasc.space/past-events/7th-lasc',
   vega: 'https://github.com/LuisFLara04/VEGA-V1.3-FlightComputer',
 }
 

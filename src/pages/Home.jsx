@@ -48,7 +48,7 @@ export default function Home() {
   const volunteering = t('volunteering.items',  { returnObjects: true })
   const featuredFacts = t('featured.facts',     { returnObjects: true })
   const failures     = t('ignis.failures.items', { returnObjects: true })
-  const failure      = Array.isArray(failures) ? failures[1] : null
+  const failure      = Array.isArray(failures) ? failures.find((f) => f.key === 'imu') : null
   const achievements = t('achievements.items', { returnObjects: true })
   const languages    = t('about.languages',    { returnObjects: true })
 

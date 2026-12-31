@@ -1110,10 +1110,10 @@ section[id] { scroll-margin-top: 60px; }
   .exp-summary, .exp-org-links { margin-left: 40px; }
   .exp-role { padding-left: 40px; }
   .exp-role.has-image, .exp-org-body.has-image { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  /* Phones get the text only, and each role's last two bullets: the earlier
-     ones repeat the IGNIS section and the numbers above it */
+  /* Phones get the text only, and each role's first and last bullets: the ones
+     between repeat the IGNIS section and the numbers above it */
   .exp-role-img { display: none; }
-  .exp-bullets li:nth-last-child(n + 3) { display: none !important; }
+  .exp-bullets li:not(:first-child, :last-child) { display: none !important; }
 }
 
 /* ── Home — Skills (compact rows of chips) ─────────────────────────── */
