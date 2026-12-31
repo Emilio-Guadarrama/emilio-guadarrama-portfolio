@@ -66,7 +66,7 @@ Technical font:   JetBrains Mono
 - Logo: `EG` — links to `/`
 - Nav links: About · Experience · Contact · Projects (dropdown) · Volunteering (dropdown)
 - Language toggle: `EN / ES` — remembers preference in localStorage
-- CTA button: `Download CV` — dropdown with English and Spanish PDFs
+- CTA button: `Download CV` — dropdown with English and Spanish PDFs, then the plain ATS version of each
 
 ### Footer
 - Name + role
@@ -493,7 +493,7 @@ Originals live in `brand_assets/photos/`. The site serves resized copies from
 | `photos/FRC/1`, `2 championship`, `3` | FRC gallery — 2023, 2024, 2025 seasons |
 | `photos/volunteering/Techo/*` | TECHO gallery, one group per build |
 | `photos/volunteering/FIFA World Cup 2026/` | FIFA page |
-| `Emilio_Guadarrama_Electronics_Semiconductor_CV_EN.pdf`, `Emilio_Guadarrama_Electronica_Semiconductores_CV_ES.pdf` | Download CV dropdown (served from `public/brand_assets/`) |
+| `Emilio_Guadarrama_Electronics_Semiconductor_CV_EN.pdf`, `Emilio_Guadarrama_Electronica_Semiconductores_CV_ES.pdf` and their `_CV_ATS_` versions | Download CV dropdown (served from `public/brand_assets/`) |
 
 ---
 
