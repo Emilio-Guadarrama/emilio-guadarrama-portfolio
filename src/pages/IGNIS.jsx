@@ -228,7 +228,7 @@ export default function IGNIS() {
           <h2 style={h2}>{t('ignis.flight.title')}</h2>
           <p style={{ ...lead, marginBottom: 20 }}>{t('ignis.flight.lead')}</p>
           <div style={{ marginBottom: 40 }}>
-            <ExternalLink href="https://www.lasc.space/">{t('ignis.docs.lasc')} ↗</ExternalLink>
+            <ExternalLink href="https://www.lasc.space/past-events/7th-lasc">{t('ignis.docs.lasc')} ↗</ExternalLink>
           </div>
 
           <FlightChart />

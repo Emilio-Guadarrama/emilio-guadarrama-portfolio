@@ -33,9 +33,9 @@
   },
   "stats": [
     {"value": "Voló", "label": "IGNIS v2.2 fue la computadora de vuelo principal en LASC 2026, Brasil"},
-    {"value": "9.º de 45", "label": "equipos en el Rocket Challenge de LASC 2026, categoría 1 km"},
-    {"value": "188 ms", "label": "latencia de detección de apogeo barométrica, medida en un vuelo de prueba de IGNIS"},
-    {"value": "40.2%", "label": "pérdida de paquetes de telemetría, rastreada; llevó a una estación terrena de doble antena"}
+    {"value": "9.º de 45", "label": "participaciones con puntaje en el Rocket Challenge de LASC 2026, categoría 1 km"},
+    {"value": "188 ms", "label": "del apogeo al comando de despliegue, medidos en un vuelo de prueba de IGNIS"},
+    {"value": "40.2%", "label": "de pérdida de paquetes de telemetría en un vuelo de prueba; llevó a una estación terrena de doble antena"}
   ],
   "about": {
     "title": "Sobre mí",
@@ -184,8 +184,8 @@
         "v": "La v2.2 voló como computadora de vuelo principal en LASC 2026 en Brasil, donde el equipo quedó 9.º de 45 en el Rocket Challenge de 1 km."
       },
       {
-        "k": "Lista para producción",
-        "v": "La v5 se rediseñó para ensamble SMT llave en mano en JLCPCB: 109 colocaciones y 40 líneas de BOM, para que pueda fabricarse sin depender de su diseñador original."
+        "k": "Diseñada para ensamble",
+        "v": "La v5 está diseñada para ensamble SMT llave en mano en JLCPCB: 109 componentes en 40 líneas de BOM. El esquemático y la lista de partes están terminados; el layout de la PCB está en proceso."
       }
     ],
     "failureLabel": "Del análisis de fallas",
@@ -302,7 +302,7 @@
     "hero": {
       "title": "IGNIS Flight Computer",
       "subtitle": "Computadora de vuelo de código abierto para cohetes de Ignitia Rocket Lab, de 2025 a la fecha",
-      "status": "La v2.2 voló en LASC 2026; la v5 está rediseñada para ensamble llave en mano",
+      "status": "La v2.2 voló en LASC 2026; la v5, diseñada para ensamble llave en mano, está en layout de PCB",
       "intro": "Computadora de vuelo propia para cohetería estudiantil: mide el vuelo, detecta el apogeo en tiempo real, dispara las cargas de recuperación, transmite telemetría LoRa y registra cada muestra. Cada revisión corrige lo que las pruebas encontraron en la anterior.",
       "back": "← Regresar a Proyectos",
       "roleLabel": "Rol",
@@ -319,7 +319,7 @@
         { "rev": "v2.2", "text": "Revisión corregida; computadora de vuelo principal en LASC 2026." },
         { "rev": "v3", "text": "Actualización incremental; nunca se fabricó." },
         { "rev": "v4", "text": "Dos unidades construidas; detenida por disponibilidad de componentes y un error en la red de USB-C." },
-        { "rev": "v5", "text": "Abastecimiento primero, todo SMD, llave en mano; tarjeta de Ø75 mm. Planeada para 2027." }
+        { "rev": "v5", "text": "Abastecimiento primero, diseñada para ensamble llave en mano; tarjeta de Ø75 mm. En layout de PCB, planeada para 2027." }
       ],
       "jump": "Ver detalles",
       "earlier": "Revisiones anteriores",
@@ -397,9 +397,9 @@
         "colAlt": "Altitud (m)",
         "colVel": "Velocidad (m/s)"
       },
-      "latency": "Latencia de detección de apogeo barométrica, medida en un vuelo de prueba de IGNIS",
+      "latency": "Del apogeo al comando de despliegue, medidos en un vuelo de prueba de IGNIS",
       "toMagnis": "MAGNIS v1: la estación terrena de doble antena",
-      "loss": "Pérdida de paquetes de telemetría, rastreada; llevó a una estación terrena de doble antena"
+      "loss": "Pérdida de paquetes de telemetría en un vuelo de prueba antes de LASC; llevó a una estación terrena de doble antena"
     },
     "failures": {
       "title": "Análisis de fallas",
@@ -409,7 +409,7 @@
       "fix": "Solución",
       "items": [
         { "title": "Lecturas de presión erróneas", "symptom": "El barómetro marcaba 497 hPa en lugar de ~830 hPa.", "cause": "Pin de chip-select flotante.", "fix": "Corregido en la v2.2; la v5 define cada pin de configuración." },
-        { "title": "IMU perdida tras el impacto", "symptom": "Datos de la IMU inválidos durante 12,970 filas del registro mientras el barómetro en el mismo bus I²C seguía funcionando.", "cause": "Pin de dirección flotante.", "fix": "Pin de dirección definido en el diseño de la v5." },
+        { "key": "imu", "title": "IMU perdida tras el impacto", "symptom": "Datos de la IMU inválidos durante 12,970 filas del registro mientras el barómetro en el mismo bus I²C seguía funcionando.", "cause": "Probable: pin de dirección flotante.", "fix": "Pin de dirección definido en el diseño de la v5." },
         { "title": "Falso despegue en pruebas", "symptom": "Un debounce de 40 ms permitió que el movimiento de la mano activara \"boost\".", "cause": "Debounce demasiado corto para el manejo real.", "fix": "Debounce de 250 ms más un bloqueo de altitud mínima de 30 m antes de cualquier despliegue." }
       ]
     },
@@ -429,10 +429,10 @@
         ["PCB","4 capas, Ø75 mm, diseñada para fabricación y ensamble en JLCPCB"]
       ],
       "title": "Rediseño v5 para manufactura",
-      "lead": "Después de que la disponibilidad de componentes detuvo la v4, rediseñé la v5 empezando por el abastecimiento: revisé existencias y ciclo de vida antes del layout y preparé la tarjeta para ensamble SMT llave en mano en JLCPCB, de modo que pueda producirse de nuevo sin depender de su diseñador original.",
+      "lead": "Después de que la disponibilidad de componentes detuvo la v4, rediseñé la v5 empezando por el abastecimiento: revisé existencias y ciclo de vida antes del layout y elegí las partes para ensamble SMT llave en mano en JLCPCB, de modo que pueda producirse de nuevo sin depender de su diseñador original. El esquemático y la lista de partes están terminados; el layout de la PCB está en proceso.",
       "hardware": "Hardware",
       "stats": [
-        { "value": "109", "label": "Colocaciones SMT, preparadas para ensamble en JLCPCB" },
+        { "value": "109", "label": "Componentes en la tarjeta, elegidos para ensamble en JLCPCB" },
         { "value": "40", "label": "Líneas de BOM, pasivos estandarizados 0603/0805" },
         { "value": "37 / 40", "label": "Líneas de BOM también disponibles con un distribuidor mexicano para reparación local" },
         { "value": "Ø75 mm", "label": "Tarjeta circular montada a lo ancho del fuselaje" }
@@ -440,7 +440,7 @@
       "points": [
         "Componentes alternos seleccionados para la IMU y el barómetro.",
         "Montar la tarjeta a lo ancho del fuselaje en lugar de a lo largo acorta la bahía de aviónica lo suficiente para el cohete más pequeño del equipo.",
-        "Un paquete de manufactura completo para producción repetible."
+        "Sigue: terminar el layout de la PCB y generar los archivos de fabricación."
       ]
     },
     "platform": {
@@ -465,8 +465,8 @@
       "headers": ["Decisión", "Motivo"],
       "rows": [
         {"decision":"ESP32-S3 como MCU","reason":"USB nativo (sin puente USB-UART), LX7 de doble núcleo a 240 MHz y PSRAM octal para el registro de vuelo"},
-        {"decision":"Doble AMS1117 en lugar del buck XL4005","reason":"El XL4005 no está disponible en México; análisis térmico: 0.95 W en la etapa de 5 V y 0.68 W en la de 3.3 V, aceptable para un vuelo corto"},
-        {"decision":"LoRa 915 MHz","reason":"Largo alcance, bajo consumo y banda libre de licencia en Latinoamérica"}
+        {"decision":"Doble AMS1117 en lugar del buck XL4005","reason":"El XL4005 no está disponible en México; análisis térmico a 7.4 V y 0.4 A: 0.95 W en la etapa de 5 V y 0.68 W en la de 3.3 V, aceptable para un vuelo corto"},
+        {"decision":"LoRa 915 MHz","reason":"Largo alcance, bajo consumo y una banda ISM usada en todo el continente americano (los límites varían por país)"}
       ]
     },
     "docs": {
@@ -833,7 +833,7 @@
     },
     "antennas": {
       "title": "Por qué dos antenas",
-      "lead": "En LASC 2026 los registros mostraron 40.2% de pérdida de paquetes de telemetría. Ninguna antena da a la vez cobertura amplia y largo alcance: la ganancia sale de estrechar el haz. MAGNIS usa dos radios y dos antenas, y cada una cubre lo que la otra sacrifica.",
+      "lead": "En un vuelo de prueba antes de LASC 2026, los registros mostraron 40.2% de pérdida de paquetes de telemetría. Ninguna antena da a la vez cobertura amplia y largo alcance: la ganancia sale de estrechar el haz. MAGNIS usa dos radios y dos antenas, y cada una cubre lo que la otra sacrifica.",
       "items": [
         {
           "port": "Radio 1 · J1",
@@ -1013,7 +1013,7 @@
         { "label": "Hardware", "text": "ESP32-DevKitC-32E, RFM95W LoRa 915 MHz, BMP180, MPU-6050, microSD y dos canales pirotécnicos optoaislados con detección de continuidad." },
         { "label": "Firmware", "text": "Secuencia de vuelo de siete estados, de la plataforma al aterrizaje, con el pin remove-before-flight como único interruptor de armado." },
         { "label": "Estado", "text": "Ensamblada, programada y probada en banco, con muy pocos errores para una primera placa." },
-        { "label": "Vuelos", "text": "Cuatro vuelos el 10 de dic de 2026. Dos de los cohetes se perdieron, así que solo dos vuelos devolvieron datos. Las bitácoras recuperadas llegan a 603 m y 372 m AGL, y la de 372 m muestra que la computadora disparó un canal pirotécnico en el apogeo." }
+        { "label": "Vuelos", "text": "Cuatro vuelos el 10 de dic de 2026. El paracaídas no se desplegó en ninguno: fallas mecánicas en los tres primeros y una falla electrónica en el cuarto. Dos de los cohetes se perdieron, así que solo dos vuelos devolvieron datos. Las bitácoras recuperadas llegan a 603 m y 372 m AGL, y la de 372 m muestra que la computadora disparó un canal pirotécnico en el apogeo." }
       ],
       "repo": "Repositorio de VEGA v1.3"
     },

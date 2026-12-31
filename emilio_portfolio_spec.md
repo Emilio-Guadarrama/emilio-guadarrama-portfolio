@@ -230,14 +230,14 @@ v2 → v2.2 changes (from Emilio's notes):
 Build & test: assembled in-house (laser-cut stencil, reflow, rework); bench-tested the pyro channels with the IMU and barometer; command-tested the pyro system.
 
 Flight at LASC 2026 (Brazil): primary flight computer. Flight logs analyzed with Python/pandas:
-- 188 ms barometric apogee-detection latency measured
-- 40.2% telemetry packet loss traced, which led to a dual-antenna ground station
+- 188 ms from apogee to the deployment command, measured on one test flight (74 m apogee, August 2026), not at LASC
+- 40.2% telemetry packet loss on the same test flight before LASC, not at LASC; its cause is not confirmed. It led to a dual-antenna ground station
 
 #### Failure analysis (from bench and flight logs)
 | Symptom | Root cause | Fix |
 |---|---|---|
 | Barometer read 497 hPa instead of ~830 hPa | Floating chip-select pin | Fixed in v2.2; v5 defines every strap pin |
-| IMU invalid for 12,970 log rows while the barometer on the same I²C bus kept working | Floating address pin, after impact | Address pin defined in the v5 design |
+| IMU invalid for 12,970 log rows while the barometer on the same I²C bus kept working | Suspected: floating address pin, after impact | Address pin defined in the v5 design |
 | False liftoff in testing — hand movement triggered "boost" | 40 ms debounce | 250 ms debounce plus a 30 m minimum-altitude interlock before any deployment |
 
 #### v5 — Designed for manufacturing
@@ -255,11 +255,11 @@ Hardware (from the IGNIS v5 repo):
 | Pyro | 2 channels, optically isolated MOSFET deployment with continuity sensing |
 | PCB | 4-layer · Ø75 mm circular · JLCPCB fabrication and assembly |
 
-- Redesigned for turnkey SMT assembly at JLCPCB (109 placements, 40 BOM lines) after component-availability problems on v4.
+- Redesigned for turnkey SMT assembly at JLCPCB (109 parts, 40 BOM lines) after component-availability problems on v4.
 - Stock and lifecycle checked before layout; standardized 0603/0805 passives; alternate parts for the IMU and barometer.
 - 37 of 40 BOM lines also stocked by a Mexican distributor for local repair.
 - Mounted across the airframe instead of along it, shortening the avionics bay to fit the team's smallest rocket.
-- Manufacturing package for repeatable production independent of the original designer.
+- Status (31 Dec 2026, from Emilio): schematic and parts list done, PCB layout in progress. There are no fabrication files yet, so do not call it production-ready.
 
 #### Platform hardware (all revisions)
 4-layer stackup with a dedicated ground reference for the RF microstrip · via-fenced RF keepout · via-in-pad MCU thermal pad · opto-isolated MOSFET pyro drivers with continuity sensing · USB-C with ESD protection.
@@ -358,7 +358,7 @@ Divided into clear sections, with jump links under the hero.
 
 #### Training the new generation (VEGA v1.3) — added Dec 2026
 - Third-generation recruitment challenge (Oct–Dec 2026). Emilio taught flight-computer design to the new electronics members as a series of Altium Designer challenges, until they designed VEGA v1.3, a simplified flight computer, themselves, using the IGNIS schematics as reference and his advice. The design is entirely theirs.
-- Rows: Method · Hardware (ESP32-DevKitC-32E, RFM95W 915 MHz, BMP180, MPU-6050, microSD, 2 opto-isolated pyro channels with continuity sensing) · Firmware (7-state flight sequence, remove-before-flight pin as the only arming switch) · Status (assembled, programmed and bench-tested) · Flights (added 11 Dec 2026, from Emilio: four flights on 10 Dec 2026; two of the rockets were lost, so only two flights returned data. The cause of the losses is deliberately not stated. Recovered logs, `VEGA_0012.csv` and `VEGA_0009.csv`, logged at about 50 Hz and reach 603 m and 372 m AGL; the 603 m log ends near apogee with no pyro firing recorded. Corrected 31 Dec 2026: `VEGA_0009.csv` shows the computer firing a pyro channel at apogee; its 418 m reading is a jump of a few samples just after firing, not altitude. No log shows ignition on all four flights, so the site does not claim it).
+- Rows: Method · Hardware (ESP32-DevKitC-32E, RFM95W 915 MHz, BMP180, MPU-6050, microSD, 2 opto-isolated pyro channels with continuity sensing) · Firmware (7-state flight sequence, remove-before-flight pin as the only arming switch) · Status (assembled, programmed and bench-tested) · Flights (added 11 Dec 2026, from Emilio: four flights on 10 Dec 2026; two of the rockets were lost, so only two flights returned data. The parachute did not deploy on any flight: mechanical failures on the first three, an electronics failure on the fourth (source: VEGA v1.3 README). Recovered logs, `VEGA_0012.csv` and `VEGA_0009.csv`, logged at about 50 Hz and reach 603 m and 372 m AGL; the 603 m log ends near apogee with no pyro firing recorded. Corrected 31 Dec 2026: `VEGA_0009.csv` shows the computer firing a pyro channel at apogee; its 418 m reading is a jump of a few samples just after firing, not altitude. No log shows ignition on all four flights, so the site does not claim it).
 - Link: github.com/LuisFLara04/VEGA-V1.3-FlightComputer. The new members are not named (no-roster rule).
 - Gallery (carousel, added 11 Dec 2026, files in `public/photos/vega/`, originals in `brand_assets/photos/vega/`): fully assembled in the avionics bay · powered on the bench · bare board top · bare board bottom (cropped so the silkscreen names are not shown) · board in the soldering holder · reflow oven · 8 s lab video with the unit hoisted on a cord (caption is a neutral description; confirm what the test was).
 
