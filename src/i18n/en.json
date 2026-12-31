@@ -1013,7 +1013,7 @@
         { "label": "Hardware", "text": "ESP32-DevKitC-32E, RFM95W 915 MHz LoRa, BMP180, MPU-6050, microSD and two opto-isolated pyro channels with continuity sensing." },
         { "label": "Firmware", "text": "Seven-state flight sequence from pad to landing, with the remove-before-flight pin as the only arming switch." },
         { "label": "Status", "text": "Assembled, programmed and bench-tested, with very few mistakes for a first board." },
-        { "label": "Flights", "text": "Four flights on 10 Dec 2026. Data acquisition and ignition worked correctly on all four. Two of the rockets were lost, so only two flights returned data; the recovered logs reach 603 m and 418 m AGL." }
+        { "label": "Flights", "text": "Four flights on 10 Dec 2026. Two of the rockets were lost, so only two flights returned data. The recovered logs reach 603 m and 372 m AGL, and the 372 m log shows the computer firing a pyro channel at apogee." }
       ],
       "repo": "VEGA v1.3 repository"
     },
@@ -1096,7 +1096,7 @@
         {
           "year": "10 Dec 2026",
           "event": "VEGA v1.3 first flights",
-          "detail": "Four flights; data acquisition and ignition worked correctly on all four, and two returned flight data"
+          "detail": "Four flights; two returned flight data"
         },
         {
           "year": "Dec 2026",

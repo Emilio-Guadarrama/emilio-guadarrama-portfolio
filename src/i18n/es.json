@@ -1013,7 +1013,7 @@
         { "label": "Hardware", "text": "ESP32-DevKitC-32E, RFM95W LoRa 915 MHz, BMP180, MPU-6050, microSD y dos canales pirotécnicos optoaislados con detección de continuidad." },
         { "label": "Firmware", "text": "Secuencia de vuelo de siete estados, de la plataforma al aterrizaje, con el pin remove-before-flight como único interruptor de armado." },
         { "label": "Estado", "text": "Ensamblada, programada y probada en banco, con muy pocos errores para una primera placa." },
-        { "label": "Vuelos", "text": "Cuatro vuelos el 10 de dic de 2026. La adquisición de datos y la ignición funcionaron correctamente en los cuatro. Dos de los cohetes se perdieron, así que solo dos vuelos devolvieron datos; las bitácoras recuperadas llegan a 603 m y 418 m AGL." }
+        { "label": "Vuelos", "text": "Cuatro vuelos el 10 de dic de 2026. Dos de los cohetes se perdieron, así que solo dos vuelos devolvieron datos. Las bitácoras recuperadas llegan a 603 m y 372 m AGL, y la de 372 m muestra que la computadora disparó un canal pirotécnico en el apogeo." }
       ],
       "repo": "Repositorio de VEGA v1.3"
     },
@@ -1096,7 +1096,7 @@
         {
           "year": "10 Dic 2026",
           "event": "Primeros vuelos de VEGA v1.3",
-          "detail": "Cuatro vuelos; la adquisición de datos y la ignición funcionaron correctamente en los cuatro, y dos devolvieron datos de vuelo"
+          "detail": "Cuatro vuelos; dos devolvieron datos de vuelo"
         },
         {
           "year": "Dic 2026",

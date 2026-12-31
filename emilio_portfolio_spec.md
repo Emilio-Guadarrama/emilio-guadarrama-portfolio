@@ -358,7 +358,7 @@ Divided into clear sections, with jump links under the hero.
 
 #### Training the new generation (VEGA v1.3) — added Dec 2026
 - Third-generation recruitment challenge (Oct–Dec 2026). Emilio taught flight-computer design to the new electronics members as a series of Altium Designer challenges, until they designed VEGA v1.3, a simplified flight computer, themselves, using the IGNIS schematics as reference and his advice. The design is entirely theirs.
-- Rows: Method · Hardware (ESP32-DevKitC-32E, RFM95W 915 MHz, BMP180, MPU-6050, microSD, 2 opto-isolated pyro channels with continuity sensing) · Firmware (7-state flight sequence, remove-before-flight pin as the only arming switch) · Status (assembled, programmed and bench-tested) · Flights (added 11 Dec 2026, from Emilio: four flights on 10 Dec 2026; data acquisition and ignition worked correctly on all four; two of the rockets were lost, so only two flights returned data. The cause of the losses is deliberately not stated. Recovered logs, `VEGA_0012.csv` and `VEGA_0009.csv`, logged at about 50 Hz and reach 603 m and 418 m AGL; the 603 m log ends at apogee).
+- Rows: Method · Hardware (ESP32-DevKitC-32E, RFM95W 915 MHz, BMP180, MPU-6050, microSD, 2 opto-isolated pyro channels with continuity sensing) · Firmware (7-state flight sequence, remove-before-flight pin as the only arming switch) · Status (assembled, programmed and bench-tested) · Flights (added 11 Dec 2026, from Emilio: four flights on 10 Dec 2026; two of the rockets were lost, so only two flights returned data. The cause of the losses is deliberately not stated. Recovered logs, `VEGA_0012.csv` and `VEGA_0009.csv`, logged at about 50 Hz and reach 603 m and 372 m AGL; the 603 m log ends near apogee with no pyro firing recorded. Corrected 31 Dec 2026: `VEGA_0009.csv` shows the computer firing a pyro channel at apogee; its 418 m reading is a jump of a few samples just after firing, not altitude. No log shows ignition on all four flights, so the site does not claim it).
 - Link: github.com/LuisFLara04/VEGA-V1.3-FlightComputer. The new members are not named (no-roster rule).
 - Gallery (carousel, added 11 Dec 2026, files in `public/photos/vega/`, originals in `brand_assets/photos/vega/`): fully assembled in the avionics bay · powered on the bench · bare board top · bare board bottom (cropped so the silkscreen names are not shown) · board in the soldering holder · reflow oven · 8 s lab video with the unit hoisted on a cord (caption is a neutral description; confirm what the test was).
 
@@ -400,7 +400,7 @@ Divided into clear sections, with jump links under the hero.
 | 2025 | FIL Guadalajara | Scientific outreach exhibition |
 | Sep 2026 | LASC 2026 · Brazil | IGNIS v2.2 flown as primary flight computer · Rocket Challenge 1 km: 9th of 45 · Satellite Challenge CanSat: 9th of 24 |
 | Oct–Dec 2026 | Third-generation recruitment challenge | Emilio trained the new electronics members, who designed VEGA v1.3 on their own |
-| 10 Dec 2026 | VEGA v1.3 first flights | Four flights; data acquisition and ignition worked correctly on all four; two returned flight data |
+| 10 Dec 2026 | VEGA v1.3 first flights | Four flights; two returned flight data |
 | Dec 2026 | FIL Guadalajara 2026 | The whole team presented the road to LASC 2026 at the Tec de Monterrey stand; Emilio presented the electronics and avionics |
 
 > No team roster: other members are not listed on the site.
